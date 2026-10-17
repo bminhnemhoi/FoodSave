@@ -31,7 +31,10 @@ const TOKEN = randomUUID();
 function tryAcquire() {
   try {
     mkdirSync(LOCK);
-    writeFileSync(join(LOCK, "owner"), `${TOKEN} ${process.pid} ${new Date().toISOString()} ${args.join(" ")}\n`);
+    writeFileSync(
+      join(LOCK, "owner"),
+      `${TOKEN} ${process.pid} ${new Date().toISOString()} ${args.join(" ")}\n`,
+    );
     return true;
   } catch (err) {
     if (err.code !== "EEXIST") throw err;
@@ -57,7 +60,9 @@ function owner() {
 
 const started = Date.now();
 while (!tryAcquire()) {
-  console.warn(`[test-lock] đang chờ (${Math.round((Date.now() - started) / 1000)} s) — đang chạy: ${owner()}`);
+  console.warn(
+    `[test-lock] đang chờ (${Math.round((Date.now() - started) / 1000)} s) — đang chạy: ${owner()}`,
+  );
   await new Promise((r) => setTimeout(r, POLL_MS));
 }
 

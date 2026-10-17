@@ -36,5 +36,10 @@ export function fitPadding(wide: number): { top: number; right: number; bottom: 
   // Nút điều khiển ~54 px tính từ mép + nửa marker 22 px + 8 px ⇒ phải ≥ 84; dưới: ghi nguồn ~28 px + nhãn lượng
   // dưới marker ~28 px ⇒ ≥ 72; trên: ghim nhô ~50 px phía trên điểm ⇒ ≥ 72 (ảnh C1 mobile: marker sát nút zoom).
   if (narrow) return { top: 72, right: 84, bottom: 72, left: 44 };
-  return { top: Math.max(72, wide + 8), right: Math.max(84, wide), bottom: Math.max(72, wide - 16), left: wide };
+  return {
+    top: Math.max(72, wide + 8),
+    right: Math.max(84, wide),
+    bottom: Math.max(72, wide - 16),
+    left: wide,
+  };
 }

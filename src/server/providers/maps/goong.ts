@@ -56,7 +56,8 @@ export function createGoongProvider(apiKey: string, fetchImpl?: typeof fetch): M
     try {
       return await once<T>(path, params, opts);
     } catch (err) {
-      const transient = err instanceof ProviderError && (err.kind === "timeout" || err.kind === "unavailable");
+      const transient =
+        err instanceof ProviderError && (err.kind === "timeout" || err.kind === "unavailable");
       if (!transient || opts?.signal) throw err;
       await new Promise((r) => setTimeout(r, GOONG_RETRY_DELAY_MS));
       return once<T>(path, params, opts);

@@ -102,7 +102,9 @@ describe("Goong adapter (fetch giả lập)", () => {
     const flaky = vi
       .fn()
       .mockResolvedValueOnce(json({}, 503))
-      .mockResolvedValueOnce(json({ results: [{ formatted_address: "A", geometry: { location: { lat: 1, lng: 2 } } }] }));
+      .mockResolvedValueOnce(
+        json({ results: [{ formatted_address: "A", geometry: { location: { lat: 1, lng: 2 } } }] }),
+      );
     const maps = createGoongProvider("k", flaky as unknown as typeof fetch);
     await expect(maps.reverseGeocode({ lat: 1, lng: 2 })).resolves.toMatchObject({ label: "A" });
     expect(flaky).toHaveBeenCalledTimes(2);
