@@ -1,0 +1,14 @@
+.next
+.next-e2e
+.next-rollback
+node_modules
+test-results
+playwright-report
+Changes
+docs
+.git
+.env*
+!.env.example
+*.tsbuildinfo
+
+*.xlsx

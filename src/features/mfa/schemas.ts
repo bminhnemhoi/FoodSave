@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { safeNextPath } from "@/features/auth/schemas";
+import { MARKET_ADMIN_PATH } from "@/features/market/links";
 
 /** Mã TOTP 6 số (cho phép dán có khoảng trắng: "482 913"). */
 export const totpCodeSchema = z
@@ -11,13 +12,14 @@ export const totpCodeSchema = z
 export const ADMIN_HOME_AFTER_MFA = "/admin/reviews";
 
 /**
- * Đích quay lại sau khi xác thực hai lớp: chỉ đường dẫn nội bộ trong /admin (không open redirect,
- * không quay về chính /admin/mfa). Mặc định là hàng đợi duyệt.
+ * Đích quay lại sau MFA: trang quản trị chợ hoặc đường dẫn nội bộ trong /admin,
+ * trừ chính /admin/mfa. Mặc định là hàng đợi duyệt.
  */
 export function safeAdminNext(raw: string | null | undefined): string {
   // Chuẩn hóa trước (chặn ký tự điều khiển, \, //, ..) rồi mới kiểm tiền tố /admin
   const next = safeNextPath(raw, "");
   if (!next) return ADMIN_HOME_AFTER_MFA;
+  if (next === MARKET_ADMIN_PATH) return next;
   if (next !== "/admin" && !next.startsWith("/admin/") && !next.startsWith("/admin?")) {
     return ADMIN_HOME_AFTER_MFA;
   }

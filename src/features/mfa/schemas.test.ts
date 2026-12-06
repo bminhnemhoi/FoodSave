@@ -20,6 +20,7 @@ describe("đích sau MFA (chống open redirect)", () => {
     expect(safeAdminNext("/admin/reviews/abc")).toBe("/admin/reviews/abc");
     expect(safeAdminNext("/admin")).toBe("/admin");
     expect(safeAdminNext("/admin?x=1")).toBe("/admin?x=1");
+    expect(safeAdminNext("/suat-cuoi-ngay?muc=quan-tri")).toBe("/suat-cuoi-ngay?muc=quan-tri");
   });
   it("mọi thứ khác về hàng đợi duyệt", () => {
     for (const bad of [
@@ -30,6 +31,7 @@ describe("đích sau MFA (chống open redirect)", () => {
       "//evil.example",
       "/\\evil",
       "/store",
+      "/suat-cuoi-ngay?muc=ho-so",
       "/administrator",
       "/admin/mfa",
       "/admin/mfa?next=/admin",

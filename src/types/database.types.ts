@@ -1136,6 +1136,15 @@ isOneToOne: true
                 }
           }
           Functions: {
+            meal_notices: {Args:Record<PropertyKey,never>;Returns:Json}
+            meal_read_notices: {Args:{through_id:number};Returns:undefined}
+            meal_apply: { Args: {kind:"store"|"charity";name:string;email:string};Returns:undefined }
+            meal_applications: { Args:Record<PropertyKey,never>; Returns:Json }
+            meal_review_partner: {Args:{application:string;decision:string;reason:string};Returns:undefined}
+            meal_claim_partner: {Args:{application:string};Returns:undefined}
+            meal_dashboard: { Args: Record<PropertyKey, never>; Returns: Json }
+            meal_action: { Args: { action: string; p: Json }; Returns: Json }
+            meal_payment: { Args: { pid: number; amount: number; ref: string; bank_ref: string }; Returns: undefined }
             "accept_invite":
 { Args: { "p_token": string }; Returns: string
                            },

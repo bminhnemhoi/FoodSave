@@ -31,26 +31,48 @@ export const metadata: Metadata = {
     template: "%s · FoodSave",
   },
   description:
-    "Nền tảng phi lợi nhuận kết nối thực phẩm dư thừa từ cửa hàng tới tổ chức từ thiện: nhãn tươi Xanh/Vàng/Đỏ, ghép đơn nhiều cửa hàng, bàn giao QR, minh chứng và ESG minh bạch.",
+    "Mua suất ngon cuối ngày giảm 50% từ quán ăn gần bạn, đồng thời góp vào Quỹ Suất treo 0đ minh bạch trao bữa ăn đầy tôn trọng đến người cần.",
+  keywords: [
+    "FoodSave",
+    "FoodSave Vietnam",
+    "cứu thực phẩm",
+    "suất ăn cuối ngày",
+    "giảm lãng phí thực phẩm",
+    "Quỹ Suất treo 0đ",
+    "thiện nguyện minh bạch",
+  ],
   applicationName: "FoodSave",
-  // Icon/favicon/apple-icon/ảnh chia sẻ: quy ước tệp trong src/app (icon.svg, favicon.ico, apple-icon.png,
-  // opengraph-image.jpg) — logo "Bát lá", DESIGN-SYSTEM §2.
-  openGraph: { type: "website", locale: "vi_VN", siteName: "FoodSave" },
-  twitter: { card: "summary_large_image" },
+  authors: [{ name: "FoodSave Vietnam" }],
+  creator: "FoodSave Vietnam",
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    alternateLocale: ["en_US"],
+    siteName: "FoodSave",
+    title: "FoodSave — Cứu thực phẩm, minh bạch đến từng suất ăn",
+    description:
+      "Đặt suất ngon cuối ngày giảm 50% từ quán ăn gần bạn và tiếp sức Quỹ Suất treo 0đ minh bạch tại Việt Nam.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FoodSave — Cứu thực phẩm, minh bạch đến từng suất ăn",
+    description: "Đặt suất ngon cuối ngày giảm 50% và tiếp sức Quỹ Suất treo 0đ minh bạch tại Việt Nam.",
+  },
   appleWebApp: { capable: true, title: "FoodSave", statusBarStyle: "default" },
   robots: clientEnv.NEXT_PUBLIC_APP_ENV === "production" ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1b6b47",
+  themeColor: "#0e5b60",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${beVietnamPro.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="vi" className={`${beVietnamPro.variable} h-full overflow-x-clip antialiased`}>
+      <body className="flex min-h-full flex-col overflow-x-clip">
         {children}
         <Toaster richColors closeButton position="top-center" />
         <ServiceWorkerRegister />

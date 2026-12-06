@@ -1,8 +1,8 @@
-import { BookCheck, CircleCheck, Timer } from "lucide-react";
+import { ArrowLeft, BookCheck, CircleCheck, Timer } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { displayFont } from "@/components/brand/fonts";
+import { gfnFont } from "@/components/brand/fonts";
 import { Logo } from "@/components/brand/logo";
 import { IllustrativeTag } from "@/components/brand/marketing";
 import { photo, type PhotoId } from "@/components/brand/photos";
@@ -15,7 +15,7 @@ export type AuthScene = "login" | "register" | "recover";
 const SCENES: Record<AuthScene, { photo: PhotoId; headline: string; position: string }> = {
   login: {
     photo: "trao-hop-thuc-pham",
-    headline: "Mỗi lô thực phẩm được cứu là một bữa ăn được trao đi.",
+    headline: "Mỗi suất ăn được cứu là một bữa cơm trọn vẹn được trao đi.",
     position: "object-[50%_40%]",
   },
   register: {
@@ -30,10 +30,10 @@ const SCENES: Record<AuthScene, { photo: PhotoId; headline: string; position: st
   },
 };
 
-/** Thẻ nổi minh họa (L3) — luôn gắn nhãn "Minh họa", không phải số liệu thật. */
+/** Thẻ nổi minh họa — luôn gắn nhãn "Minh họa", đồng bộ bảng màu FoodSave. */
 function SceneCard({ scene }: { scene: AuthScene }) {
   const base =
-    "flex w-fit max-w-xs flex-col gap-1.5 rounded-2xl bg-surface p-3 text-sm leading-5 text-ink shadow-float";
+    "flex w-fit max-w-xs flex-col gap-1.5 border-l-4 border-[#FFBC38] bg-[#F9F6EC] p-4 text-sm leading-5 text-[#13261E] shadow-xl";
   if (scene === "register") {
     return (
       <div className={base}>
@@ -41,9 +41,9 @@ function SceneCard({ scene }: { scene: AuthScene }) {
           <FreshnessBadge label="red" size="sm" />
           <IllustrativeTag />
         </div>
-        <p className="font-semibold">Bánh mì ngọt · 24 cái</p>
-        <p className="flex items-center gap-1 text-ink-muted tabular-nums">
-          <Timer aria-hidden className="size-4" />
+        <p className="font-bold text-[#054447]">Bánh mì ngọt · 24 cái</p>
+        <p className="flex items-center gap-1 text-[#4A5A54] tabular-nums">
+          <Timer aria-hidden className="size-4 text-[#0E5B60]" />
           Cần lấy trước 21:00
         </p>
       </div>
@@ -53,28 +53,28 @@ function SceneCard({ scene }: { scene: AuthScene }) {
     return (
       <div className={base}>
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2 py-0.5 text-xs leading-4 font-semibold text-primary-active">
-            <BookCheck aria-hidden className="size-3.5" />
+          <span className="inline-flex items-center gap-1 rounded bg-[#E6F2EF] px-2 py-0.5 text-xs leading-4 font-bold text-[#054447]">
+            <BookCheck aria-hidden className="size-3.5 text-[#0E5B60]" />
             Sổ tác động
           </span>
           <IllustrativeTag />
         </div>
-        <p className="font-semibold">Mọi bàn giao đều có dấu vết</p>
-        <p className="text-ink-muted">Ai giao, ai nhận, bao nhiêu, lúc nào.</p>
+        <p className="font-bold text-[#054447]">Mọi bàn giao đều có dấu vết</p>
+        <p className="text-[#4A5A54]">Ai giao, ai nhận, bao nhiêu, lúc nào.</p>
       </div>
     );
   }
   return (
     <div className={base}>
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-1 text-xs leading-4 font-semibold text-success">
+        <span className="inline-flex items-center gap-1 text-xs leading-4 font-bold text-[#0E5B60]">
           <CircleCheck aria-hidden className="size-3.5" />
           Đã bàn giao
         </span>
         <IllustrativeTag />
       </div>
-      <p className="font-semibold">18 ổ bánh mì cho Mái ấm Nắng Mai</p>
-      <p className="text-ink-muted tabular-nums">Đối soát 2/2 dòng · 19:42</p>
+      <p className="font-bold text-[#054447]">18 ổ bánh mì cho Mái ấm Ánh Dương</p>
+      <p className="text-[#4A5A54] tabular-nums">Đối soát minh bạch · 19:42</p>
     </div>
   );
 }
@@ -89,9 +89,8 @@ type AuthShellProps = {
 };
 
 /**
- * Khung chung cho các trang xác thực (DESIGN-SYSTEM §2.5): ảnh thật phủ lớp chuyển màu thương hiệu — cột trái
- * trên desktop, dải ảnh gọn phía trên trên mobile — kèm logo, câu dẫn và một thẻ minh họa; form bên phải.
- * Chữ trên ảnh chỉ đặt ở vùng phủ ≥ 85% nên luôn đạt tương phản AA.
+ * Khung chung đồng bộ giao diện FoodSave (#054447 / #0E5B60 / #F9F6EC / #FFBC38 + Montserrat)
+ * cho các trang công khai xác thực (/login, /register, /forgot-password, /reset-password).
  */
 export function AuthShell({ title, description, children, footer, scene = "login" }: AuthShellProps) {
   const s = SCENES[scene];
@@ -99,11 +98,20 @@ export function AuthShell({ title, description, children, footer, scene = "login
   return (
     <main
       className={cn(
-        displayFont.variable,
-        "grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1",
+        gfnFont.variable,
+        "grid min-h-dvh grid-rows-[auto_1fr] bg-[#F9F6EC] font-[family-name:var(--font-gfn)] text-[#13261E] antialiased lg:grid-cols-[1fr_1.15fr] lg:grid-rows-1",
       )}
+      style={
+        {
+          "--primary": "#0e5b60",
+          "--primary-hover": "#054447",
+          "--primary-active": "#054447",
+          "--primary-foreground": "#f9f6ec",
+          "--ring": "#0e5b60",
+        } as React.CSSProperties
+      }
     >
-      <aside className="relative isolate flex h-40 flex-col justify-between overflow-hidden p-4 text-on-deep sm:h-48 sm:px-8 lg:h-auto lg:min-h-dvh lg:p-10">
+      <aside className="relative isolate flex h-40 flex-col justify-between overflow-hidden bg-[#016D74] p-5 text-[#F9F6EC] sm:h-48 sm:px-8 lg:h-auto lg:min-h-dvh lg:p-12">
         <Image
           src={p.src}
           alt=""
@@ -111,34 +119,45 @@ export function AuthShell({ title, description, children, footer, scene = "login
           preload
           placeholder="blur"
           sizes="(min-width: 1024px) 48vw, 100vw"
-          className={cn("-z-20 object-cover", s.position)}
+          className={cn("-z-20 object-cover opacity-55", s.position)}
         />
-        <div aria-hidden className="fs-photo-scrim-band absolute inset-0 -z-10 lg:hidden" />
-        <div aria-hidden className="fs-photo-scrim absolute inset-0 -z-10 hidden lg:block" />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-br from-[#054447]/92 via-[#016D74]/82 to-[#054447]/92"
+        />
 
-        <Link href="/" className="w-fit rounded-md text-xl focus-visible:outline-on-deep lg:text-2xl">
-          <Logo tone="white" />
+        <Link
+          href="/"
+          aria-label="FoodSave – Về trang chủ"
+          className="inline-flex w-fit items-center gap-2.5 focus-visible:outline-white"
+        >
+          <Logo variant="mark" tone="white" decorative className="size-9 sm:size-11" />
+          <span className="text-[24px] leading-none font-extrabold tracking-[-0.03em] text-[#F9F6EC] sm:text-[28px]">
+            Food<span className="text-[#FFBC38]">Save</span>
+          </span>
         </Link>
 
-        <p className="text-sm font-medium text-on-deep lg:hidden">
-          Cứu thực phẩm, minh bạch đến từng suất ăn.
+        <p className="text-sm font-semibold text-[#F9F6EC]/90 lg:hidden">
+          Cứu thực phẩm cuối ngày · Quỹ Suất treo 0đ minh bạch.
         </p>
 
         <div className="hidden max-w-md flex-col gap-6 lg:flex">
           <SceneCard scene={scene} />
-          <div className="flex flex-col gap-4">
-            <p className="font-display text-[2.125rem] leading-[1.12] font-extrabold text-balance">
+          <div className="h-[3px] w-16 bg-[#FFBC38]" aria-hidden />
+          <div className="flex flex-col gap-3">
+            <p className="text-[32px] leading-[1.18] font-extrabold tracking-[-0.015em] text-[#F9F6EC]">
               {s.headline}
             </p>
-            <p className="text-on-deep-muted">
-              Cửa hàng, tổ chức từ thiện và tình nguyện viên cùng điều phối — minh bạch đến từng suất ăn.
+            <p className="text-[16px] leading-[1.6] text-[#F9F6EC]/85">
+              Cửa hàng, tổ chức từ thiện và cộng đồng cùng kết nối — giải cứu thực phẩm dư thừa và trao bữa ăn
+              0đ đầy tôn trọng.
             </p>
           </div>
-          <p className="text-sm text-on-deep-muted">
-            Nền tảng phi lợi nhuận · TISPA 2026 ·{" "}
+          <p className="text-xs font-medium text-[#F9F6EC]/70">
+            FoodSave Vietnam ·{" "}
             <Link
               href="/credits"
-              className="underline underline-offset-4 hover:text-on-deep focus-visible:outline-on-deep"
+              className="underline underline-offset-4 hover:text-[#FFBC38] focus-visible:outline-white"
             >
               Nguồn ảnh
             </Link>
@@ -146,12 +165,37 @@ export function AuthShell({ title, description, children, footer, scene = "login
         </div>
       </aside>
 
-      <section className="flex flex-col items-center px-4 py-8 sm:px-8 sm:py-12 lg:justify-center">
-        <div className="w-full max-w-md">
-          <h1 className="font-display text-[2rem] leading-tight font-extrabold">{title}</h1>
-          {description ? <div className="mt-2 text-ink-muted">{description}</div> : null}
-          <div className="mt-8">{children}</div>
-          {footer ? <div className="mt-8 text-sm text-ink-muted">{footer}</div> : null}
+      <section className="flex flex-col items-center justify-between px-4 py-7 sm:px-8 sm:py-10 lg:justify-center">
+        <div className="w-full max-w-[480px]">
+          <div className="mb-5 flex items-center justify-between">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.06em] text-[#0E5B60] uppercase transition-colors hover:text-[#054447]"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              <span>Về trang chủ</span>
+            </Link>
+            <Link
+              href="/suat-cuoi-ngay"
+              className="text-xs font-bold tracking-[0.06em] text-[#555555] uppercase hover:text-[#0E5B60]"
+            >
+              Xem suất cuối ngày
+            </Link>
+          </div>
+
+          <div className="border border-[#E2DCC9] bg-white p-6 shadow-sm sm:p-9">
+            <div className="mb-4 h-1 w-14 bg-[#FFBC38]" aria-hidden />
+            <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.015em] text-[#054447] sm:text-[32px]">
+              {title}
+            </h1>
+            {description ? (
+              <div className="mt-2.5 text-[15px] leading-[1.6] text-[#4A5A54]">{description}</div>
+            ) : null}
+            <div className="mt-7">{children}</div>
+            {footer ? (
+              <div className="mt-7 border-t border-[#EAE4D4] pt-5 text-sm text-[#4A5A54]">{footer}</div>
+            ) : null}
+          </div>
         </div>
       </section>
     </main>

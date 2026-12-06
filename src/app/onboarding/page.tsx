@@ -1,4 +1,4 @@
-import { ArrowRight, HandHeart, LogOut, ShieldAlert, Store } from "lucide-react";
+import { ArrowRight, HandHeart, LogOut, ShieldAlert, ShoppingBag, Store } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +10,7 @@ import { StatusBadge } from "@/components/labels/status-badge";
 import { Button } from "@/components/ui/button";
 import type { Membership } from "@/core/access/portal";
 import { signOut } from "@/features/auth/actions";
+import { MARKET_PATH, MARKET_PROFILE_PATH } from "@/features/market/links";
 import { portalAfterAccept } from "@/features/members/schemas";
 import { ORG_ROLE_LABEL } from "@/features/organizations/labels";
 import { ORG_KIND_LABEL } from "@/features/organizations/status-copy";
@@ -187,6 +188,53 @@ export default async function OnboardingPage(props: PageProps<"/onboarding">) {
           </ul>
         </section>
       ) : null}
+
+      <section aria-labelledby="personal-modes" className="flex flex-col gap-3">
+        <h2 id="personal-modes" className="text-lg font-semibold">
+          Chọn chế độ cá nhân (Suất cuối ngày & Suất treo)
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-3 rounded-xl border bg-surface p-5 shadow-1">
+            <div className="flex items-center gap-2 font-semibold text-ink">
+              <ShoppingBag className="size-5 text-primary" aria-hidden />
+              Người mua
+            </div>
+            <p className="text-sm text-ink-muted">
+              Tìm và đặt suất cuối ngày giảm giá gần bạn, thanh toán QR và tùy chọn góp 1.000đ cho Quỹ Suất
+              treo.
+            </p>
+            <Button asChild className="mt-auto min-h-11 w-fit">
+              <Link href={MARKET_PATH}>
+                Vào chế độ Người mua
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </div>
+          <div className="flex flex-col gap-3 rounded-xl border bg-surface p-5 shadow-1">
+            <div className="flex items-center gap-2 font-semibold text-ink">
+              <HandHeart className="size-5 text-primary" aria-hidden />
+              Được tổ chức từ thiện giới thiệu
+            </div>
+            <p className="text-sm text-ink-muted">
+              Nhập mã suất treo cá nhân được cấp để kích hoạt chế độ nhận suất 0đ tại quán (tối đa 1
+              suất/ngày).
+            </p>
+            <Button asChild variant="outline" className="mt-auto min-h-11 w-fit">
+              <Link href={MARKET_PROFILE_PATH}>
+                Nhập mã nhận suất treo
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </div>
+        </div>
+        <p className="text-sm text-ink-muted">
+          Bạn muốn đăng ký làm quán hoặc tổ chức đối tác Suất cuối ngày?{" "}
+          <Link href="/doi-tac" className="font-medium text-primary underline-offset-4 hover:underline">
+            Gửi hồ sơ để Admin duyệt & cấp tài khoản
+          </Link>
+          .
+        </p>
+      </section>
 
       <section aria-labelledby="choose-role" className="flex flex-col gap-3">
         {owned.length > 0 ? (

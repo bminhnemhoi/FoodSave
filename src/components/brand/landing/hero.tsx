@@ -1,223 +1,136 @@
-import {
-  Apple,
-  Beef,
-  CakeSlice,
-  Carrot,
-  Check,
-  CircleCheck,
-  Croissant,
-  CupSoda,
-  HandHeart,
-  type LucideIcon,
-  Milk,
-  QrCode,
-  Soup,
-  Sprout,
-  Store,
-  Timer,
-  Wheat,
-} from "lucide-react";
-import Image from "next/image";
+"use client";
+
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { Enter, FloatingCard, IllustrativeTag } from "@/components/brand/marketing";
-import { photo } from "@/components/brand/photos";
-import { FreshnessBadge } from "@/components/labels/freshness-badge";
-import { buttonVariants } from "@/components/ui/button";
-import { HeroImpactCard } from "@/features/impact/components/hero-impact-card";
-import { cn } from "@/lib/utils";
+import { MARKET_PATH } from "@/features/market/links";
 
-import { REGISTER_CHARITY, REGISTER_STORE } from "./shared";
-
-type CssVars = React.CSSProperties & Record<`--${string}`, string>;
-
-/** 9 nhóm thực phẩm thật của FoodSave (`food_categories`, seed 00_reference.sql) — tên rút gọn, cùng icon. */
-const CATEGORIES: { name: string; icon: LucideIcon }[] = [
-  { name: "Bánh mì", icon: Croissant },
-  { name: "Cơm hộp", icon: Soup },
-  { name: "Bánh ngọt", icon: CakeSlice },
-  { name: "Rau củ", icon: Carrot },
-  { name: "Trái cây", icon: Apple },
-  { name: "Sữa", icon: Milk },
-  { name: "Thịt & hải sản", icon: Beef },
-  { name: "Đồ uống", icon: CupSoda },
-  { name: "Đồ khô", icon: Wheat },
-];
+import { useLanding } from "./landing-context";
+import { FloatingCutout, Pressable, Reveal } from "./motion-primitives";
 
 /**
- * Hero (DESIGN-SYSTEM §2.5, §10.4): ảnh là LỚP NỀN tràn viền (L2, trôi chậm theo cuộn), phủ lớp màu thương
- * hiệu để chữ đạt ≥ 4,5:1 (đo trong tests/e2e/public/home.spec.ts), thẻ nổi ở lớp trước (L3), dải 9 nhóm thực
- * phẩm thật ở đáy. Ảnh nền là ảnh LCP duy nhất có `preload`; tiêu đề không có hiệu ứng vào để hiện ngay.
+ * Hero (.caraway) chuẩn foodbanking.org/vi toàn chiều ngang màn hình:
+ * - Nền teal #016D74 toàn màn hình, tuyên ngôn in đậm căn giữa màu #F9F6EC
+ * - Nút "GÓP QUỸ SUẤT TREO" mở modal quyên góp chuẩn GFN
+ * - Đáy khối là 2 ảnh biên tập rộng toàn khung kèm ảnh thực phẩm cắt nền trang trí góc
  */
 export function Hero() {
-  const bg = photo("trao-hop-thuc-pham");
+  const { lang, openDonateModal } = useLanding();
+  const isVi = lang === "vi";
+
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="fs-grain relative isolate flex min-h-[max(100svh,46rem)] flex-col overflow-hidden bg-brand-deep text-on-deep lg:min-h-[max(100svh,50rem)]"
-    >
-      {/* L1–L3: ảnh nền, lớp phủ, lưới, thẻ nổi — sau chữ trong thứ tự đọc, dưới chữ trong thứ tự vẽ */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-end px-4 pt-[19.75rem] pb-10 sm:px-8 sm:pt-[23rem] lg:items-center lg:pt-28 lg:pb-14">
-        <div className="flex max-w-[36rem] flex-col gap-6 lg:max-w-[30rem] xl:max-w-[32rem]">
-          <Enter
-            as="p"
-            delay={0}
-            className="flex w-fit items-center gap-2 rounded-full border border-on-deep/20 bg-brand-deep/60 px-3 py-1 text-sm font-medium text-brand-mint"
-          >
-            <Sprout aria-hidden className="size-4" />
-            Nền tảng phi lợi nhuận · Không thu phí
-          </Enter>
+    <section aria-labelledby="hero-heading" className="relative bg-[#016D74] text-[#F9F6EC]">
+      {/* Ảnh thực phẩm cắt nền kích thước lớn & nghiêng nhiều góc độ sinh động hai bên mép Hero */}
+      <FloatingCutout
+        src="/brand/cutouts/banh-mi.png"
+        direction="left"
+        delay={0.18}
+        className="absolute top-14 -left-24 hidden w-[260px] rotate-[-20deg] xl:block 2xl:-left-16 2xl:w-[370px]"
+      />
+      <FloatingCutout
+        src="/brand/cutouts/avocado-citrus.png"
+        direction="right"
+        delay={0.24}
+        className="absolute top-14 -right-24 hidden w-[260px] rotate-[18deg] xl:block 2xl:-right-14 2xl:w-[360px]"
+      />
+      <FloatingCutout
+        src="/brand/cutouts/strawberries.png"
+        direction="left"
+        delay={0.32}
+        className="absolute top-[320px] -left-10 hidden w-44 rotate-[26deg] xl:block 2xl:-left-6 2xl:w-56"
+      />
+      <FloatingCutout
+        src="/brand/cutouts/oranges.png"
+        direction="right"
+        delay={0.36}
+        className="absolute top-[330px] -right-12 hidden w-48 rotate-[-18deg] xl:block 2xl:-right-8 2xl:w-60"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-col items-center px-6 pt-10 pb-14 text-center sm:px-10 sm:pt-12 sm:pb-16 lg:px-14">
+        <Reveal direction="down" distance={26}>
           <h1
             id="hero-heading"
-            className="font-display text-[clamp(2.5rem,5.4vw,4.25rem)] leading-[1.05] font-extrabold text-balance text-on-deep"
+            className="mx-auto max-w-[740px] text-[28px] leading-[1.28] font-bold tracking-[-0.015em] text-[#F9F6EC] sm:text-[36px] lg:text-[40px] xl:max-w-[740px] 2xl:max-w-[880px] 2xl:text-[44px]"
           >
-            Cứu thực phẩm, <span className="text-brand-yellow">minh bạch</span> đến từng suất ăn.
+            {isVi
+              ? "Hàng triệu người đang thiếu bữa ăn đủ đầy trong khi gần 1/3 lượng thực phẩm bị thất thoát hoặc lãng phí. Điều đó không nhất thiết phải tiếp diễn."
+              : "Millions of people face hunger while nearly one-third of all food is lost or wasted. It does not have to be this way."}
           </h1>
-          <p className="max-w-[32rem] text-lg leading-relaxed text-on-deep-muted">
-            FoodSave kết nối thực phẩm còn dùng tốt từ cửa hàng tới mái ấm, bếp ăn từ thiện và viện dưỡng lão
-            — nhanh, đúng người, và có bằng chứng cho từng lô.
+        </Reveal>
+
+        <Reveal direction="up" delay={0.08} distance={18}>
+          <p className="mx-auto mt-5 max-w-[700px] text-[18px] leading-[1.6] font-normal text-[#F9F6EC]/90 sm:text-[20px] 2xl:max-w-[780px]">
+            {isVi
+              ? "FoodSave kết nối suất ăn còn ngon cuối ngày từ các quán ăn địa phương đến người mua tiết kiệm và Quỹ Suất treo 0đ minh bạch."
+              : "FoodSave connects surplus evening meals from local shops to budget-conscious diners and a transparent zero-cost Suspended Meal Fund."}
           </p>
-          <Enter delay={120} className="flex flex-wrap gap-3">
-            {/* Link mang kiểu nút (buttonVariants) thay cho <Button asChild>: không kéo Radix Slot xuống trình duyệt */}
-            <Link
-              prefetch={false}
-              href={REGISTER_STORE}
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "min-h-12 w-full bg-brand-yellow px-6 text-ink hover:bg-brand-yellow-soft focus-visible:outline-on-deep sm:w-auto",
-              )}
-            >
-              <Store aria-hidden />
-              Đăng ký cửa hàng
-            </Link>
-            <Link
-              prefetch={false}
-              href={REGISTER_CHARITY}
-              className={cn(
-                buttonVariants({ size: "lg", variant: "outline" }),
-                "min-h-12 w-full border-on-deep/40 bg-brand-deep/40 px-6 text-on-deep hover:bg-on-deep/10 hover:text-on-deep focus-visible:outline-on-deep sm:w-auto",
-              )}
-            >
-              <HandHeart aria-hidden />
-              Đăng ký tổ chức
-            </Link>
-          </Enter>
-          <Enter as="ul" delay={200} className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-on-deep-muted">
-            {["Duyệt hồ sơ trước khi mở cổng", "Bàn giao bằng QR", "Số liệu có nguồn"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <Check aria-hidden className="size-4 text-brand-mint" />
-                {t}
-              </li>
-            ))}
-          </Enter>
-        </div>
-      </div>
+        </Reveal>
 
-      <div
-        role="group"
-        aria-label="Ảnh và giao diện minh họa"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        {/* L2 — ảnh nền: mobile ở nửa trên, desktop chiếm 70% bên phải; trôi xuống chậm khi cuộn */}
-        <div
-          className="fs-drift absolute inset-x-0 -top-16 h-[29rem] sm:h-[33rem] lg:inset-y-0 lg:-top-16 lg:left-[30%] lg:h-auto"
-          style={{ "--fs-drift": "4rem" } as CssVars}
-        >
-          <Image
-            src={bg.src}
-            alt={bg.alt}
-            fill
-            preload
-            fetchPriority="high"
-            placeholder="blur"
-            sizes="(min-width: 1024px) 70vw, 100vw"
-            className="object-cover object-[4%_50%] sm:object-[30%_50%] lg:object-[42%_55%]"
-          />
-          <div aria-hidden className="fs-hero-scrim-m absolute inset-0 lg:hidden" />
-        </div>
-        <div aria-hidden className="fs-hero-scrim absolute inset-0 hidden lg:block" />
-        <div aria-hidden className="fs-hero-grid absolute inset-0 hidden lg:block" />
+        <Reveal direction="up" delay={0.14} distance={16}>
+          <div className="mx-auto my-8 h-[3px] w-24 bg-[#FFBC38]" aria-hidden />
+        </Reveal>
 
-        {/* L3 — thẻ nổi quanh hộp thực phẩm; trôi ngược chiều ảnh (chiều sâu) */}
-        <div
-          className="fs-drift absolute inset-x-0 top-0 h-[24rem] sm:h-[28rem] lg:inset-y-0 lg:h-auto"
-          style={{ "--fs-drift": "-1.5rem" } as CssVars}
-        >
-          <div className="relative mx-auto h-full w-full max-w-6xl">
-            <FloatingCard
-              className="top-[5.5rem] right-8 hidden sm:block lg:top-[21%] lg:right-[4%]"
-              delay={260}
-              illustrative
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-lg bg-primary-soft text-primary-active">
-                  <QrCode aria-hidden className="size-5" />
-                </span>
-                <div>
-                  <p className="text-xs leading-4 text-ink-muted">Mã bàn giao</p>
-                  <p className="font-display text-lg leading-6 font-extrabold tracking-[0.08em] tabular-nums">
-                    482 913
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-1 text-xs leading-4 text-success">
-                  <CircleCheck aria-hidden className="size-3.5" />
-                  Đã đối soát 3/3 dòng
-                </span>
-                <IllustrativeTag />
-              </div>
-            </FloatingCard>
-
-            <FloatingCard
-              className="top-[5.25rem] left-4 max-sm:w-[12.75rem] sm:top-[15rem] sm:left-8 lg:top-auto lg:bottom-[13%] lg:left-[47%]"
-              delay={380}
-              illustrative
-            >
-              <div className="flex items-center justify-between gap-3">
-                <FreshnessBadge label="red" size="sm" />
-                <IllustrativeTag />
-              </div>
-              <p className="font-semibold">Cơm phần rau củ · 7 suất</p>
-              <p className="flex items-center gap-1 text-ink-muted tabular-nums">
-                <Timer aria-hidden className="size-4" />
-                Còn 1 giờ 58 phút
-              </p>
-            </FloatingCard>
-
-            <FloatingCard
-              className="top-[12.25rem] left-4 max-sm:w-[12.75rem] sm:top-[19rem] sm:right-8 sm:left-auto sm:min-w-48 lg:top-auto lg:right-0 lg:bottom-[20%]"
-              delay={500}
-            >
-              <HeroImpactCard />
-            </FloatingCard>
-          </div>
-        </div>
-      </div>
-
-      {/* Dải đáy: 9 nhóm thực phẩm thật — lấp khoảng trống bằng thông tin, không phải số tự đặt */}
-      <div className="relative z-10 border-t border-on-deep/10 bg-brand-deep/85">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:py-3.5">
-          <p
-            id="hero-categories"
-            className="shrink-0 text-sm leading-5 font-semibold text-brand-mint lg:max-w-24"
-          >
-            Nhận 9 nhóm thực phẩm
-          </p>
-          <ul
-            aria-labelledby="hero-categories"
-            className="flex flex-wrap gap-2 lg:flex-1 lg:flex-nowrap lg:justify-between lg:gap-1.5"
-          >
-            {CATEGORIES.map(({ name, icon: Icon }) => (
-              <li
-                key={name}
-                className="inline-flex items-center gap-1.5 rounded-full border border-on-deep/15 bg-on-deep/5 px-2.5 py-1 text-[0.8125rem] leading-5 whitespace-nowrap text-on-deep lg:text-sm"
+        <Reveal direction="up" delay={0.18} distance={20}>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Pressable>
+              <Link
+                prefetch={false}
+                href={MARKET_PATH}
+                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 bg-[#FFBC38] px-8 text-[15px] font-extrabold tracking-[0.07em] text-[#13261E] uppercase shadow-sm transition-colors hover:bg-[#ffd066]"
               >
-                <Icon aria-hidden className="size-4 shrink-0 text-brand-mint" />
-                {name}
-              </li>
-            ))}
-          </ul>
+                <span>{isVi ? "Xem suất cuối ngày" : "Explore Evening Meals"}</span>
+                <ArrowRight className="size-4.5" aria-hidden />
+              </Link>
+            </Pressable>
+            <Pressable>
+              <button
+                type="button"
+                onClick={() => openDonateModal(200_000)}
+                className="inline-flex min-h-[54px] cursor-pointer items-center justify-center border-2 border-[#F9F6EC]/85 px-8 text-[15px] font-extrabold tracking-[0.07em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#F9F6EC] hover:text-[#016D74]"
+              >
+                {isVi ? "Góp Quỹ Suất treo" : "Donate to Meal Fund"}
+              </button>
+            </Pressable>
+          </div>
+        </Reveal>
+
+        {/* Hai ảnh biên tập trải ngang toàn màn hình kiểu .caraway của GFN */}
+        <div className="mt-14 grid w-full grid-cols-1 gap-7 md:grid-cols-2 lg:mt-16 lg:gap-9">
+          <Reveal direction="left" delay={0.14} distance={34}>
+            <div className="overflow-hidden border-t-4 border-[#FFBC38] bg-[#054447] shadow-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/chia-suat-an.jpg"
+                alt={
+                  isVi
+                    ? "Tình nguyện viên trao hộp thực phẩm qua bàn cho người nhận"
+                    : "Volunteers handing fresh meal boxes to community members"
+                }
+                width={840}
+                height={525}
+                fetchPriority="high"
+                className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal direction="right" delay={0.22} distance={34}>
+            <div className="overflow-hidden border-t-4 border-[#ED755B] bg-[#054447] shadow-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/trao-hop-thuc-pham.jpg"
+                alt={
+                  isVi
+                    ? "Hai bàn tay trao nhận một hộp giấy đựng thực phẩm trước tán lá xanh"
+                    : "Passing a warm surplus food box in a kraft container"
+                }
+                width={840}
+                height={525}
+                fetchPriority="high"
+                className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

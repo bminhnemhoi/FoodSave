@@ -19,7 +19,7 @@ export default async function LoginPage(props: PageProps<"/login">) {
   return (
     <AuthShell
       title="Đăng nhập"
-      description="Dùng chung một tài khoản cho cửa hàng, tổ chức từ thiện và tình nguyện viên."
+      description="Dùng chung một tài khoản cho người mua, người nhận hỗ trợ, quán đối tác, tổ chức từ thiện và tình nguyện viên."
       footer={
         <>
           Chưa có tài khoản?{" "}

@@ -1,36 +1,44 @@
-import { displayFont } from "@/components/brand/fonts";
-import { Audiences } from "@/components/brand/landing/audiences";
-import { ClosingCta } from "@/components/brand/landing/closing-cta";
+import type { Metadata } from "next";
+
+import { gfnFont } from "@/components/brand/fonts";
+import { CommunityApproach } from "@/components/brand/landing/community-approach";
+import { DonateModal } from "@/components/brand/landing/donate-modal";
+import { FaqSection } from "@/components/brand/landing/faq";
 import { Hero } from "@/components/brand/landing/hero";
-import { HowItWorks } from "@/components/brand/landing/how-it-works";
-import { Labels } from "@/components/brand/landing/labels";
-import { ProductShowcase } from "@/components/brand/landing/product-showcase";
+import { LandingProvider } from "@/components/brand/landing/landing-context";
+import { SmoothWheelScroll } from "@/components/brand/landing/motion-primitives";
+import { PublicMarketSection } from "@/components/brand/landing/public-market-section";
 import { SiteFooter, SiteHeader } from "@/components/brand/landing/site-chrome";
-import { Trust } from "@/components/brand/landing/trust";
-import { PublicImpactSection } from "@/features/impact/components/public-impact-section";
-import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "FoodSave — Cứu thực phẩm, minh bạch đến từng suất ăn",
+  description:
+    "Mua suất ngon cuối ngày giảm 50% từ quán ăn gần bạn, đồng thời góp vào Quỹ Suất treo 0đ minh bạch cho người cần.",
+};
 
 /**
- * Landing (DESIGN-SYSTEM §10.4) — trang TĨNH: prerender lúc build, phục vụ từ CDN, không chờ DB. Số tác động
- * thật được lấy phía trình duyệt từ `/api/public-impact` (thẻ hero + khối "Tác động đã ghi nhận").
- * Nhịp khối: tối (hero ảnh) → sáng (cách hoạt động) → mực (sản phẩm) → sáng (nhãn tươi) → tối (tác động) →
- * sáng (minh bạch, dành cho ai) → tối (CTA cuối, nối thẳng chân trang).
+ * Trang chủ công khai FoodSave:
+ * - Giao diện, màu sắc, font chữ Montserrat, toàn chiều ngang, ảnh thực phẩm cắt nền & Modal quyên góp chuẩn foodbanking.org/vi
+ * - Cuộn mượt quán tính (SmoothWheelScroll) & số liệu tăng dần từ 0 (CountUpNumber) chuẩn foodbankvietnam.com
+ * - Chuyển đổi song ngữ Tiếng Việt / English trực tiếp trên thanh đầu trang
  */
 export default function HomePage() {
   return (
-    <div className={cn(displayFont.variable, "relative flex flex-1 flex-col")}>
-      <SiteHeader />
-      <main id="noi-dung" className="flex flex-1 flex-col">
-        <Hero />
-        <HowItWorks />
-        <ProductShowcase />
-        <Labels />
-        <PublicImpactSection />
-        <Trust />
-        <Audiences />
-        <ClosingCta />
-      </main>
-      <SiteFooter />
-    </div>
+    <LandingProvider>
+      <div
+        className={`${gfnFont.variable} flex min-h-dvh flex-col bg-[#F9F6EC] font-[family-name:var(--font-gfn)] text-[#13261E] antialiased`}
+      >
+        <SmoothWheelScroll />
+        <SiteHeader />
+        <main id="noi-dung" className="flex flex-1 flex-col overflow-x-clip">
+          <Hero />
+          <CommunityApproach />
+          <PublicMarketSection />
+          <FaqSection />
+        </main>
+        <SiteFooter />
+        <DonateModal />
+      </div>
+    </LandingProvider>
   );
 }

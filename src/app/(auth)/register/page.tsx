@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/features/auth/components/auth-shell";
 import { RegisterForm } from "@/features/auth/components/register-form";
 import { safeNextPath } from "@/features/auth/schemas";
+import { MARKET_PATH, MARKET_PROFILE_PATH } from "@/features/market/links";
 import { getUser } from "@/server/auth/session";
 
 export const metadata: Metadata = { title: "Đăng ký" };
@@ -15,6 +16,7 @@ export default async function RegisterPage(props: PageProps<"/register">) {
   const next = rawNext ? safeNextPath(rawNext) : undefined;
   if (await getUser()) redirect(next ?? "/onboarding");
   const fromInvite = next?.startsWith("/invite/") ?? false;
+  const fromMarket = next === MARKET_PATH || next?.startsWith(`${MARKET_PATH}?`);
 
   return (
     <AuthShell
@@ -23,7 +25,9 @@ export default async function RegisterPage(props: PageProps<"/register">) {
       description={
         fromInvite
           ? "Dùng đúng địa chỉ email đã nhận thư mời. Sau khi xác nhận email, bạn quay lại trang nhận lời mời."
-          : "Sau khi xác nhận email, bạn chọn đăng ký hồ sơ cửa hàng hoặc tổ chức từ thiện để FoodSave xét duyệt."
+          : fromMarket
+            ? "Sau khi xác nhận email, bạn có thể chọn mua suất hoặc nhận hỗ trợ bằng mã giới thiệu."
+            : "Sau khi xác nhận email, bạn chọn đăng ký hồ sơ cửa hàng hoặc tổ chức từ thiện để FoodSave xét duyệt."
       }
       footer={
         <>
@@ -34,6 +38,17 @@ export default async function RegisterPage(props: PageProps<"/register">) {
           >
             Đăng nhập
           </Link>
+          {fromMarket && (
+            <>
+              {" · "}
+              <Link
+                href={MARKET_PROFILE_PATH}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Dùng số điện thoại
+              </Link>
+            </>
+          )}
         </>
       }
     >

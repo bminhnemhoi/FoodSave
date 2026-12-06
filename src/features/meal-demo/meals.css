@@ -1,0 +1,222 @@
+.meal-demo {
+  --pine: #174d38;
+  background: #faf8f1;
+  color: #20392b;
+  min-height: 100vh;
+}
+.meal-demo header,
+.meal-demo nav,
+.meal-demo main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 14px clamp(16px, 4vw, 54px);
+}
+.meal-demo header,
+.meal-demo nav,
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.meal-demo header {
+  border-bottom: 1px solid #cbd3c2;
+}
+.meal-demo header span,
+.meal-demo small {
+  font-size: 0.8rem;
+}
+.meal-demo header a:last-child {
+  margin-left: auto;
+}
+.wordmark {
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+.meal-demo h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 0.4em 0;
+}
+.meal-demo h2 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0.35em 0;
+}
+.meal-demo p {
+  margin: 0.65em 0;
+}
+.meal-demo main {
+  padding-bottom: 6rem;
+}
+.meal-demo button,
+.meal-demo input {
+  border: 1px solid #a9b5a6;
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+}
+.meal-demo button {
+  cursor: pointer;
+  background: #fff;
+  color: var(--pine);
+}
+.meal-demo button:hover,
+.meal-demo button[aria-current],
+.meal-demo form button,
+.meal-demo article button {
+  background: var(--pine);
+  color: white;
+}
+.meal-demo button:focus-visible,
+.meal-demo input:focus-visible {
+  outline: 3px solid #d89229;
+}
+.intro {
+  padding: 2rem 0 1rem;
+}
+.filters {
+  margin: 1rem 0;
+}
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 20px;
+}
+.meal-grid article,
+.meal-demo section,
+.meal-demo form {
+  background: white;
+  border: 1px solid #d5dacd;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.meal-grid article > img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.meal-grid article > div,
+.meal-demo section,
+.meal-demo form {
+  padding: 1rem;
+}
+.meal-demo section,
+.meal-demo form,
+.meal-demo details {
+  margin: 1rem 0;
+}
+.meal-demo form {
+  display: grid;
+  gap: 10px;
+  max-width: 600px;
+}
+.meal-demo label {
+  display: grid;
+  gap: 4px;
+}
+.meal-demo input {
+  background: white;
+  min-width: 0;
+}
+.meal-demo input[type="checkbox"] {
+  justify-self: start;
+}
+.meal-demo code {
+  overflow-wrap: anywhere;
+}
+.sheet {
+  position: fixed;
+  inset: auto 0 1rem;
+  margin: auto;
+  width: min(94vw, 460px);
+  max-height: 88vh;
+  overflow: auto;
+  z-index: 5;
+  background: #fff;
+  padding: 1.4rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 80px #102b2060;
+}
+.feedback {
+  background: #e1eed9;
+  padding: 0.7rem;
+}
+.meal-demo a {
+  text-decoration: underline;
+}
+.meal-demo .wordmark {
+  text-decoration: none;
+}
+.meal-demo del {
+  color: #61695f;
+}
+@media (max-width: 600px) {
+  .meal-demo nav {
+    gap: 5px;
+  }
+  .meal-demo nav button {
+    font-size: 0.8rem;
+  }
+  .intro {
+    padding-top: 0.7rem;
+  }
+  .meal-demo header span {
+    font-size: 0.7rem;
+  }
+  .meal-demo header a:last-child {
+    font-size: 0.8rem;
+  }
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .referral-card.print-selected,
+  .referral-card.print-selected * {
+    visibility: visible;
+  }
+  .referral-card.print-selected {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .referral-card.print-selected button,
+  .referral-card.print-selected form {
+    display: none;
+  }
+}
+.pickup-screen[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, 520px);
+  max-height: 100dvh;
+  background: white;
+  color: #111;
+  padding: 24px;
+  border: 0;
+  text-align: center;
+}
+.pickup-screen::backdrop {
+  background: #fff;
+}
+.pickup-screen img {
+  width: min(100%, 400px);
+  height: auto;
+  margin: auto;
+}
+.pickup-screen code {
+  display: block;
+  margin: 12px;
+}
+.meal-demo select {
+  background: white;
+  color: #20392b;
+  border: 1px solid #a9b5a6;
+  border-radius: 8px;
+  padding: 0.55rem;
+  max-width: 100%;
+}

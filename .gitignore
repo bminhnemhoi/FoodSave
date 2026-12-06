@@ -48,3 +48,6 @@ public/maplibre/
 
 # Khóa chạy test tuần tự giữa các agent (mkdir nguyên tử)
 .test-lock/
+
+# Ghi chú nội bộ không đưa lên repo công khai
+Changes/

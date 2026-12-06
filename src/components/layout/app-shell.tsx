@@ -2,6 +2,7 @@ import { FlaskConical } from "lucide-react";
 import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
+import { MARKET_PATH } from "@/features/market/links";
 import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { cn } from "@/lib/utils";
 
@@ -96,6 +97,11 @@ export function AppShell({ role, user, orgName, isDemo = false, children }: AppS
             ) : null}
           </div>
           <div className="ml-auto flex shrink-0 items-center gap-1">
+            {!isVolunteer && (
+              <Link className="rounded-md px-2 py-2 text-sm text-primary" href={MARKET_PATH}>
+                Suất ăn
+              </Link>
+            )}
             <NotificationBell />
             <UserMenu name={user.name} email={user.email} orgName={orgName} settingsHref={nav.settingsHref} />
           </div>

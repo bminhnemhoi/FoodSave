@@ -2,18 +2,18 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "FoodSave — Cứu thực phẩm",
+    name: "FoodSave — Cứu thực phẩm & Quỹ Suất treo 0đ",
     short_name: "FoodSave",
     description:
-      "Kết nối thực phẩm dư thừa từ cửa hàng tới tổ chức từ thiện. Tình nguyện viên nhận chuyến, chỉ đường và bàn giao bằng QR.",
+      "Đặt suất ngon cuối ngày giảm 50% từ quán ăn gần bạn và tiếp sức Quỹ Suất treo 0đ minh bạch tại Việt Nam.",
     lang: "vi",
     dir: "ltr",
-    start_url: "/volunteer",
+    start_url: "/suat-cuoi-ngay",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#faf7f0",
-    theme_color: "#1b6b47",
+    background_color: "#f9f6ec",
+    theme_color: "#0e5b60",
     categories: ["social", "food", "lifestyle"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

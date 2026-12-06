@@ -1,0 +1,632 @@
+.container {
+  width: min(calc(100% - var(--gutter) * 2), 1600px);
+  margin-inline: auto;
+  padding-block: clamp(22px, 3.6vw, 48px);
+}
+
+.title {
+  color: var(--forest-dark);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 58ch;
+  margin-block: 12px 0;
+  color: #3a4a44;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid #e2dcc9;
+  border-top: 4px solid #0e5b60;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(5, 68, 71, 0.05);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  align-items: start;
+  gap: clamp(24px, 4.5vw, 64px);
+}
+
+.partnerIntro .lead {
+  max-width: 48ch;
+}
+
+.partnerPhoto,
+.marketPhoto {
+  position: relative;
+  overflow: hidden;
+  background: #054447;
+}
+
+.partnerPhoto img,
+.marketPhoto img {
+  object-fit: cover;
+}
+
+.partnerPhoto {
+  aspect-ratio: 1.7;
+  margin-block-start: 24px;
+  border-top: 4px solid #ffbc38;
+  border-radius: 0;
+  box-shadow: 0 12px 32px rgba(5, 68, 71, 0.14);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.form h2,
+.application h2 {
+  color: #054447;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #13261e;
+}
+
+.form input,
+.form select {
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #c5cdc9;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #13261e;
+  font-size: 0.975rem;
+  font-weight: 500;
+}
+
+.form button {
+  width: fit-content;
+  min-height: 46px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 0;
+  background: #0e5b60;
+  color: #f9f6ec;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.form button:hover {
+  background: #054447;
+}
+
+.form .secondaryButton {
+  border: 2px solid #d24740;
+  background: transparent;
+  color: #d24740;
+}
+
+.form .secondaryButton:hover {
+  background: #fdebe7;
+}
+
+.status {
+  padding: 12px 16px;
+  border-left: 4px solid #0e5b60;
+  border-radius: 0;
+  background: #e6f2ef;
+  color: #054447;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.application {
+  max-width: 780px;
+  margin-block-start: 20px;
+  overflow-wrap: anywhere;
+}
+
+.application .form {
+  max-width: 480px;
+  margin-block-start: 14px;
+}
+
+/* =========================================================
+   CHỢ SUẤT CUỐI NGÀY — ĐỒNG BỘ 100% PHONG CÁCH GFN TRANG CHỦ
+   ========================================================= */
+.market:global(.meal-demo) {
+  --pine: #0e5b60;
+  min-height: auto;
+  background: #f9f6ec;
+  color: #13261e;
+}
+
+.market.container {
+  padding-block-start: 20px;
+  padding-block-end: 64px;
+}
+
+.market:global(.meal-demo) :global(h1) {
+  margin-block: 0.2em 0.35em;
+  color: #054447;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.market:global(.meal-demo) :global(h2) {
+  color: #054447;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.market:global(.meal-demo) nav {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.market:global(.meal-demo) .marketTabs {
+  margin-block-end: 24px;
+  padding-block-end: 0;
+  border-block-end: 2px solid #e2dcc9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.market:global(.meal-demo) .marketTabs button {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid #e2dcc9;
+  border-bottom: 0;
+  border-radius: 0;
+  background: #f3efe2;
+  color: #054447;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.market:global(.meal-demo) .marketTabs button:hover {
+  background: #e6f2ef;
+  color: #054447;
+  border-color: #0e5b60;
+}
+
+.market:global(.meal-demo) .marketTabs button[aria-current="page"] {
+  border-color: #0e5b60;
+  border-bottom: 3px solid #ffbc38;
+  background: #0e5b60;
+  color: #f9f6ec;
+}
+
+.market:global(.meal-demo) :is(button, input, select) {
+  min-height: 44px;
+  border-color: #cfc8b6;
+  color: #13261e;
+}
+
+.market:global(.meal-demo) button {
+  border: 1px solid #cfc8b6;
+  border-radius: 0;
+  background: #ffffff;
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms ease;
+}
+
+.market:global(.meal-demo) :is(button:hover, button[aria-pressed="true"], form button, article button) {
+  border-color: #0e5b60;
+  background: #0e5b60;
+  color: #f9f6ec;
+}
+
+.market:global(.meal-demo) :is(form, article) button {
+  padding: 10px 22px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.market:global(.meal-demo) :is(form, article) button:hover {
+  background: #054447;
+}
+
+.market:global(.meal-demo) :is(button, input, select):focus-visible {
+  outline: 2px solid #0e5b60;
+  outline-offset: 2px;
+}
+
+.market:global(.meal-demo) :is(input, select) {
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.market:global(.meal-demo) input[type="checkbox"] {
+  min-height: auto;
+  accent-color: #0e5b60;
+}
+
+.market:global(.meal-demo) label:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.market:global(.meal-demo) :is(section, form, article, :global(.sheet)) {
+  border-color: #e4dec9;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.market:global(.meal-demo) section {
+  padding: clamp(20px, 2.8vw, 32px);
+  box-shadow: 0 2px 10px rgba(5, 68, 71, 0.04);
+}
+
+.market:global(.meal-demo) form {
+  padding: 22px;
+  border-top: 3px solid #0e5b60;
+}
+
+.market:global(.meal-demo) :global(.sheet) {
+  border-top: 5px solid #ffbc38;
+  box-shadow: 0 28px 80px rgba(5, 68, 71, 0.38);
+}
+
+.market:global(.meal-demo) :global(.sheet)::backdrop {
+  background: rgba(5, 36, 39, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+/* Banner đầu trang chợ — đồng bộ khối .caraway #016D74 của trang chủ */
+.marketIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.85fr);
+  align-items: stretch;
+  overflow: hidden;
+  border-top: 4px solid #ffbc38;
+  border-radius: 0;
+  background: #016d74;
+  color: #f9f6ec;
+  box-shadow: 0 12px 32px rgba(5, 68, 71, 0.14);
+}
+
+.marketIntro[data-support="true"] {
+  border-top-color: #ffbc38;
+  background: #2f8a80;
+}
+
+.marketIntro > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3.6vw, 46px);
+}
+
+.market:global(.meal-demo) .marketIntro h1 {
+  margin: 0;
+  color: #f9f6ec;
+  font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.market:global(.meal-demo) .marketIntro p {
+  max-width: 52ch;
+  margin-block: 12px 0;
+  color: rgba(249, 246, 236, 0.92);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.marketPhoto {
+  min-height: 210px;
+}
+
+/* Thanh lọc tìm kiếm sắc nét */
+.market:global(.meal-demo) :global(.filters) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block: 24px;
+  padding: 14px;
+  border: 1px solid #e4dec9;
+  background: #ffffff;
+}
+
+.market:global(.meal-demo) .marketSearch {
+  position: relative;
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+}
+
+.marketSearch svg {
+  position: absolute;
+  inset-inline-start: 14px;
+  color: #0e5b60;
+  pointer-events: none;
+}
+
+.market:global(.meal-demo) .marketSearch input {
+  width: 100%;
+  padding-inline-start: 42px;
+}
+
+/* Lưới món ăn — đồng bộ thẻ .parsley trên trang chủ */
+.market:global(.meal-demo) :global(.meal-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 24px;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5dfd0;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(5, 68, 71, 0.05);
+  transition:
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 220ms ease;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(5, 68, 71, 0.12);
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article > img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article small {
+  color: #0e5b60;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article h2 {
+  margin-block: 6px 8px;
+  color: #13261e;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article strong {
+  color: #054447;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article del {
+  margin-inline-start: 8px;
+  color: #6b7270;
+  font-size: 0.92rem;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article p {
+  margin-block: 8px 18px;
+  color: #555555;
+  font-size: 0.88rem;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article button {
+  margin-top: auto;
+  width: fit-content;
+  border-color: #a7c5bf;
+  background: #a7c5bf;
+  color: #13261e;
+}
+
+.market:global(.meal-demo) :global(.meal-grid) article button:hover {
+  border-color: #0e5b60;
+  background: #0e5b60;
+  color: #f9f6ec;
+}
+
+.market:global(.meal-demo) :global(.feedback) {
+  border-left: 4px solid #0e5b60;
+  border-radius: 0;
+  background: #e6f2ef;
+  color: #054447;
+  font-weight: 600;
+}
+
+.market .empty {
+  padding: 2rem;
+  border: 1px dashed #c8c1ae;
+  background: #ffffff;
+  text-align: center;
+  font-size: 1rem;
+  color: #4a5a54;
+}
+
+/* Khối Quỹ Suất treo (#quy-suat-treo) — đồng bộ nền vàng #FFBC38 .thyme của trang chủ */
+.market:global(.meal-demo) .marketFund {
+  padding: clamp(26px, 3.5vw, 44px);
+  margin-block: 36px;
+  border: 0;
+  border-left: 8px solid #d24740;
+  background: #ffbc38;
+  color: #13261e;
+}
+
+.market:global(.meal-demo) .marketFund h2 {
+  margin: 0;
+  color: #d24740;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.marketFund progress {
+  display: block;
+  margin-top: 8px;
+  width: min(100%, 460px);
+  height: 12px;
+  accent-color: #054447;
+}
+
+.fundQuickGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 18px 16px;
+}
+
+.market:global(.meal-demo) .fundPresetBtn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid #054447;
+  border-radius: 0;
+  background: #f9f6ec;
+  color: #054447;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.market:global(.meal-demo) .fundPresetBtn:hover {
+  border-color: #054447;
+  background: #054447;
+  color: #f9f6ec;
+}
+
+.market:global(.meal-demo) .fundPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 0;
+  background: #d24740;
+  color: #f9f6ec;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.market:global(.meal-demo) .fundPrimaryBtn:hover {
+  background: #b53731;
+}
+
+.market details {
+  border-bottom: 1px solid #ebe5d5;
+  padding-block: 6px;
+}
+
+.market details > summary {
+  width: 100%;
+  min-height: 44px;
+  padding-block: 10px;
+  color: #054447;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.marketLinks {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.marketLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #0e5b60;
+  font-weight: 700;
+  text-underline-offset: 4px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 750px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .partnerPhoto {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .marketIntro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marketPhoto {
+    display: none;
+  }
+
+  .market:global(.meal-demo) .marketTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+
+  .market:global(.meal-demo) .marketTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .market:global(.meal-demo) .marketTabs button {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .market:global(.meal-demo) :global(.filters) select {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import type { ReactElement } from "react";
+import { redirect } from "next/navigation";
+
+import { SavedMealFrame } from "@/components/brand/saved-meal-frame";
+import styles from "@/components/brand/saved-meal-pages.module.css";
+import { MarketApp } from "@/features/market/app";
+import { MARKET_ADMIN_PATH, MARKET_PATH } from "@/features/market/links";
+import { dashboard, type Market } from "@/features/market/types";
+import { createClient } from "@/server/db/supabase";
+
+import "@/features/meal-demo/meals.css";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Suất cuối ngày",
+  description: "Tìm món còn trong ngày, đặt giá giảm và nhận món tại quán cùng FoodSave.",
+  robots: { index: false, follow: false },
+};
+
+async function loadMarket(): Promise<{ initial: Market; serverNow: number } | null> {
+  const client = await createClient();
+  const { data, error } = await client.rpc("meal_dashboard");
+  const result = dashboard.safeParse(data);
+  if (error || !result.success) {
+    console.error("Không tải được chợ suất ăn FoodSave", error?.code || "invalid_dashboard");
+    return null;
+  }
+  return { initial: result.data, serverNow: Date.now() };
+}
+
+export default async function MarketPage({
+  searchParams,
+}: PageProps<"/suat-cuoi-ngay">): Promise<ReactElement> {
+  const [{ muc }, market] = await Promise.all([searchParams, loadMarket()]);
+  if (muc === "quan-tri" && market?.initial.admin_mfa_required) {
+    redirect(`/admin/mfa?next=${encodeURIComponent(MARKET_ADMIN_PATH)}`);
+  }
+  const initialView =
+    muc === "quan-tri" && market?.initial.admin
+      ? "Admin"
+      : muc === "ho-so"
+        ? "Hồ sơ"
+        : muc === "quy"
+          ? "Khám phá"
+          : undefined;
+
+  if (!market) {
+    return (
+      <SavedMealFrame section="market">
+        <main id="noi-dung" tabIndex={-1} className={styles.container}>
+          <section className={styles.panel} id={muc === "quy" ? "quy-suat-treo" : undefined}>
+            <h1 className={styles.title}>{muc === "quy" ? "Quỹ Suất treo" : "Suất cuối ngày"}</h1>
+            <p className={styles.lead} role="status">
+              Chợ suất ăn tạm thời chưa tải được. Bạn có thể thử lại sau.
+            </p>
+            <form
+              className={styles.form}
+              action={muc === "quy" ? MARKET_PATH + "#quy-suat-treo" : MARKET_PATH}
+              method="get"
+            >
+              {(muc === "quy" || muc === "ho-so") && <input type="hidden" name="muc" value={muc} />}
+              <button type="submit">Tải lại trang</button>
+            </form>
+          </section>
+        </main>
+      </SavedMealFrame>
+    );
+  }
+
+  return <MarketApp key={initialView} {...market} initialView={initialView} />;
+}
