@@ -9,7 +9,7 @@
 
 <p>Nền tảng điều phối thực phẩm dư thừa từ cửa hàng tới tổ chức từ thiện: ghép đơn từ nhiều cửa hàng,<br/>tuyến lấy hàng cho tình nguyện viên, bàn giao bằng QR và sổ tác động có trích nguồn.</p>
 
-[![Demo](https://img.shields.io/badge/demo-foodsave--psi.vercel.app-1B6B47?logo=vercel&logoColor=white)](https://foodsave-psi.vercel.app)
+[![Demo](https://img.shields.io/badge/demo-foodsavevietnam.vercel.app-1B6B47?logo=vercel&logoColor=white)](https://foodsavevietnam.vercel.app)
 [![CI](https://github.com/bminhnemhoi/FoodSave/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bminhnemhoi/FoodSave/actions/workflows/ci.yml)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
@@ -20,6 +20,14 @@
 Dự án dự thi **TISPA 2026**, Giải thưởng Đổi mới sáng tạo công nghệ trong thiện nguyện bền vững<br/>(IEC – ĐHQG TP.HCM và Quỹ Khởi Sự Từ Tâm).
 
 </div>
+
+## Suất giải cứu, Quỹ Suất treo & Bàn giao phát triển
+
+Trang chủ `/` giới thiệu mô hình hai vòng tròn (giải cứu suất ngon cuối ngày giảm 50% và Quỹ Suất treo 0đ minh bạch, hỗ trợ song ngữ VI/EN và cổng góp quỹ trực tiếp không cần đăng nhập). Chợ tại `/suat-cuoi-ngay` hiển thị món đang mở, đơn cá nhân và mục nhận suất treo 0đ (`/suat-cuoi-ngay?muc=ho-so`). Đăng ký đối tác tại `/doi-tac`. Luồng điều phối lô tặng nằm ở `/dieu-phoi`. Khi chạy local, `/demo` cung cấp kịch bản đổi vai và thanh toán mô phỏng.
+
+- **Tài liệu bàn giao toàn quyền phát triển & deploy (cho Minh):** [docs/HANDOVER-MINH.md](docs/HANDOVER-MINH.md)
+- **Kế hoạch Build 6 tháng & hướng dẫn demo:** [docs/KE-HOACH-BUILD.md](docs/KE-HOACH-BUILD.md)
+- **Bảng dự toán Build 26,3 triệu VNĐ (Excel):** [FoodSave_DuToan_Build_26_3_Trieu.xlsx](FoodSave_DuToan_Build_26_3_Trieu.xlsx)
 
 > [!NOTE]
 > **Số liệu đo trên mã nguồn ngày 17–18/10/2026. Mã ứng dụng tương đương commit `54d2f00` (09/10/2026).**
@@ -101,8 +109,8 @@ Nguyên tắc xuyên suốt: **không có tính năng giả**. Số liệu hiể
 
 | Mục | Thông tin |
 |---|---|
-| Production | <https://foodsave-psi.vercel.app>. Chưa có tên miền riêng ([ADR-011](docs/adr/ADR-011-khong-domain-gmail-smtp.md)). |
-| Health check | <https://foodsave-psi.vercel.app/api/health> |
+| Production | <https://foodsavevietnam.vercel.app> (dự phòng: <https://foodsave-psi.vercel.app>). Chưa gắn tên miền riêng ([ADR-011](docs/adr/ADR-011-khong-domain-gmail-smtp.md)). |
+| Health check | <https://foodsavevietnam.vercel.app/api/health> |
 | Tài khoản thử | 3 vai: Cửa hàng, Tổ chức, Tình nguyện viên. Mật khẩu và hướng dẫn đăng nhập được nhóm gửi riêng cho Ban tổ chức và giám khảo, không có trong repo. Giám khảo không có tài khoản Admin. Phần duyệt hồ sơ do nhóm trình diễn bằng tài khoản Admin có MFA. |
 | Dữ liệu | Mọi dữ liệu giám khảo thấy là dữ liệu demo (`is_demo`, tên hư cấu). Các cổng hiện banner "Bạn đang xem dữ liệu demo". Tổ chức demo không ghép được với cửa hàng hay tổ chức thật. Production còn vài tài khoản thử nội bộ không phải demo; sổ tác động thật đang là 0 kg. |
 | Thiết bị | Laptop: Chrome, Edge hoặc Safari bản mới. Điện thoại: mở địa chỉ trên rồi chọn "Thêm vào màn hình chính" để dùng như ứng dụng. |
@@ -626,6 +634,8 @@ E2E chưa có trong CI, đang chạy trên máy với Supabase local. Kết qu�
 
 | Tài liệu | Nội dung |
 |---|---|
+| [docs/HANDOVER-MINH.md](docs/HANDOVER-MINH.md) | Hướng dẫn bàn giao toàn quyền phát triển, cấu hình env, deploy Vercel / Supabase / VPS Hostinger |
+| [docs/KE-HOACH-BUILD.md](docs/KE-HOACH-BUILD.md) | Kịch bản trình diễn 3 phút, kế hoạch Build 6 tháng và vận hành SePay / OTP |
 | [docs/PRD.md](docs/PRD.md) | Yêu cầu sản phẩm, user story, acceptance criteria |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc, provider adapter, luồng request |
 | [docs/adr/](docs/adr/) | 13 quyết định kiến trúc, ADR-001 đến ADR-013 |
