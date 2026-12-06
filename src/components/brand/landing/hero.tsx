@@ -20,37 +20,37 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-heading" className="relative bg-[#016D74] text-[#F9F6EC]">
-      {/* Ảnh thực phẩm cắt nền kích thước lớn & nghiêng nhiều góc độ sinh động hai bên mép Hero */}
+      {/* Ảnh thực phẩm cắt nền cỡ lớn, ôm sát khung chữ với vị trí & góc nghiêng ngẫu nhiên sinh động */}
       <FloatingCutout
         src="/brand/cutouts/banh-mi.png"
         direction="left"
         delay={0.18}
-        className="absolute top-14 -left-24 hidden w-[260px] rotate-[-20deg] xl:block 2xl:-left-16 2xl:w-[370px]"
+        className="absolute top-3 -left-14 hidden w-[295px] rotate-[-28deg] min-[1400px]:-left-2 min-[1400px]:w-[340px] xl:block 2xl:left-2 2xl:w-[375px]"
       />
       <FloatingCutout
         src="/brand/cutouts/avocado-citrus.png"
         direction="right"
         delay={0.24}
-        className="absolute top-14 -right-24 hidden w-[260px] rotate-[18deg] xl:block 2xl:-right-14 2xl:w-[360px]"
+        className="absolute top-16 -right-12 hidden w-[290px] rotate-[13deg] min-[1400px]:-right-1 min-[1400px]:w-[340px] xl:block 2xl:right-4 2xl:w-[370px]"
       />
       <FloatingCutout
         src="/brand/cutouts/strawberries.png"
         direction="left"
         delay={0.32}
-        className="absolute top-[320px] -left-10 hidden w-44 rotate-[26deg] xl:block 2xl:-left-6 2xl:w-56"
+        className="absolute top-[296px] left-2 hidden w-[230px] rotate-[33deg] min-[1400px]:left-10 min-[1400px]:w-[265px] xl:block 2xl:left-14 2xl:w-[290px]"
       />
       <FloatingCutout
         src="/brand/cutouts/oranges.png"
         direction="right"
         delay={0.36}
-        className="absolute top-[330px] -right-12 hidden w-48 rotate-[-18deg] xl:block 2xl:-right-8 2xl:w-60"
+        className="absolute top-[352px] right-4 hidden w-[245px] rotate-[-24deg] min-[1400px]:right-12 min-[1400px]:w-[290px] xl:block 2xl:right-16 2xl:w-[320px]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-col items-center px-6 pt-10 pb-14 text-center sm:px-10 sm:pt-12 sm:pb-16 lg:px-14">
         <Reveal direction="down" distance={26}>
           <h1
             id="hero-heading"
-            className="mx-auto max-w-[740px] text-[28px] leading-[1.28] font-bold tracking-[-0.015em] text-[#F9F6EC] sm:text-[36px] lg:text-[40px] xl:max-w-[740px] 2xl:max-w-[880px] 2xl:text-[44px]"
+            className="mx-auto max-w-[740px] text-[28px] leading-[1.28] font-bold tracking-[-0.015em] text-[#F9F6EC] sm:text-[36px] lg:text-[40px] xl:max-w-[740px] 2xl:max-w-[820px] 2xl:text-[44px]"
           >
             {isVi
               ? "Hàng triệu người đang thiếu bữa ăn đủ đầy trong khi gần 1/3 lượng thực phẩm bị thất thoát hoặc lãng phí. Điều đó không nhất thiết phải tiếp diễn."
