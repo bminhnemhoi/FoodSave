@@ -26,8 +26,8 @@ export default async function RegisterPage(props: PageProps<"/register">) {
         fromInvite
           ? "Dùng đúng địa chỉ email đã nhận thư mời. Sau khi xác nhận email, bạn quay lại trang nhận lời mời."
           : fromMarket
-            ? "Sau khi xác nhận email, bạn có thể chọn mua suất hoặc nhận hỗ trợ bằng mã giới thiệu."
-            : "Sau khi xác nhận email, bạn chọn đăng ký hồ sơ cửa hàng hoặc tổ chức từ thiện để FoodSave xét duyệt."
+            ? "Sau khi xác nhận email, bạn có thể chọn mua suất cuối ngày hoặc nhận suất treo 0đ bằng mã giới thiệu."
+            : "Tạo tài khoản cá nhân để đặt suất ngon cuối ngày giảm 50% hoặc kích hoạt mã nhận suất treo 0đ."
       }
       footer={
         <>

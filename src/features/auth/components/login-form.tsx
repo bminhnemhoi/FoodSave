@@ -121,7 +121,7 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
       </div>
 
       {method === "email" ? (
-        <form action={action} className="flex flex-col gap-5" noValidate>
+        <form action={action} className="flex flex-col gap-4" noValidate>
           {notice && state.status === "idle" ? (
             <FormMessage state={{ status: "error", message: notice }} />
           ) : null}

@@ -32,7 +32,7 @@ export function RegisterForm({ next }: { next?: string }) {
   }
 
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form action={action} className="flex flex-col gap-3" noValidate>
       <FormMessage state={state} />
       {next ? <input type="hidden" name="next" value={next} /> : null}
       <TextField
@@ -53,25 +53,27 @@ export function RegisterForm({ next }: { next?: string }) {
         defaultValue={state.values?.email}
         error={state.fieldErrors?.email}
       />
-      <TextField
-        label="Mật khẩu"
-        name="password"
-        type="password"
-        autoComplete="new-password"
-        required
-        hint="Ít nhất 8 ký tự, gồm cả chữ và số."
-        error={state.fieldErrors?.password}
-      />
-      <TextField
-        label="Nhập lại mật khẩu"
-        name="confirmPassword"
-        type="password"
-        autoComplete="new-password"
-        required
-        error={state.fieldErrors?.confirmPassword}
-      />
-      <div className="flex flex-col gap-2">
-        <label className="flex items-start gap-3 text-sm text-ink-muted">
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <TextField
+          label="Mật khẩu"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          required
+          hint="≥ 8 ký tự, gồm chữ và số."
+          error={state.fieldErrors?.password}
+        />
+        <TextField
+          label="Nhập lại mật khẩu"
+          name="confirmPassword"
+          type="password"
+          autoComplete="new-password"
+          required
+          error={state.fieldErrors?.confirmPassword}
+        />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <label className="flex items-start gap-2.5 text-[13px] leading-snug text-ink-muted">
           <Checkbox
             name="acceptTerms"
             className="mt-0.5"
