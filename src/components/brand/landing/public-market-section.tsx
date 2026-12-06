@@ -129,18 +129,18 @@ export function PublicMarketSection() {
       <section aria-labelledby="rosemary-heading" className="relative bg-[#F9F6EC] py-12 sm:py-16">
         <div className="relative mx-auto w-full max-w-[1680px] px-6 sm:px-10 lg:px-14">
           <div className="relative bg-[#2F8A80] px-7 py-14 text-[#F9F6EC] shadow-lg sm:px-12 sm:py-18 lg:px-16">
-            {/* Hai ảnh thực phẩm cắt nền cỡ đại & nghiêng góc sinh động hai góc phải */}
+            {/* Hai ảnh thực phẩm cắt nền cỡ lớn & nghiêng góc sinh động hai góc phải — giữ trọn trong khung nhìn */}
             <FloatingCutout
               src="/brand/cutouts/bakery-cluster.png"
               direction="right"
               delay={0.18}
-              className="absolute -top-20 -right-10 hidden w-72 rotate-[15deg] lg:block xl:w-[340px] 2xl:w-[380px]"
+              className="absolute -top-18 right-5 hidden w-60 rotate-[14deg] lg:block xl:right-7 xl:w-[285px] 2xl:w-[325px]"
             />
             <FloatingCutout
               src="/brand/cutouts/bento-box.png"
               direction="right"
               delay={0.26}
-              className="absolute -right-10 -bottom-20 hidden w-68 rotate-[-14deg] lg:block xl:w-[320px] 2xl:w-[360px]"
+              className="absolute right-5 -bottom-18 hidden w-56 rotate-[-13deg] lg:block xl:right-7 xl:w-[270px] 2xl:w-[305px]"
             />
 
             <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -343,24 +343,24 @@ export function PublicMarketSection() {
         aria-labelledby="impact-heading"
         className="relative bg-[#FFBC38] pt-20 pb-24 text-[#D24740] sm:pt-24 sm:pb-28"
       >
-        {/* Ảnh dưa hấu, dứa tươi & rau củ cắt nền đặt tại vùng trống ranh giới trên & dưới phải */}
+        {/* Ảnh dưa hấu, dứa tươi & rau củ cắt nền đặt tại vùng trống — giữ trọn 100% trong khung nhìn */}
         <FloatingCutout
           src="/brand/cutouts/watermelon.png"
           direction="right"
           delay={0.12}
-          className="absolute -top-8 -right-10 hidden w-56 rotate-[-14deg] lg:block xl:w-64 2xl:w-72"
+          className="absolute -top-8 right-7 hidden w-52 rotate-[-14deg] lg:block xl:right-10 xl:w-60 2xl:right-14 2xl:w-68"
         />
         <FloatingCutout
           src="/brand/cutouts/pineapple.png"
           direction="right"
           delay={0.16}
-          className="absolute right-[240px] -bottom-22 hidden w-44 rotate-[16deg] xl:block 2xl:right-[300px] 2xl:w-52"
+          className="absolute right-[290px] -bottom-22 hidden w-44 rotate-[16deg] xl:block 2xl:right-[360px] 2xl:w-52"
         />
         <FloatingCutout
           src="/brand/cutouts/vegetables.png"
           direction="right"
           delay={0.22}
-          className="absolute -right-10 -bottom-24 hidden w-56 rotate-[-16deg] lg:block xl:w-64 2xl:w-72"
+          className="absolute right-7 -bottom-24 hidden w-52 rotate-[-14deg] lg:block xl:right-10 xl:w-60 2xl:right-14 2xl:w-68"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1680px] px-6 sm:px-10 lg:px-14">
@@ -541,12 +541,12 @@ export function PublicMarketSection() {
         aria-labelledby="partner-heading"
         className="relative bg-[#ED755B] py-20 text-[#F9F6EC] sm:py-24"
       >
-        {/* Ảnh trái cây nhiệt đới cắt nền cỡ đại nghiêng góc sinh động góc dưới phải */}
+        {/* Ảnh trái cây nhiệt đới cắt nền cỡ lớn nghiêng góc sinh động góc dưới phải — giữ trọn trong khung nhìn */}
         <FloatingCutout
           src="/brand/cutouts/tropical-fruits.png"
           direction="right"
           delay={0.18}
-          className="absolute -right-12 -bottom-8 hidden w-76 rotate-[12deg] lg:block xl:w-[350px] 2xl:w-[400px]"
+          className="absolute right-7 -bottom-8 hidden w-64 rotate-[12deg] lg:block xl:right-10 xl:w-[295px] 2xl:right-14 2xl:w-[335px]"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1680px] px-6 sm:px-10 lg:px-14">

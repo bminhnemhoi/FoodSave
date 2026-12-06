@@ -90,15 +90,17 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
       <div
         role="tablist"
         aria-label="Phương thức đăng nhập"
-        className="bg-bg-subtle grid grid-cols-2 gap-2 rounded-lg p-1"
+        className="grid grid-cols-2 border border-[#E2DCC9] bg-[#F9F6EC] p-1"
       >
         <button
           type="button"
           role="tab"
           aria-selected={method === "email"}
           onClick={() => setMethod("email")}
-          className={`min-h-10 rounded-md px-3 text-sm font-medium transition-colors ${
-            method === "email" ? "bg-surface text-ink shadow-1" : "text-ink-muted hover:text-ink"
+          className={`min-h-10 cursor-pointer px-3 text-[13px] font-extrabold tracking-[0.03em] uppercase transition-colors ${
+            method === "email"
+              ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
+              : "text-[#054447] hover:bg-[#EAE4D4]/70"
           }`}
         >
           Email & mật khẩu
@@ -108,8 +110,10 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
           role="tab"
           aria-selected={method === "phone"}
           onClick={() => setMethod("phone")}
-          className={`min-h-10 rounded-md px-3 text-sm font-medium transition-colors ${
-            method === "phone" ? "bg-surface text-ink shadow-1" : "text-ink-muted hover:text-ink"
+          className={`min-h-10 cursor-pointer px-3 text-[13px] font-extrabold tracking-[0.03em] uppercase transition-colors ${
+            method === "phone"
+              ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
+              : "text-[#054447] hover:bg-[#EAE4D4]/70"
           }`}
         >
           Số điện thoại (OTP)

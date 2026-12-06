@@ -559,3 +559,25 @@ html:has([data-fullscreen-dialog][data-state="open"]) [data-sonner-toaster] {
     }
   }
 }
+
+/* Hiệu ứng thở rất nhẹ trên GPU (chỉ transform) cho các ảnh thực phẩm cắt nền ở landing page. */
+@keyframes fs-cutout-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.016);
+  }
+}
+
+.fs-cutout-breathe {
+  animation: fs-cutout-breathe 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-cutout-breathe {
+    animation: none;
+  }
+}

@@ -26,13 +26,13 @@ export function CommunityApproach() {
         src="/brand/cutouts/bell-peppers.png"
         direction="left"
         delay={0.16}
-        className="absolute -top-14 -left-20 hidden w-[260px] rotate-[20deg] xl:block 2xl:-left-10 2xl:w-[340px]"
+        className="absolute -top-12 left-7 hidden w-[200px] rotate-[16deg] min-[1400px]:left-10 min-[1400px]:w-[245px] xl:block 2xl:left-14 2xl:w-[280px]"
       />
       <FloatingCutout
         src="/brand/cutouts/bamboo-tray.png"
         direction="right"
         delay={0.2}
-        className="absolute -top-16 -right-20 hidden w-[270px] rotate-[16deg] xl:block 2xl:-right-10 2xl:w-[350px]"
+        className="absolute -top-14 right-7 hidden w-[210px] rotate-[14deg] min-[1400px]:right-10 min-[1400px]:w-[255px] xl:block 2xl:right-14 2xl:w-[290px]"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1680px] px-6 sm:px-10 lg:px-14">

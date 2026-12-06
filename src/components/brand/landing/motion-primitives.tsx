@@ -360,22 +360,28 @@ export function FloatingCutout({
   direction?: "up" | "left" | "right";
 }) {
   const reduced = useSafeReducedMotion();
-  const initialX = direction === "left" ? -36 : direction === "right" ? 36 : 0;
-  const initialY = direction === "up" ? 32 : 0;
+  const initialX = direction === "left" ? -28 : direction === "right" ? 28 : 0;
+  const initialY = direction === "up" ? 24 : 0;
 
   return (
-    <motion.img
-      src={src}
-      alt={alt}
+    <motion.div
       aria-hidden={alt === "" ? true : undefined}
-      loading="lazy"
-      decoding="async"
-      initial={reduced ? false : { opacity: 0, x: initialX, y: initialY, scale: 0.94 }}
+      initial={reduced ? false : { opacity: 0, x: initialX, y: initialY, scale: 0.95 }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.8, delay, ease: EASE_OUT }}
-      className={`pointer-events-none z-30 drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)] select-none ${className ?? ""}`}
-    />
+      transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : delay, ease: EASE_OUT }}
+      className={`pointer-events-none z-30 select-none ${className ?? ""}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        style={{ animationDelay: `${(delay * 5).toFixed(2)}s` }}
+        className="fs-cutout-breathe block h-auto w-full drop-shadow-[0_6px_8px_rgba(7,31,33,0.16)] drop-shadow-[0_18px_20px_rgba(7,31,33,0.28)]"
+      />
+    </motion.div>
   );
 }
 

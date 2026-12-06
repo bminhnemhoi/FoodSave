@@ -20,30 +20,30 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-heading" className="relative bg-[#016D74] text-[#F9F6EC]">
-      {/* Ảnh thực phẩm cắt nền cỡ lớn, ôm sát khung chữ với vị trí & góc nghiêng ngẫu nhiên sinh động */}
+      {/* Ảnh thực phẩm cắt nền cỡ lớn, ôm sát khung chữ với vị trí & góc nghiêng ngẫu nhiên — giữ trọn 100% trong khung nhìn */}
       <FloatingCutout
         src="/brand/cutouts/banh-mi.png"
         direction="left"
         delay={0.18}
-        className="absolute top-3 -left-14 hidden w-[295px] rotate-[-28deg] min-[1400px]:-left-2 min-[1400px]:w-[340px] xl:block 2xl:left-2 2xl:w-[375px]"
+        className="absolute top-5 left-5 hidden w-[210px] rotate-[-24deg] min-[1400px]:left-8 min-[1400px]:w-[270px] xl:block 2xl:left-12 2xl:w-[310px]"
       />
       <FloatingCutout
         src="/brand/cutouts/avocado-citrus.png"
         direction="right"
         delay={0.24}
-        className="absolute top-16 -right-12 hidden w-[290px] rotate-[13deg] min-[1400px]:-right-1 min-[1400px]:w-[340px] xl:block 2xl:right-4 2xl:w-[370px]"
+        className="absolute top-16 right-5 hidden w-[210px] rotate-[14deg] min-[1400px]:right-8 min-[1400px]:w-[270px] xl:block 2xl:right-12 2xl:w-[305px]"
       />
       <FloatingCutout
         src="/brand/cutouts/strawberries.png"
         direction="left"
         delay={0.32}
-        className="absolute top-[296px] left-2 hidden w-[230px] rotate-[33deg] min-[1400px]:left-10 min-[1400px]:w-[265px] xl:block 2xl:left-14 2xl:w-[290px]"
+        className="absolute top-[312px] left-12 hidden w-[180px] rotate-[24deg] min-[1400px]:left-14 min-[1400px]:w-[220px] xl:block 2xl:left-18 2xl:w-[250px]"
       />
       <FloatingCutout
         src="/brand/cutouts/oranges.png"
         direction="right"
         delay={0.36}
-        className="absolute top-[352px] right-4 hidden w-[245px] rotate-[-24deg] min-[1400px]:right-12 min-[1400px]:w-[290px] xl:block 2xl:right-16 2xl:w-[320px]"
+        className="absolute top-[356px] right-8 hidden w-[215px] rotate-[-20deg] min-[1400px]:right-12 min-[1400px]:w-[260px] xl:block 2xl:right-16 2xl:w-[295px]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-col items-center px-6 pt-10 pb-14 text-center sm:px-10 sm:pt-12 sm:pb-16 lg:px-14">

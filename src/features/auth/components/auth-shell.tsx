@@ -1,83 +1,42 @@
-import { ArrowLeft, BookCheck, CircleCheck, Timer } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { gfnFont } from "@/components/brand/fonts";
 import { Logo } from "@/components/brand/logo";
-import { IllustrativeTag } from "@/components/brand/marketing";
 import { photo, type PhotoId } from "@/components/brand/photos";
-import { FreshnessBadge } from "@/components/labels/freshness-badge";
+import { MARKET_PATH } from "@/features/market/links";
 import { cn } from "@/lib/utils";
 
-/** Bối cảnh ảnh + câu dẫn của từng trang xác thực. */
+/** Bối cảnh ảnh + câu dẫn đồng bộ phong cách biên tập trang chủ FoodSave cho các trang xác thực. */
 export type AuthScene = "login" | "register" | "recover";
 
-const SCENES: Record<AuthScene, { photo: PhotoId; headline: string; position: string }> = {
+const SCENES: Record<
+  AuthScene,
+  { eyebrow: string; photo: PhotoId; headline: string; body: string; position: string }
+> = {
   login: {
+    eyebrow: "Cùng FoodSave sẻ chia",
     photo: "trao-hop-thuc-pham",
     headline: "Mỗi suất ăn được cứu là một bữa cơm trọn vẹn được trao đi.",
+    body: "Một tài khoản duy nhất kết nối người mua tiết kiệm cuối ngày, người nhận suất treo 0đ, quán ăn và tổ chức thiện nguyện.",
     position: "object-[50%_40%]",
   },
   register: {
+    eyebrow: "Tham gia cộng đồng",
     photo: "banh-mi-ngot-tiem-banh",
-    headline: "Thực phẩm còn tốt đáng được tới tay người cần.",
+    headline: "Thực phẩm còn ngon xứng đáng tới đúng tay người cần.",
+    body: "Tạo tài khoản cá nhân để đặt suất cuối ngày giảm 50% hoặc kích hoạt mã nhận suất treo 0đ từ tổ chức thiện nguyện.",
     position: "object-[50%_45%]",
   },
   recover: {
+    eyebrow: "Bảo vệ tài khoản",
     photo: "rau-cu-cho-gia-lai",
-    headline: "Tài khoản của bạn — an toàn, riêng tư, minh bạch.",
+    headline: "An toàn, riêng tư và minh bạch trong từng bước xác thực.",
+    body: "Khôi phục quyền truy cập tài khoản FoodSave của bạn nhanh chóng để tiếp tục hành trình cứu thực phẩm.",
     position: "object-[50%_35%]",
   },
 };
-
-/** Thẻ nổi minh họa — luôn gắn nhãn "Minh họa", đồng bộ bảng màu FoodSave. */
-function SceneCard({ scene }: { scene: AuthScene }) {
-  const base =
-    "flex w-fit max-w-xs flex-col gap-1.5 border-l-4 border-[#FFBC38] bg-[#F9F6EC] p-4 text-sm leading-5 text-[#13261E] shadow-xl";
-  if (scene === "register") {
-    return (
-      <div className={base}>
-        <div className="flex items-center justify-between gap-3">
-          <FreshnessBadge label="red" size="sm" />
-          <IllustrativeTag />
-        </div>
-        <p className="font-bold text-[#054447]">Bánh mì ngọt · 24 cái</p>
-        <p className="flex items-center gap-1 text-[#4A5A54] tabular-nums">
-          <Timer aria-hidden className="size-4 text-[#0E5B60]" />
-          Cần lấy trước 21:00
-        </p>
-      </div>
-    );
-  }
-  if (scene === "recover") {
-    return (
-      <div className={base}>
-        <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1 rounded bg-[#E6F2EF] px-2 py-0.5 text-xs leading-4 font-bold text-[#054447]">
-            <BookCheck aria-hidden className="size-3.5 text-[#0E5B60]" />
-            Sổ tác động
-          </span>
-          <IllustrativeTag />
-        </div>
-        <p className="font-bold text-[#054447]">Mọi bàn giao đều có dấu vết</p>
-        <p className="text-[#4A5A54]">Ai giao, ai nhận, bao nhiêu, lúc nào.</p>
-      </div>
-    );
-  }
-  return (
-    <div className={base}>
-      <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-1 text-xs leading-4 font-bold text-[#0E5B60]">
-          <CircleCheck aria-hidden className="size-3.5" />
-          Đã bàn giao
-        </span>
-        <IllustrativeTag />
-      </div>
-      <p className="font-bold text-[#054447]">18 ổ bánh mì cho Mái ấm Ánh Dương</p>
-      <p className="text-[#4A5A54] tabular-nums">Đối soát minh bạch · 19:42</p>
-    </div>
-  );
-}
 
 type AuthShellProps = {
   title: string;
@@ -89,17 +48,18 @@ type AuthShellProps = {
 };
 
 /**
- * Khung chung đồng bộ giao diện FoodSave (#054447 / #0E5B60 / #F9F6EC / #FFBC38 + Montserrat)
- * cho các trang công khai xác thực (/login, /register, /forgot-password, /reset-password).
+ * Khung xác thực đồng bộ 100% ngôn ngữ thị giác trang chủ FoodSave
+ * (header #054447/#0E5B60, nền giấy ấm #F9F6EC, khối biên tập #016D74 + điểm nhấn #FFBC38, font Montserrat).
  */
 export function AuthShell({ title, description, children, footer, scene = "login" }: AuthShellProps) {
   const s = SCENES[scene];
   const p = photo(s.photo);
+
   return (
-    <main
+    <div
       className={cn(
         gfnFont.variable,
-        "grid min-h-dvh grid-rows-[auto_1fr] bg-[#F9F6EC] font-[family-name:var(--font-gfn)] text-[#13261E] antialiased lg:grid-cols-[1fr_1.15fr] lg:grid-rows-1",
+        "flex min-h-dvh flex-col bg-[#F9F6EC] font-[family-name:var(--font-gfn)] text-[#13261E] antialiased",
       )}
       style={
         {
@@ -111,93 +71,130 @@ export function AuthShell({ title, description, children, footer, scene = "login
         } as React.CSSProperties
       }
     >
-      <aside className="relative isolate flex h-40 flex-col justify-between overflow-hidden bg-[#016D74] p-5 text-[#F9F6EC] sm:h-48 sm:px-8 lg:h-auto lg:min-h-dvh lg:p-12">
-        <Image
-          src={p.src}
-          alt=""
-          fill
-          preload
-          placeholder="blur"
-          sizes="(min-width: 1024px) 48vw, 100vw"
-          className={cn("-z-20 object-cover opacity-55", s.position)}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-br from-[#054447]/92 via-[#016D74]/82 to-[#054447]/92"
-        />
-
-        <Link
-          href="/"
-          aria-label="FoodSave – Về trang chủ"
-          className="inline-flex w-fit items-center gap-2.5 focus-visible:outline-white"
-        >
-          <Logo variant="mark" tone="white" decorative className="size-9 sm:size-11" />
-          <span className="text-[24px] leading-none font-extrabold tracking-[-0.03em] text-[#F9F6EC] sm:text-[28px]">
-            Food<span className="text-[#FFBC38]">Save</span>
-          </span>
-        </Link>
-
-        <p className="text-sm font-semibold text-[#F9F6EC]/90 lg:hidden">
-          Cứu thực phẩm cuối ngày · Quỹ Suất treo 0đ minh bạch.
-        </p>
-
-        <div className="hidden max-w-md flex-col gap-6 lg:flex">
-          <SceneCard scene={scene} />
-          <div className="h-[3px] w-16 bg-[#FFBC38]" aria-hidden />
-          <div className="flex flex-col gap-3">
-            <p className="text-[32px] leading-[1.18] font-extrabold tracking-[-0.015em] text-[#F9F6EC]">
-              {s.headline}
-            </p>
-            <p className="text-[16px] leading-[1.6] text-[#F9F6EC]/85">
-              Cửa hàng, tổ chức từ thiện và cộng đồng cùng kết nối — giải cứu thực phẩm dư thừa và trao bữa ăn
-              0đ đầy tôn trọng.
-            </p>
-          </div>
-          <p className="text-xs font-medium text-[#F9F6EC]/70">
-            FoodSave Vietnam ·{" "}
-            <Link
-              href="/credits"
-              className="underline underline-offset-4 hover:text-[#FFBC38] focus-visible:outline-white"
-            >
-              Nguồn ảnh
+      {/* Thanh header thương hiệu đồng bộ với trang chủ & /suat-cuoi-ngay */}
+      <header className="sticky top-0 z-40 w-full shadow-md">
+        <div className="hidden bg-[#054447] text-[#F9F6EC] md:block">
+          <div className="mx-auto flex h-7 w-full max-w-[1680px] items-center justify-end gap-5 px-6 text-[11px] font-bold tracking-[0.07em] uppercase lg:px-12">
+            <Link href="/" className="whitespace-nowrap transition-colors hover:text-[#FFBC38]">
+              Trang chủ
             </Link>
-          </p>
+            <Link href={MARKET_PATH} className="whitespace-nowrap transition-colors hover:text-[#FFBC38]">
+              Suất cuối ngày
+            </Link>
+            <Link href="/doi-tac" className="whitespace-nowrap transition-colors hover:text-[#FFBC38]">
+              Đăng ký đối tác
+            </Link>
+          </div>
         </div>
-      </aside>
-
-      <section className="flex flex-col items-center justify-between px-4 py-7 sm:px-8 sm:py-10 lg:justify-center">
-        <div className="w-full max-w-[480px]">
-          <div className="mb-5 flex items-center justify-between">
+        <div className="border-b border-white/10 bg-[#0E5B60]">
+          <div className="mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5 lg:px-12">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.06em] text-[#0E5B60] uppercase transition-colors hover:text-[#054447]"
+              aria-label="FoodSave – Về trang chủ"
+              className="group inline-flex shrink-0 items-center gap-1.5 focus-visible:outline-white sm:gap-2.5"
             >
-              <ArrowLeft className="size-4" aria-hidden />
-              <span>Về trang chủ</span>
+              <Logo
+                variant="mark"
+                tone="white"
+                decorative
+                className="size-7 transition-transform duration-200 group-hover:scale-105 sm:size-10"
+              />
+              <span className="text-[18px] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap text-[#F9F6EC] sm:text-[26px]">
+                Food<span className="text-[#FFBC38]">Save</span>
+              </span>
             </Link>
-            <Link
-              href="/suat-cuoi-ngay"
-              className="text-xs font-bold tracking-[0.06em] text-[#555555] uppercase hover:text-[#0E5B60]"
-            >
-              Xem suất cuối ngày
-            </Link>
-          </div>
 
-          <div className="border border-[#E2DCC9] bg-white p-6 shadow-sm sm:p-9">
-            <div className="mb-4 h-1 w-14 bg-[#FFBC38]" aria-hidden />
-            <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.015em] text-[#054447] sm:text-[32px]">
-              {title}
-            </h1>
-            {description ? (
-              <div className="mt-2.5 text-[15px] leading-[1.6] text-[#4A5A54]">{description}</div>
-            ) : null}
-            <div className="mt-7">{children}</div>
-            {footer ? (
-              <div className="mt-7 border-t border-[#EAE4D4] pt-5 text-sm text-[#4A5A54]">{footer}</div>
-            ) : null}
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <Link
+                href="/"
+                className="hidden min-h-9 items-center gap-1.5 px-2.5 text-[12px] font-bold tracking-[0.04em] whitespace-nowrap text-[#F9F6EC] uppercase transition-colors hover:bg-white/10 sm:inline-flex sm:min-h-10 sm:px-3.5 sm:text-[13px]"
+              >
+                <ArrowLeft className="size-4" aria-hidden />
+                <span>Trang chủ</span>
+              </Link>
+              <Link
+                href={MARKET_PATH}
+                className="inline-flex min-h-9 items-center justify-center bg-[#FFBC38] px-3 text-[12px] font-extrabold tracking-[0.05em] whitespace-nowrap text-[#13261E] uppercase shadow-sm transition-colors hover:bg-[#ffd066] sm:min-h-10 sm:px-5 sm:text-[13px]"
+              >
+                Xem suất ăn
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
-    </main>
+      </header>
+
+      {/* Bố cục biên tập 2 cột trên nền giấy ấm #F9F6EC */}
+      <main
+        id="noi-dung"
+        className="mx-auto flex w-full max-w-[1280px] flex-1 items-center px-4 py-8 sm:px-8 sm:py-12 lg:px-12"
+      >
+        <div className="grid w-full items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Cột trái: Khối biên tập #016D74 đồng bộ Hero trang chủ (không còn thẻ "Minh họa") */}
+          <aside className="hidden flex-col justify-between bg-[#016D74] p-10 text-[#F9F6EC] shadow-lg lg:col-span-6 lg:flex">
+            <div>
+              <p className="text-[20px] leading-snug font-light text-[#FFBC38]">{s.eyebrow}</p>
+              <h2 className="mt-2 text-[30px] leading-[1.2] font-extrabold tracking-[-0.015em] text-[#F9F6EC] uppercase xl:text-[34px]">
+                {s.headline}
+              </h2>
+              <div className="my-6 h-[3px] w-16 bg-[#FFBC38]" aria-hidden />
+              <p className="text-[16px] leading-[1.65] text-[#F9F6EC]/90">{s.body}</p>
+            </div>
+
+            <div className="mt-8">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-t-4 border-[#FFBC38] bg-[#054447] shadow-xl">
+                <Image
+                  src={p.src}
+                  alt=""
+                  fill
+                  preload
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 44vw, 100vw"
+                  className={cn("object-cover", s.position)}
+                />
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/15 pt-5 text-[13px] text-[#F9F6EC]/85">
+                <span>Quán ăn hoặc tổ chức thiện nguyện mới?</span>
+                <Link
+                  href="/doi-tac"
+                  className="inline-flex shrink-0 items-center gap-1 font-extrabold tracking-[0.04em] text-[#FFBC38] uppercase underline-offset-4 hover:underline"
+                >
+                  <span>Đăng ký đối tác</span>
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </Link>
+              </div>
+            </div>
+          </aside>
+
+          {/* Cột phải: Thẻ biểu mẫu kiến trúc gọn gàng, tương phản rõ */}
+          <section className="flex flex-col justify-center lg:col-span-6">
+            <div className="w-full border border-t-4 border-[#E2DCC9] border-t-[#0E5B60] bg-white p-6 shadow-sm sm:p-10">
+              <p className="text-[12px] font-extrabold tracking-[0.09em] text-[#0E5B60] uppercase">
+                Tài khoản FoodSave
+              </p>
+              <h1 className="mt-2 text-[28px] leading-[1.18] font-extrabold tracking-[-0.015em] text-[#054447] uppercase sm:text-[34px]">
+                {title}
+              </h1>
+              {description ? (
+                <div className="mt-3 text-[15px] leading-[1.6] text-[#4A5A54]">{description}</div>
+              ) : null}
+
+              <div className="mt-7">{children}</div>
+
+              {footer ? (
+                <div className="mt-7 border-t border-[#EAE4D4] pt-5 text-sm text-[#4A5A54]">{footer}</div>
+              ) : null}
+
+              <div className="mt-5 border-t border-[#EAE4D4] pt-4 text-xs text-[#55645E] lg:hidden">
+                Quán ăn hoặc tổ chức thiện nguyện mới?{" "}
+                <Link href="/doi-tac" className="font-bold text-[#0E5B60] underline underline-offset-4">
+                  Đăng ký làm đối tác
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
   );
 }
