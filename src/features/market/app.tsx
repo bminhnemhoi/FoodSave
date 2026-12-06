@@ -303,14 +303,18 @@ export function MarketApp({
   );
   const dist = (m: Market["meals"][number]) =>
     pos && m.lat !== null && m.lng !== null ? distance(m.lat, m.lng, pos) : Infinity;
+  const foldVi = (t: string) =>
+    t
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/gi, "d")
+      .toLowerCase();
+  const qFold = foldVi(query.trim());
   const list = open
-    .filter(
-      (m) =>
-        (m.name + " " + m.shop).toLocaleLowerCase("vi").includes(query.toLocaleLowerCase("vi")) &&
-        (!cat || m.category === cat),
-    )
+    .filter((m) => (!qFold || foldVi(m.name + " " + m.shop).includes(qFold)) && (!cat || m.category === cat))
     .sort((a, b) => (sort === "price" ? a.price - b.price : sort === "near" ? dist(a) - dist(b) : 0));
   const own = s.orders.filter((o) => o.own);
+  const visibleOrders = own.filter((o) => hist !== ["pending", "ready"].includes(o.status));
   const hasSupportToday = own.some((o) => o.support && o.day === today);
   const bank = process.env.NEXT_PUBLIC_SEPAY_BANK,
     account = process.env.NEXT_PUBLIC_SEPAY_ACCOUNT,
@@ -611,88 +615,91 @@ export function MarketApp({
         {view === "Đơn của tôi" && (
           <>
             <h1>Đơn của tôi</h1>
-            <button onClick={() => setHist(false)}>Đang xử lý</button>
-            <button onClick={() => setHist(true)}>Lịch sử</button>
-            {own
-              .filter((o) => hist !== ["pending", "ready"].includes(o.status))
-              .map((o) => (
-                <section key={o.id}>
-                  <small>
-                    {o.status === "ready" && !o.support ? "Đã thanh toán · Chờ nhận" : labels[o.status]}
-                  </small>
-                  <h2>{o.name || "Góp Quỹ Suất treo"}</h2>
-                  <p>
-                    {o.delivered_at ? vietnamDay(o.delivered_at) : o.day}
-                    {o.shop && " · " + o.shop + " · " + o.qty + " suất"}
-                  </p>
-                  {!o.support && <p>{money(o.total + o.gift)}</p>}
-                  {o.status === "pending" && (
-                    <>
-                      <p>
-                        Thời gian giữ đơn còn {Math.max(0, Math.ceil((Date.parse(o.expires) - now) / 1000))}{" "}
-                        giây
-                      </p>
-                      <code>{o.payref}</code>
-                      {bank && account ? (
-                        <>
-                          <Image
-                            unoptimized
-                            src={
-                              "https://vietqr.app/img?" +
-                              new URLSearchParams({
-                                bank,
-                                acc: account,
-                                amount: String(o.total + o.gift),
-                                des: o.payref || "",
-                              })
-                            }
-                            width={280}
-                            height={320}
-                            alt="QR chuyển khoản thanh toán"
-                          />
-                          {simulatePay && o.payref && (
-                            <>
-                              <p>
-                                <em>
-                                  Giao diện thanh toán mô phỏng (demo) — không chuyển tiền thật qua ngân hàng.
-                                </em>
-                              </p>
-                              <button
-                                onClick={async () => {
-                                  const res = await fetch("/api/market/sepay/simulate", {
-                                    method: "POST",
-                                    headers: { "content-type": "application/json" },
-                                    body: JSON.stringify({
-                                      payref: o.payref,
-                                      amount: o.total + o.gift,
-                                    }),
-                                  });
-                                  if (!res.ok) {
-                                    notify("Chưa xác nhận được thanh toán mô phỏng.");
-                                    return;
-                                  }
-                                  notify("Đã xác nhận thanh toán thành công.");
-                                  await refresh();
-                                }}
-                              >
-                                Xác nhận đã thanh toán (mô phỏng SePay)
-                              </button>
-                            </>
-                          )}
-                        </>
-                      ) : (
-                        <p>Chưa cấu hình tài khoản ngân hàng nhận chuyển khoản.</p>
-                      )}
-                      <button onClick={() => run("cancel", { id: o.id })}>Hủy đơn chưa thanh toán</button>
-                    </>
-                  )}
-                  {o.status === "ready" && !o.support && (
-                    <p role="status">Thanh toán thành công. Bạn có thể mở mã nhận suất.</p>
-                  )}
-                  {o.pickup && <QR code={o.pickup} />}
-                </section>
-              ))}
-            {!own.length && <p>Chưa có đơn. {!s.uid && <Link href={MARKET_LOGIN}>Đăng nhập</Link>}</p>}
+            <button aria-pressed={!hist} onClick={() => setHist(false)}>
+              Đang xử lý
+            </button>
+            <button aria-pressed={hist} onClick={() => setHist(true)}>
+              Lịch sử
+            </button>
+            {visibleOrders.map((o) => (
+              <section key={o.id}>
+                <small>
+                  {o.status === "ready" && !o.support ? "Đã thanh toán · Chờ nhận" : labels[o.status]}
+                </small>
+                <h2>{o.name || "Góp Quỹ Suất treo"}</h2>
+                <p>
+                  {o.delivered_at ? vietnamDay(o.delivered_at) : o.day}
+                  {o.shop && " · " + o.shop + " · " + o.qty + " suất"}
+                </p>
+                {!o.support && <p>{money(o.total + o.gift)}</p>}
+                {o.status === "pending" && (
+                  <>
+                    <p>
+                      Thời gian giữ đơn còn {Math.max(0, Math.ceil((Date.parse(o.expires) - now) / 1000))}{" "}
+                      giây
+                    </p>
+                    <code>{o.payref}</code>
+                    {bank && account ? (
+                      <>
+                        <Image
+                          unoptimized
+                          src={
+                            `https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(account)}-compact2.png?` +
+                            new URLSearchParams({
+                              amount: String(o.total + o.gift),
+                              addInfo: o.payref || "",
+                            })
+                          }
+                          width={280}
+                          height={320}
+                          alt="QR chuyển khoản thanh toán"
+                        />
+                        {simulatePay && o.payref && (
+                          <button
+                            onClick={async () => {
+                              const res = await fetch("/api/market/sepay/simulate", {
+                                method: "POST",
+                                headers: { "content-type": "application/json" },
+                                body: JSON.stringify({
+                                  payref: o.payref,
+                                  amount: o.total + o.gift,
+                                }),
+                              });
+                              if (!res.ok) {
+                                notify("Chưa ghi nhận giao dịch. Vui lòng thử lại sau vài giây.");
+                                return;
+                              }
+                              notify("Đã xác nhận thanh toán thành công.");
+                              await refresh();
+                            }}
+                          >
+                            Tôi đã chuyển khoản — Kiểm tra giao dịch
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <p>Chưa cấu hình tài khoản ngân hàng nhận chuyển khoản.</p>
+                    )}
+                    <button onClick={() => run("cancel", { id: o.id })}>Hủy đơn chưa thanh toán</button>
+                  </>
+                )}
+                {o.status === "ready" && !o.support && (
+                  <p role="status">Thanh toán thành công. Bạn có thể mở mã nhận suất.</p>
+                )}
+                {o.pickup && <QR code={o.pickup} />}
+              </section>
+            ))}
+            {!visibleOrders.length && (
+              <p>
+                {!own.length ? (
+                  <>Chưa có đơn. {!s.uid && <Link href={MARKET_LOGIN}>Đăng nhập</Link>}</>
+                ) : hist ? (
+                  "Chưa có đơn nào trong lịch sử."
+                ) : (
+                  "Hiện không có đơn đang xử lý."
+                )}
+              </p>
+            )}
           </>
         )}
         {view === "Hồ sơ" && (
@@ -720,7 +727,7 @@ export function MarketApp({
                     if (error)
                       throw Error(
                         /provider|disabled|not enabled/i.test(error.message)
-                          ? "Dịch vụ SMS chưa được cấu hình. Bạn có thể đăng nhập bằng email."
+                          ? "Hệ thống gửi mã SMS đang tạm gián đoạn. Vui lòng đăng nhập bằng email để tiếp tục."
                           : error.message,
                       );
                     setPhone(number);
@@ -757,11 +764,20 @@ export function MarketApp({
                 >
                   <Field name="code" label="Nhập mã" />
                 </Form>
-                {s.support?.until && <p>Hiệu lực đến {time(s.support.until)}</p>}
+                {s.support?.until && (
+                  <p>
+                    {s.support.status === "revoked"
+                      ? "Mã giới thiệu đã bị thu hồi."
+                      : Date.parse(s.support.until) <= now
+                        ? `Mã giới thiệu đã hết hạn vào ${time(s.support.until)}.`
+                        : `Hiệu lực đến ${time(s.support.until)}`}
+                  </p>
+                )}
                 {s.profile?.locked_until && Date.parse(s.profile.locked_until) > now && (
                   <p>Nhập mã bị khóa tạm đến {time(s.profile.locked_until)}.</p>
                 )}
                 <Form
+                  key={`profile-${s.profile?.mode ?? ""}-${s.support?.status ?? ""}-${s.support?.until ?? ""}`}
                   title="Chế độ và thông báo"
                   submit="Lưu hồ sơ"
                   run={(f) =>

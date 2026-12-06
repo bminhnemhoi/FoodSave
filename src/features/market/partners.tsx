@@ -218,7 +218,12 @@ export function Store({
             setScan(false);
           }}
           onUseCode={() => setScan(false)}
-          rejectMessage="Hãy dùng QR nhận món."
+          rejectMessage="Hãy dùng mã QR nhận suất của FoodSave."
+          copy={{
+            aim: "Đưa mã QR nhận suất của khách vào khung hình",
+            fallbackLabel: "Nhập mã nhận món thủ công",
+            fallbackHint: "nhập mã nhận món thủ công vào ô bên dưới",
+          }}
         />
       )}
       <Form submit="Đối chiếu mã nhận món" run={(f) => previewToken(String(f.get("token")))}>

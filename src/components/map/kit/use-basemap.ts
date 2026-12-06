@@ -3,6 +3,8 @@
 import type { StyleSpecification } from "maplibre-gl";
 import { useCallback, useEffect, useState } from "react";
 
+import { clientEnv } from "@/lib/env.client";
+
 import { cssColor, mapStyleUrl } from "../map-style";
 
 import { basemapPalette, loadStyleJson, patchStyle, type BasemapFlavor } from "./basemap";
@@ -36,7 +38,8 @@ export type Basemap = {
  * dự phòng OpenFreeMap (cũng được phối màu, có nhãn Hoàng Sa/Trường Sa của FoodSave).
  */
 export function useBasemap(): Basemap {
-  const [fallback, setFallback] = useState(false);
+  // Khi chưa cấu hình key Goong tile, khởi tạo thẳng ở chế độ dự phòng OpenFreeMap để áp lớp nhãn chủ quyền Việt Nam ngay từ đầu.
+  const [fallback, setFallback] = useState(() => !clientEnv.NEXT_PUBLIC_GOONG_MAPTILES_KEY);
   // Đổi sang dự phòng: giữ style cũ tới khi style mới sẵn sàng (bản đồ không bị gỡ ra, giữ nguyên khung nhìn)
   const [style, setStyle] = useState<StyleSpecification | string | null>(null);
   const url = mapStyleUrl(fallback);

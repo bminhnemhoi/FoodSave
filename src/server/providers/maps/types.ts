@@ -2,7 +2,7 @@ import "server-only";
 
 import type { LatLng, ProviderCallOptions, TravelMode } from "../types";
 
-export type MapsProviderId = "goong" | "ors" | "aws" | "fake";
+export type MapsProviderId = "osm" | "goong" | "ors" | "aws" | "fake";
 
 export interface GeocodeResult {
   /** Địa chỉ hiển thị tiếng Việt. */

@@ -65,6 +65,7 @@
 }
 .meal-demo button:hover,
 .meal-demo button[aria-current],
+.meal-demo button[aria-pressed="true"],
 .meal-demo form button,
 .meal-demo article button {
   background: var(--pine);

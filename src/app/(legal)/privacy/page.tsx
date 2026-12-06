@@ -82,6 +82,18 @@ const INVENTORY: Item[] = [
     keep: "Đến khi xóa tài khoản + 36 tháng",
   },
   {
+    data: "Đơn đặt suất cuối ngày, mã tham chiếu chuyển khoản QR (SePay) và tài khoản nhận tiền của quán đối tác",
+    purpose: "Đối soát thanh toán tự động, giải ngân ví quán và minh bạch Quỹ Suất treo 0đ",
+    who: "Người đặt đơn xem đơn của mình; quán xem đơn tại quán; quản trị viên đối soát",
+    keep: "36 tháng phục vụ đối soát kế toán và giải quyết khiếu nại",
+  },
+  {
+    data: "Hồ sơ giới thiệu nhận suất treo 0đ (chỉ ký hiệu nhận diện và khu vực — không thu tên thật hay giấy tờ tùy thân)",
+    purpose: "Cấp mã nhận suất 0đ hiệu lực 3 tháng (tối đa 1 suất/ngày) bảo vệ tôn nghiêm người nhận",
+    who: "Tổ chức giới thiệu và quản trị viên duyệt mã; quán ăn chỉ nhận kết quả Mã hợp lệ / Không hợp lệ và không thấy danh tính người nhận",
+    keep: "Đến khi mã hết hạn hoặc bị thu hồi + 12 tháng đối chiếu thống kê ẩn danh",
+  },
+  {
     data: "Nhật ký kiểm toán (ai làm thao tác gì, lúc nào)",
     purpose: "Truy vết, chống gian lận",
     who: "Quản trị viên; người quản lý tổ chức xem nhật ký của tổ chức mình",

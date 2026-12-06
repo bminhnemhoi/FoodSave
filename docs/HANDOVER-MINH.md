@@ -53,7 +53,7 @@ Tài liệu này tổng hợp đầy đủ kiến trúc phần mới bổ sung, 
 | Framework | Next.js 16.3 (App Router, Turbopack), React 19, TypeScript strict | Yêu cầu Node.js 22/24 và `pnpm@12.4.2` |
 | Styling & Motion | Tailwind CSS v4, CSS Modules, `motion` (Framer Motion), `lucide-react` | `useSafeReducedMotion()` trong `motion-primitives.tsx` tránh lỗi Hydration SSR |
 | Database & Auth | Supabase (PostgreSQL + PostGIS + RLS + RPC `security definer` + TOTP MFA) | Mọi thay đổi schema **chỉ** thêm file migration mới |
-| Bản đồ | **MapLibre GL 6** (`react-map-gl`) + **Goong Maps** (tile, geocode, routing) | Dự phòng: OpenFreeMap & Nominatim (`src/server/providers/maps/`) |
+| Bản đồ | **Stack miễn phí mặc định (không cần API key):** **MapLibre GL 6** + **OpenFreeMap** (kèm lớp nhãn chủ quyền Hoàng Sa/Trường Sa/Biển Đông) + **Photon/Nominatim** (tìm & đảo địa chỉ) + **OSRM** (chỉ đường & ma trận khoảng cách) | Tùy chọn nâng cấp: điền `GOONG_API_KEY` + `NEXT_PUBLIC_GOONG_MAPTILES_KEY` (`MAPS_PROVIDER=goong`) để dùng Goong Maps cho dữ liệu hẻm sâu hơn (`src/server/providers/maps/osm.ts`, `goong.ts`) |
 | Thanh toán / Quỹ | VietQR + webhook **SePay** (`/api/market/sepay`) | Hiện ở chế độ mô phỏng cho UI góp quỹ; kích hoạt thật bằng env `SEPAY_*` |
 | Email / OTP | Gmail SMTP (`nodemailer`) / Resend (khi có domain); Supabase Phone Auth cho OTP | Cấu hình trong `.env.local` & Supabase Dashboard |
 

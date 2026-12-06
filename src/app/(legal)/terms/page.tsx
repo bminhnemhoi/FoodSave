@@ -91,10 +91,14 @@ export default function TermsPage() {
 
       <h2 id="gioi-thieu">1. FoodSave là gì</h2>
       <p>
-        FoodSave là nền tảng phi lợi nhuận kết nối thực phẩm còn dùng tốt từ <strong>cửa hàng</strong> (bên
-        tặng) tới <strong>tổ chức từ thiện</strong> (bên nhận), với sự hỗ trợ của{" "}
-        <strong>tình nguyện viên</strong> khi lấy và giao hàng. FoodSave không mua bán thực phẩm, không thu
-        phí giao dịch, và không sở hữu, vận chuyển hay kiểm định thực phẩm.
+        FoodSave là nền tảng kết nối và giảm lãng phí thực phẩm tại Việt Nam theo mô hình hai vòng tròn: (1){" "}
+        <strong>Chợ suất ngon cuối ngày</strong> giúp quán ăn đăng bán thực phẩm còn tốt cuối ngày với giá
+        giải cứu (mặc định giảm 50%, không thấp hơn giá vốn; phí nền tảng 10% thanh toán trả trước qua chuyển
+        khoản QR / SePay), (2) <strong>Quỹ Suất treo 0đ</strong> tách biệt hoàn toàn với tiền đơn hàng (nhận
+        đóng góp trực tiếp và 1.000đ làm tròn từ người mua để tài trợ giá vốn các suất 0đ trao người có mã
+        giới thiệu từ tổ chức thiện nguyện), và (3) <strong>luồng điều phối lô tặng</strong> từ cửa hàng tới
+        tổ chức từ thiện cùng tình nguyện viên. FoodSave là trung gian công nghệ, không trực tiếp sở hữu hay
+        chế biến thực phẩm.
       </p>
 
       <h2 id="tai-khoan">2. Tài khoản</h2>

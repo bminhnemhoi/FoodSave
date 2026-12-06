@@ -87,23 +87,28 @@ export function PublicMarketSection() {
       const d = parsed.data;
       const now = Date.now();
       const openRows = d.meals.filter((m) => !m.closed && m.stock > 0 && new Date(m.ends).getTime() > now);
+      const buyableRows = openRows.filter((m) => m.stock - m.aid > 0);
 
       const stats: PublicStats = {
-        openMeals: openRows.reduce((sum, m) => sum + m.stock, 0),
+        openMeals: buyableRows.reduce((sum, m) => sum + (m.stock - m.aid), 0),
         fund: d.fund,
         supportCount: d.served,
         availableSupport: openRows.reduce((sum, m) => sum + m.aid, 0),
       };
 
-      const meals: FeaturedMeal[] = openRows.slice(0, 3).map((m) => ({
+      const meals: FeaturedMeal[] = buyableRows.slice(0, 3).map((m) => ({
         id: m.id,
         name: m.name,
         rescuePrice: m.price,
         originalPrice: m.original,
-        remaining: m.stock,
+        remaining: m.stock - m.aid,
         pickupEnd: m.ends,
         storeName: m.shop || (isVi ? "Quán đối tác FoodSave" : "FoodSave Partner"),
-        photo: m.photo || DEFAULT_IMG,
+        photo: m.photo
+          ? m.photo.startsWith("org/")
+            ? supabase.storage.from("media").getPublicUrl(m.photo).data.publicUrl
+            : m.photo
+          : DEFAULT_IMG,
       }));
 
       setState({ status: "ready", stats, meals, now });
@@ -249,61 +254,67 @@ export function PublicMarketSection() {
               ariaLabel={isVi ? "Danh sách suất đang có" : "Available rescue meals"}
               className="mt-10 grid gap-8 md:grid-cols-3"
             >
-              {state.meals.map((m) => (
-                <StaggerCard
-                  as="li"
-                  key={m.id}
-                  className="flex flex-col overflow-hidden border border-[#E5DFD0] bg-white shadow-sm"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE5D6]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={m.photo}
-                      alt={m.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover transition-transform duration-500 hover:scale-[1.04]"
-                    />
-                    <span className="absolute top-3 left-3 bg-[#FFBC38] px-3 py-1 text-xs font-extrabold tracking-[0.05em] text-[#13261E] uppercase shadow-sm">
-                      -50%
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-7">
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#0E5B60] uppercase">
-                      {m.storeName}
-                    </p>
-                    <h3 className="mt-2 text-[22px] leading-snug font-bold text-[#13261E]">{m.name}</h3>
-                    <div className="mt-3 flex items-baseline gap-3">
-                      <span className="text-[24px] font-extrabold text-[#054447]">
-                        {formatVnd(m.rescuePrice)}
-                      </span>
-                      <del className="text-[15px] text-[#6B7270]">{formatVnd(m.originalPrice)}</del>
-                    </div>
-                    <p className="mt-2 text-[14px] text-[#555555]">
-                      {isVi ? (
-                        <>
-                          Còn <strong className="text-[#13261E]">{m.remaining}</strong> suất · Hạn nhận{" "}
-                          {formatDateTime(m.pickupEnd)}
-                        </>
-                      ) : (
-                        <>
-                          <strong className="text-[#13261E]">{m.remaining}</strong> left · Pickup by{" "}
-                          {formatDateTime(m.pickupEnd)}
-                        </>
+              {state.meals.map((m) => {
+                const discountPct =
+                  m.originalPrice > 0 ? Math.round((1 - m.rescuePrice / m.originalPrice) * 100) : 0;
+                return (
+                  <StaggerCard
+                    as="li"
+                    key={m.id}
+                    className="flex flex-col overflow-hidden border border-[#E5DFD0] bg-white shadow-sm"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE5D6]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={m.photo}
+                        alt={m.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+                      />
+                      {discountPct > 0 && (
+                        <span className="absolute top-3 left-3 bg-[#FFBC38] px-3 py-1 text-xs font-extrabold tracking-[0.05em] text-[#13261E] uppercase shadow-sm">
+                          -{discountPct}%
+                        </span>
                       )}
-                    </p>
-                    <div className="mt-6 pt-2">
-                      <Link
-                        prefetch={false}
-                        href={MARKET_PATH}
-                        className="inline-flex min-h-11 items-center justify-center bg-[#A7C5BF] px-6 text-[13px] font-extrabold tracking-[0.07em] text-[#13261E] uppercase transition-colors hover:bg-[#0E5B60] hover:text-[#F9F6EC]"
-                      >
-                        {isVi ? "Đặt suất ngay" : "Reserve Meal"}
-                      </Link>
                     </div>
-                  </div>
-                </StaggerCard>
-              ))}
+                    <div className="flex flex-1 flex-col p-7">
+                      <p className="text-xs font-bold tracking-[0.08em] text-[#0E5B60] uppercase">
+                        {m.storeName}
+                      </p>
+                      <h3 className="mt-2 text-[22px] leading-snug font-bold text-[#13261E]">{m.name}</h3>
+                      <div className="mt-3 flex items-baseline gap-3">
+                        <span className="text-[24px] font-extrabold text-[#054447]">
+                          {formatVnd(m.rescuePrice)}
+                        </span>
+                        <del className="text-[15px] text-[#6B7270]">{formatVnd(m.originalPrice)}</del>
+                      </div>
+                      <p className="mt-2 text-[14px] text-[#555555]">
+                        {isVi ? (
+                          <>
+                            Còn <strong className="text-[#13261E]">{m.remaining}</strong> suất · Hạn nhận{" "}
+                            {formatDateTime(m.pickupEnd)}
+                          </>
+                        ) : (
+                          <>
+                            <strong className="text-[#13261E]">{m.remaining}</strong> left · Pickup by{" "}
+                            {formatDateTime(m.pickupEnd)}
+                          </>
+                        )}
+                      </p>
+                      <div className="mt-6 pt-2">
+                        <Link
+                          prefetch={false}
+                          href={MARKET_PATH}
+                          className="inline-flex min-h-11 items-center justify-center bg-[#A7C5BF] px-6 text-[13px] font-extrabold tracking-[0.07em] text-[#13261E] uppercase transition-colors hover:bg-[#0E5B60] hover:text-[#F9F6EC]"
+                        >
+                          {isVi ? "Đặt suất ngay" : "Reserve Meal"}
+                        </Link>
+                      </div>
+                    </div>
+                  </StaggerCard>
+                );
+              })}
             </StaggerGroup>
           )}
 
