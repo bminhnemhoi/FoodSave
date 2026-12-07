@@ -27,7 +27,7 @@ const meal = z.object({
 const order = z.object({
   id: str,
   meal: nullable,
-  own: z.boolean(),
+  own: z.boolean().nullable().transform(Boolean),
   name: nullable,
   shop: nullable,
   org: nullable,
