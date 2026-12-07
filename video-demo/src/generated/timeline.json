@@ -1,0 +1,5327 @@
+{
+  "title": "FoodSave — Giới thiệu toàn bộ chức năng hệ thống (≤ 5 phút)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 7116,
+  "totalSeconds": 237.2,
+  "generatedAt": "2026-12-07T14:07:08.437Z",
+  "scenes": [
+    {
+      "id": "01-landing",
+      "role": "Trang chủ & Quỹ Suất treo",
+      "narration": "Chào mừng bạn đến với FoodSave, nền tảng giải cứu thực phẩm dư cuối ngày và vận hành Quỹ Suất treo không đồng minh bạch. Ngay tại trang chủ, ai cũng có thể xem danh sách suất ăn đang mở mà chưa cần đăng nhập, theo dõi số liệu tác động thực tế, chuyển nhanh song ngữ Việt Anh, và đóng góp trực tiếp vào Quỹ Suất treo qua mã VietQR ghi nhận tức thì.",
+      "fromFrame": 0,
+      "durationInFrames": 704,
+      "durationSec": 23.44,
+      "audioSrc": "audio/01-landing.mp3",
+      "videoSrc": "clips/01-landing.mp4",
+      "captions": [
+        {
+          "text": "Chào",
+          "startMs": 0,
+          "endMs": 160,
+          "timestampMs": 80,
+          "confidence": null
+        },
+        {
+          "text": " mừng",
+          "startMs": 200,
+          "endMs": 320,
+          "timestampMs": 260,
+          "confidence": null
+        },
+        {
+          "text": " bạn",
+          "startMs": 360,
+          "endMs": 480,
+          "timestampMs": 420,
+          "confidence": null
+        },
+        {
+          "text": " đến",
+          "startMs": 520,
+          "endMs": 640,
+          "timestampMs": 580,
+          "confidence": null
+        },
+        {
+          "text": " với",
+          "startMs": 700,
+          "endMs": 880,
+          "timestampMs": 790,
+          "confidence": null
+        },
+        {
+          "text": " FoodSave,",
+          "startMs": 960,
+          "endMs": 1920,
+          "timestampMs": 1440,
+          "confidence": null
+        },
+        {
+          "text": " nền",
+          "startMs": 1980,
+          "endMs": 2160,
+          "timestampMs": 2070,
+          "confidence": null
+        },
+        {
+          "text": " tảng",
+          "startMs": 2208,
+          "endMs": 2400,
+          "timestampMs": 2304,
+          "confidence": null
+        },
+        {
+          "text": " giải",
+          "startMs": 2448,
+          "endMs": 2640,
+          "timestampMs": 2544,
+          "confidence": null
+        },
+        {
+          "text": " cứu",
+          "startMs": 2680,
+          "endMs": 2800,
+          "timestampMs": 2740,
+          "confidence": null
+        },
+        {
+          "text": " thực",
+          "startMs": 2848,
+          "endMs": 3040,
+          "timestampMs": 2944,
+          "confidence": null
+        },
+        {
+          "text": " phẩm",
+          "startMs": 3072,
+          "endMs": 3200,
+          "timestampMs": 3136,
+          "confidence": null
+        },
+        {
+          "text": " dư",
+          "startMs": 3280,
+          "endMs": 3440,
+          "timestampMs": 3360,
+          "confidence": null
+        },
+        {
+          "text": " cuối",
+          "startMs": 3472,
+          "endMs": 3600,
+          "timestampMs": 3536,
+          "confidence": null
+        },
+        {
+          "text": " ngày",
+          "startMs": 3680,
+          "endMs": 4000,
+          "timestampMs": 3840,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 4240,
+          "endMs": 4720,
+          "timestampMs": 4480,
+          "confidence": null
+        },
+        {
+          "text": " vận",
+          "startMs": 4800,
+          "endMs": 5040,
+          "timestampMs": 4920,
+          "confidence": null
+        },
+        {
+          "text": " hành",
+          "startMs": 5072,
+          "endMs": 5200,
+          "timestampMs": 5136,
+          "confidence": null
+        },
+        {
+          "text": " Quỹ",
+          "startMs": 5280,
+          "endMs": 5560,
+          "timestampMs": 5420,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 5600,
+          "endMs": 5760,
+          "timestampMs": 5680,
+          "confidence": null
+        },
+        {
+          "text": " treo",
+          "startMs": 5820,
+          "endMs": 6160,
+          "timestampMs": 5990,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 6187,
+          "endMs": 6320,
+          "timestampMs": 6254,
+          "confidence": null
+        },
+        {
+          "text": " đồng",
+          "startMs": 6352,
+          "endMs": 6480,
+          "timestampMs": 6416,
+          "confidence": null
+        },
+        {
+          "text": " minh",
+          "startMs": 6512,
+          "endMs": 6640,
+          "timestampMs": 6576,
+          "confidence": null
+        },
+        {
+          "text": " bạch.",
+          "startMs": 6680,
+          "endMs": 7120,
+          "timestampMs": 6900,
+          "confidence": null
+        },
+        {
+          "text": " Ngay",
+          "startMs": 7307,
+          "endMs": 7760,
+          "timestampMs": 7534,
+          "confidence": null
+        },
+        {
+          "text": " tại",
+          "startMs": 7800,
+          "endMs": 7920,
+          "timestampMs": 7860,
+          "confidence": null
+        },
+        {
+          "text": " trang",
+          "startMs": 7947,
+          "endMs": 8080,
+          "timestampMs": 8014,
+          "confidence": null
+        },
+        {
+          "text": " chủ,",
+          "startMs": 8160,
+          "endMs": 8480,
+          "timestampMs": 8320,
+          "confidence": null
+        },
+        {
+          "text": " ai",
+          "startMs": 8693,
+          "endMs": 9120,
+          "timestampMs": 8907,
+          "confidence": null
+        },
+        {
+          "text": " cũng",
+          "startMs": 9152,
+          "endMs": 9280,
+          "timestampMs": 9216,
+          "confidence": null
+        },
+        {
+          "text": " có",
+          "startMs": 9307,
+          "endMs": 9387,
+          "timestampMs": 9347,
+          "confidence": null
+        },
+        {
+          "text": " thể",
+          "startMs": 9400,
+          "endMs": 9520,
+          "timestampMs": 9460,
+          "confidence": null
+        },
+        {
+          "text": " xem",
+          "startMs": 9600,
+          "endMs": 9840,
+          "timestampMs": 9720,
+          "confidence": null
+        },
+        {
+          "text": " danh",
+          "startMs": 9888,
+          "endMs": 10080,
+          "timestampMs": 9984,
+          "confidence": null
+        },
+        {
+          "text": " sách",
+          "startMs": 10128,
+          "endMs": 10320,
+          "timestampMs": 10224,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 10352,
+          "endMs": 10480,
+          "timestampMs": 10416,
+          "confidence": null
+        },
+        {
+          "text": " ăn",
+          "startMs": 10560,
+          "endMs": 10720,
+          "timestampMs": 10640,
+          "confidence": null
+        },
+        {
+          "text": " đang",
+          "startMs": 10752,
+          "endMs": 10880,
+          "timestampMs": 10816,
+          "confidence": null
+        },
+        {
+          "text": " mở",
+          "startMs": 10987,
+          "endMs": 11200,
+          "timestampMs": 11094,
+          "confidence": null
+        },
+        {
+          "text": " mà",
+          "startMs": 11360,
+          "endMs": 11680,
+          "timestampMs": 11520,
+          "confidence": null
+        },
+        {
+          "text": " chưa",
+          "startMs": 11728,
+          "endMs": 11920,
+          "timestampMs": 11824,
+          "confidence": null
+        },
+        {
+          "text": " cần",
+          "startMs": 11960,
+          "endMs": 12080,
+          "timestampMs": 12020,
+          "confidence": null
+        },
+        {
+          "text": " đăng",
+          "startMs": 12112,
+          "endMs": 12240,
+          "timestampMs": 12176,
+          "confidence": null
+        },
+        {
+          "text": " nhập,",
+          "startMs": 12288,
+          "endMs": 13040,
+          "timestampMs": 12664,
+          "confidence": null
+        },
+        {
+          "text": " theo",
+          "startMs": 13072,
+          "endMs": 13200,
+          "timestampMs": 13136,
+          "confidence": null
+        },
+        {
+          "text": " dõi",
+          "startMs": 13260,
+          "endMs": 13440,
+          "timestampMs": 13350,
+          "confidence": null
+        },
+        {
+          "text": " số",
+          "startMs": 13520,
+          "endMs": 13680,
+          "timestampMs": 13600,
+          "confidence": null
+        },
+        {
+          "text": " liệu",
+          "startMs": 13712,
+          "endMs": 13840,
+          "timestampMs": 13776,
+          "confidence": null
+        },
+        {
+          "text": " tác",
+          "startMs": 13900,
+          "endMs": 14080,
+          "timestampMs": 13990,
+          "confidence": null
+        },
+        {
+          "text": " động",
+          "startMs": 14112,
+          "endMs": 14240,
+          "timestampMs": 14176,
+          "confidence": null
+        },
+        {
+          "text": " thực",
+          "startMs": 14272,
+          "endMs": 14400,
+          "timestampMs": 14336,
+          "confidence": null
+        },
+        {
+          "text": " tế,",
+          "startMs": 14533,
+          "endMs": 15120,
+          "timestampMs": 14827,
+          "confidence": null
+        },
+        {
+          "text": " chuyển",
+          "startMs": 15189,
+          "endMs": 15600,
+          "timestampMs": 15395,
+          "confidence": null
+        },
+        {
+          "text": " nhanh",
+          "startMs": 15640,
+          "endMs": 15840,
+          "timestampMs": 15740,
+          "confidence": null
+        },
+        {
+          "text": " song",
+          "startMs": 15888,
+          "endMs": 16080,
+          "timestampMs": 15984,
+          "confidence": null
+        },
+        {
+          "text": " ngữ",
+          "startMs": 16140,
+          "endMs": 16320,
+          "timestampMs": 16230,
+          "confidence": null
+        },
+        {
+          "text": " Việt",
+          "startMs": 16368,
+          "endMs": 16560,
+          "timestampMs": 16464,
+          "confidence": null
+        },
+        {
+          "text": " Anh,",
+          "startMs": 16640,
+          "endMs": 17320,
+          "timestampMs": 16980,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 17467,
+          "endMs": 17760,
+          "timestampMs": 17614,
+          "confidence": null
+        },
+        {
+          "text": " đóng",
+          "startMs": 17792,
+          "endMs": 17920,
+          "timestampMs": 17856,
+          "confidence": null
+        },
+        {
+          "text": " góp",
+          "startMs": 17980,
+          "endMs": 18160,
+          "timestampMs": 18070,
+          "confidence": null
+        },
+        {
+          "text": " trực",
+          "startMs": 18192,
+          "endMs": 18320,
+          "timestampMs": 18256,
+          "confidence": null
+        },
+        {
+          "text": " tiếp",
+          "startMs": 18384,
+          "endMs": 18640,
+          "timestampMs": 18512,
+          "confidence": null
+        },
+        {
+          "text": " vào",
+          "startMs": 18680,
+          "endMs": 18800,
+          "timestampMs": 18740,
+          "confidence": null
+        },
+        {
+          "text": " Quỹ",
+          "startMs": 18880,
+          "endMs": 19120,
+          "timestampMs": 19000,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 19147,
+          "endMs": 19280,
+          "timestampMs": 19214,
+          "confidence": null
+        },
+        {
+          "text": " treo",
+          "startMs": 19340,
+          "endMs": 19680,
+          "timestampMs": 19510,
+          "confidence": null
+        },
+        {
+          "text": " qua",
+          "startMs": 19860,
+          "endMs": 20400,
+          "timestampMs": 20130,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 20480,
+          "endMs": 20640,
+          "timestampMs": 20560,
+          "confidence": null
+        },
+        {
+          "text": " VietQR",
+          "startMs": 20720,
+          "endMs": 21520,
+          "timestampMs": 21120,
+          "confidence": null
+        },
+        {
+          "text": " ghi",
+          "startMs": 21640,
+          "endMs": 22000,
+          "timestampMs": 21820,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 22032,
+          "endMs": 22160,
+          "timestampMs": 22096,
+          "confidence": null
+        },
+        {
+          "text": " tức",
+          "startMs": 22220,
+          "endMs": 22400,
+          "timestampMs": 22310,
+          "confidence": null
+        },
+        {
+          "text": " thì.",
+          "startMs": 22480,
+          "endMs": 23040,
+          "timestampMs": 22760,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "02-auth",
+      "role": "Đăng ký hợp nhất & Đăng nhập",
+      "narration": "FoodSave gộp toàn bộ luồng đăng ký vào một màn hình duy nhất. Người mua và người nhận hỗ trợ tạo tài khoản cá nhân nhanh chóng, còn quán ăn và tổ chức từ thiện gửi hồ sơ kèm số điện thoại và địa chỉ ngay tại tab Đối tác để quản trị viên xác minh. Khi đăng nhập, hệ thống tự nhận diện vai trò và đưa thẳng vào đúng không gian làm việc.",
+      "fromFrame": 704,
+      "durationInFrames": 687,
+      "durationSec": 22.88,
+      "audioSrc": "audio/02-auth.mp3",
+      "videoSrc": "clips/02-auth.mp4",
+      "captions": [
+        {
+          "text": "FoodSave",
+          "startMs": 0,
+          "endMs": 640,
+          "timestampMs": 320,
+          "confidence": null
+        },
+        {
+          "text": " gộp",
+          "startMs": 760,
+          "endMs": 1040,
+          "timestampMs": 900,
+          "confidence": null
+        },
+        {
+          "text": " toàn",
+          "startMs": 1088,
+          "endMs": 1280,
+          "timestampMs": 1184,
+          "confidence": null
+        },
+        {
+          "text": " bộ",
+          "startMs": 1360,
+          "endMs": 1520,
+          "timestampMs": 1440,
+          "confidence": null
+        },
+        {
+          "text": " luồng",
+          "startMs": 1573,
+          "endMs": 1760,
+          "timestampMs": 1667,
+          "confidence": null
+        },
+        {
+          "text": " đăng",
+          "startMs": 1808,
+          "endMs": 2000,
+          "timestampMs": 1904,
+          "confidence": null
+        },
+        {
+          "text": " ký",
+          "startMs": 2053,
+          "endMs": 2160,
+          "timestampMs": 2107,
+          "confidence": null
+        },
+        {
+          "text": " vào",
+          "startMs": 2200,
+          "endMs": 2320,
+          "timestampMs": 2260,
+          "confidence": null
+        },
+        {
+          "text": " một",
+          "startMs": 2380,
+          "endMs": 2560,
+          "timestampMs": 2470,
+          "confidence": null
+        },
+        {
+          "text": " màn",
+          "startMs": 2600,
+          "endMs": 2720,
+          "timestampMs": 2660,
+          "confidence": null
+        },
+        {
+          "text": " hình",
+          "startMs": 2752,
+          "endMs": 2880,
+          "timestampMs": 2816,
+          "confidence": null
+        },
+        {
+          "text": " duy",
+          "startMs": 2940,
+          "endMs": 3120,
+          "timestampMs": 3030,
+          "confidence": null
+        },
+        {
+          "text": " nhất.",
+          "startMs": 3168,
+          "endMs": 3600,
+          "timestampMs": 3384,
+          "confidence": null
+        },
+        {
+          "text": " Người",
+          "startMs": 3693,
+          "endMs": 4160,
+          "timestampMs": 3927,
+          "confidence": null
+        },
+        {
+          "text": " mua",
+          "startMs": 4260,
+          "endMs": 4560,
+          "timestampMs": 4410,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 4613,
+          "endMs": 4720,
+          "timestampMs": 4667,
+          "confidence": null
+        },
+        {
+          "text": " người",
+          "startMs": 4747,
+          "endMs": 4880,
+          "timestampMs": 4814,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 4928,
+          "endMs": 5120,
+          "timestampMs": 5024,
+          "confidence": null
+        },
+        {
+          "text": " hỗ",
+          "startMs": 5173,
+          "endMs": 5280,
+          "timestampMs": 5227,
+          "confidence": null
+        },
+        {
+          "text": " trợ",
+          "startMs": 5360,
+          "endMs": 5600,
+          "timestampMs": 5480,
+          "confidence": null
+        },
+        {
+          "text": " tạo",
+          "startMs": 5680,
+          "endMs": 5920,
+          "timestampMs": 5800,
+          "confidence": null
+        },
+        {
+          "text": " tài",
+          "startMs": 5960,
+          "endMs": 6080,
+          "timestampMs": 6020,
+          "confidence": null
+        },
+        {
+          "text": " khoản",
+          "startMs": 6133,
+          "endMs": 6400,
+          "timestampMs": 6267,
+          "confidence": null
+        },
+        {
+          "text": " cá",
+          "startMs": 6453,
+          "endMs": 6560,
+          "timestampMs": 6507,
+          "confidence": null
+        },
+        {
+          "text": " nhân",
+          "startMs": 6592,
+          "endMs": 6720,
+          "timestampMs": 6656,
+          "confidence": null
+        },
+        {
+          "text": " nhanh",
+          "startMs": 6760,
+          "endMs": 6960,
+          "timestampMs": 6860,
+          "confidence": null
+        },
+        {
+          "text": " chóng,",
+          "startMs": 7013,
+          "endMs": 7920,
+          "timestampMs": 7467,
+          "confidence": null
+        },
+        {
+          "text": " còn",
+          "startMs": 7980,
+          "endMs": 8160,
+          "timestampMs": 8070,
+          "confidence": null
+        },
+        {
+          "text": " quán",
+          "startMs": 8208,
+          "endMs": 8400,
+          "timestampMs": 8304,
+          "confidence": null
+        },
+        {
+          "text": " ăn",
+          "startMs": 8480,
+          "endMs": 8640,
+          "timestampMs": 8560,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 8693,
+          "endMs": 8800,
+          "timestampMs": 8747,
+          "confidence": null
+        },
+        {
+          "text": " tổ",
+          "startMs": 8880,
+          "endMs": 9040,
+          "timestampMs": 8960,
+          "confidence": null
+        },
+        {
+          "text": " chức",
+          "startMs": 9072,
+          "endMs": 9200,
+          "timestampMs": 9136,
+          "confidence": null
+        },
+        {
+          "text": " từ",
+          "startMs": 9253,
+          "endMs": 9360,
+          "timestampMs": 9307,
+          "confidence": null
+        },
+        {
+          "text": " thiện",
+          "startMs": 9453,
+          "endMs": 9920,
+          "timestampMs": 9687,
+          "confidence": null
+        },
+        {
+          "text": " gửi",
+          "startMs": 10040,
+          "endMs": 10400,
+          "timestampMs": 10220,
+          "confidence": null
+        },
+        {
+          "text": " hồ",
+          "startMs": 10453,
+          "endMs": 10560,
+          "timestampMs": 10507,
+          "confidence": null
+        },
+        {
+          "text": " sơ",
+          "startMs": 10667,
+          "endMs": 10880,
+          "timestampMs": 10774,
+          "confidence": null
+        },
+        {
+          "text": " kèm",
+          "startMs": 10960,
+          "endMs": 11200,
+          "timestampMs": 11080,
+          "confidence": null
+        },
+        {
+          "text": " số",
+          "startMs": 11253,
+          "endMs": 11360,
+          "timestampMs": 11307,
+          "confidence": null
+        },
+        {
+          "text": " điện",
+          "startMs": 11408,
+          "endMs": 11600,
+          "timestampMs": 11504,
+          "confidence": null
+        },
+        {
+          "text": " thoại",
+          "startMs": 11640,
+          "endMs": 11840,
+          "timestampMs": 11740,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 11920,
+          "endMs": 12080,
+          "timestampMs": 12000,
+          "confidence": null
+        },
+        {
+          "text": " địa",
+          "startMs": 12140,
+          "endMs": 12320,
+          "timestampMs": 12230,
+          "confidence": null
+        },
+        {
+          "text": " chỉ",
+          "startMs": 12400,
+          "endMs": 12640,
+          "timestampMs": 12520,
+          "confidence": null
+        },
+        {
+          "text": " ngay",
+          "startMs": 12784,
+          "endMs": 13360,
+          "timestampMs": 13072,
+          "confidence": null
+        },
+        {
+          "text": " tại",
+          "startMs": 13400,
+          "endMs": 13520,
+          "timestampMs": 13460,
+          "confidence": null
+        },
+        {
+          "text": " tab",
+          "startMs": 13600,
+          "endMs": 13840,
+          "timestampMs": 13720,
+          "confidence": null
+        },
+        {
+          "text": " Đối",
+          "startMs": 13880,
+          "endMs": 14000,
+          "timestampMs": 13940,
+          "confidence": null
+        },
+        {
+          "text": " tác",
+          "startMs": 14100,
+          "endMs": 14400,
+          "timestampMs": 14250,
+          "confidence": null
+        },
+        {
+          "text": " để",
+          "startMs": 14587,
+          "endMs": 14960,
+          "timestampMs": 14774,
+          "confidence": null
+        },
+        {
+          "text": " quản",
+          "startMs": 15008,
+          "endMs": 15200,
+          "timestampMs": 15104,
+          "confidence": null
+        },
+        {
+          "text": " trị",
+          "startMs": 15260,
+          "endMs": 15440,
+          "timestampMs": 15350,
+          "confidence": null
+        },
+        {
+          "text": " viên",
+          "startMs": 15488,
+          "endMs": 15680,
+          "timestampMs": 15584,
+          "confidence": null
+        },
+        {
+          "text": " xác",
+          "startMs": 15740,
+          "endMs": 15920,
+          "timestampMs": 15830,
+          "confidence": null
+        },
+        {
+          "text": " minh.",
+          "startMs": 15968,
+          "endMs": 16400,
+          "timestampMs": 16184,
+          "confidence": null
+        },
+        {
+          "text": " Khi",
+          "startMs": 16620,
+          "endMs": 17280,
+          "timestampMs": 16950,
+          "confidence": null
+        },
+        {
+          "text": " đăng",
+          "startMs": 17312,
+          "endMs": 17440,
+          "timestampMs": 17376,
+          "confidence": null
+        },
+        {
+          "text": " nhập,",
+          "startMs": 17488,
+          "endMs": 18000,
+          "timestampMs": 17744,
+          "confidence": null
+        },
+        {
+          "text": " hệ",
+          "startMs": 18053,
+          "endMs": 18160,
+          "timestampMs": 18107,
+          "confidence": null
+        },
+        {
+          "text": " thống",
+          "startMs": 18213,
+          "endMs": 18480,
+          "timestampMs": 18347,
+          "confidence": null
+        },
+        {
+          "text": " tự",
+          "startMs": 18560,
+          "endMs": 18720,
+          "timestampMs": 18640,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 18768,
+          "endMs": 18960,
+          "timestampMs": 18864,
+          "confidence": null
+        },
+        {
+          "text": " diện",
+          "startMs": 19008,
+          "endMs": 19200,
+          "timestampMs": 19104,
+          "confidence": null
+        },
+        {
+          "text": " vai",
+          "startMs": 19260,
+          "endMs": 19440,
+          "timestampMs": 19350,
+          "confidence": null
+        },
+        {
+          "text": " trò",
+          "startMs": 19520,
+          "endMs": 19760,
+          "timestampMs": 19640,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 19973,
+          "endMs": 20400,
+          "timestampMs": 20187,
+          "confidence": null
+        },
+        {
+          "text": " đưa",
+          "startMs": 20460,
+          "endMs": 20640,
+          "timestampMs": 20550,
+          "confidence": null
+        },
+        {
+          "text": " thẳng",
+          "startMs": 20693,
+          "endMs": 20960,
+          "timestampMs": 20827,
+          "confidence": null
+        },
+        {
+          "text": " vào",
+          "startMs": 21020,
+          "endMs": 21200,
+          "timestampMs": 21110,
+          "confidence": null
+        },
+        {
+          "text": " đúng",
+          "startMs": 21248,
+          "endMs": 21440,
+          "timestampMs": 21344,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 21480,
+          "endMs": 21680,
+          "timestampMs": 21580,
+          "confidence": null
+        },
+        {
+          "text": " gian",
+          "startMs": 21728,
+          "endMs": 21920,
+          "timestampMs": 21824,
+          "confidence": null
+        },
+        {
+          "text": " làm",
+          "startMs": 21960,
+          "endMs": 22080,
+          "timestampMs": 22020,
+          "confidence": null
+        },
+        {
+          "text": " việc.",
+          "startMs": 22128,
+          "endMs": 22480,
+          "timestampMs": 22304,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "03-buyer",
+      "role": "Người mua · Suất cuối ngày",
+      "narration": "Trong chợ Suất cuối ngày, người mua dễ dàng tìm kiếm món ăn không cần gõ dấu, lọc theo loại món, giá thấp nhất hoặc quán gần vị trí của mình. Mở chi tiết suất ăn sẽ thấy rõ giá giảm một nửa, khung giờ lấy, lưu ý dị ứng và nút chỉ đường. Ở bước đặt suất, bạn có thể chọn góp thêm một nghìn đồng cho Quỹ Suất treo, thanh toán qua QR SePay tự động xác nhận và nhận mã QR cỡ lớn để ghé quán lấy món, kèm hộp thư thông báo từng trạng thái đơn.",
+      "fromFrame": 1391,
+      "durationInFrames": 956,
+      "durationSec": 31.84,
+      "audioSrc": "audio/03-buyer.mp3",
+      "videoSrc": "clips/03-buyer.mp4",
+      "captions": [
+        {
+          "text": "Trong",
+          "startMs": 0,
+          "endMs": 160,
+          "timestampMs": 80,
+          "confidence": null
+        },
+        {
+          "text": " chợ",
+          "startMs": 213,
+          "endMs": 400,
+          "timestampMs": 307,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 453,
+          "endMs": 640,
+          "timestampMs": 547,
+          "confidence": null
+        },
+        {
+          "text": " cuối",
+          "startMs": 688,
+          "endMs": 880,
+          "timestampMs": 784,
+          "confidence": null
+        },
+        {
+          "text": " ngày,",
+          "startMs": 944,
+          "endMs": 1440,
+          "timestampMs": 1192,
+          "confidence": null
+        },
+        {
+          "text": " người",
+          "startMs": 1467,
+          "endMs": 1600,
+          "timestampMs": 1534,
+          "confidence": null
+        },
+        {
+          "text": " mua",
+          "startMs": 1660,
+          "endMs": 1840,
+          "timestampMs": 1750,
+          "confidence": null
+        },
+        {
+          "text": " dễ",
+          "startMs": 1920,
+          "endMs": 2080,
+          "timestampMs": 2000,
+          "confidence": null
+        },
+        {
+          "text": " dàng",
+          "startMs": 2144,
+          "endMs": 2400,
+          "timestampMs": 2272,
+          "confidence": null
+        },
+        {
+          "text": " tìm",
+          "startMs": 2460,
+          "endMs": 2640,
+          "timestampMs": 2550,
+          "confidence": null
+        },
+        {
+          "text": " kiếm",
+          "startMs": 2688,
+          "endMs": 2880,
+          "timestampMs": 2784,
+          "confidence": null
+        },
+        {
+          "text": " món",
+          "startMs": 2940,
+          "endMs": 3120,
+          "timestampMs": 3030,
+          "confidence": null
+        },
+        {
+          "text": " ăn",
+          "startMs": 3173,
+          "endMs": 3280,
+          "timestampMs": 3227,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 3320,
+          "endMs": 3520,
+          "timestampMs": 3420,
+          "confidence": null
+        },
+        {
+          "text": " cần",
+          "startMs": 3580,
+          "endMs": 3760,
+          "timestampMs": 3670,
+          "confidence": null
+        },
+        {
+          "text": " gõ",
+          "startMs": 3840,
+          "endMs": 4000,
+          "timestampMs": 3920,
+          "confidence": null
+        },
+        {
+          "text": " dấu,",
+          "startMs": 4080,
+          "endMs": 4800,
+          "timestampMs": 4440,
+          "confidence": null
+        },
+        {
+          "text": " lọc",
+          "startMs": 4860,
+          "endMs": 5040,
+          "timestampMs": 4950,
+          "confidence": null
+        },
+        {
+          "text": " theo",
+          "startMs": 5072,
+          "endMs": 5200,
+          "timestampMs": 5136,
+          "confidence": null
+        },
+        {
+          "text": " loại",
+          "startMs": 5232,
+          "endMs": 5360,
+          "timestampMs": 5296,
+          "confidence": null
+        },
+        {
+          "text": " món,",
+          "startMs": 5440,
+          "endMs": 5760,
+          "timestampMs": 5600,
+          "confidence": null
+        },
+        {
+          "text": " giá",
+          "startMs": 5900,
+          "endMs": 6320,
+          "timestampMs": 6110,
+          "confidence": null
+        },
+        {
+          "text": " thấp",
+          "startMs": 6368,
+          "endMs": 6560,
+          "timestampMs": 6464,
+          "confidence": null
+        },
+        {
+          "text": " nhất",
+          "startMs": 6608,
+          "endMs": 6800,
+          "timestampMs": 6704,
+          "confidence": null
+        },
+        {
+          "text": " hoặc",
+          "startMs": 6912,
+          "endMs": 7360,
+          "timestampMs": 7136,
+          "confidence": null
+        },
+        {
+          "text": " quán",
+          "startMs": 7408,
+          "endMs": 7600,
+          "timestampMs": 7504,
+          "confidence": null
+        },
+        {
+          "text": " gần",
+          "startMs": 7660,
+          "endMs": 7840,
+          "timestampMs": 7750,
+          "confidence": null
+        },
+        {
+          "text": " vị",
+          "startMs": 7893,
+          "endMs": 8000,
+          "timestampMs": 7947,
+          "confidence": null
+        },
+        {
+          "text": " trí",
+          "startMs": 8060,
+          "endMs": 8240,
+          "timestampMs": 8150,
+          "confidence": null
+        },
+        {
+          "text": " của",
+          "startMs": 8280,
+          "endMs": 8400,
+          "timestampMs": 8340,
+          "confidence": null
+        },
+        {
+          "text": " mình.",
+          "startMs": 8448,
+          "endMs": 8960,
+          "timestampMs": 8704,
+          "confidence": null
+        },
+        {
+          "text": " Mở",
+          "startMs": 9240,
+          "endMs": 9600,
+          "timestampMs": 9420,
+          "confidence": null
+        },
+        {
+          "text": " chi",
+          "startMs": 9660,
+          "endMs": 9840,
+          "timestampMs": 9750,
+          "confidence": null
+        },
+        {
+          "text": " tiết",
+          "startMs": 9872,
+          "endMs": 10000,
+          "timestampMs": 9936,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 10048,
+          "endMs": 10240,
+          "timestampMs": 10144,
+          "confidence": null
+        },
+        {
+          "text": " ăn",
+          "startMs": 10347,
+          "endMs": 10560,
+          "timestampMs": 10454,
+          "confidence": null
+        },
+        {
+          "text": " sẽ",
+          "startMs": 10640,
+          "endMs": 10800,
+          "timestampMs": 10720,
+          "confidence": null
+        },
+        {
+          "text": " thấy",
+          "startMs": 10832,
+          "endMs": 10960,
+          "timestampMs": 10896,
+          "confidence": null
+        },
+        {
+          "text": " rõ",
+          "startMs": 11067,
+          "endMs": 11280,
+          "timestampMs": 11174,
+          "confidence": null
+        },
+        {
+          "text": " giá",
+          "startMs": 11340,
+          "endMs": 11520,
+          "timestampMs": 11430,
+          "confidence": null
+        },
+        {
+          "text": " giảm",
+          "startMs": 11568,
+          "endMs": 11760,
+          "timestampMs": 11664,
+          "confidence": null
+        },
+        {
+          "text": " một",
+          "startMs": 11800,
+          "endMs": 11920,
+          "timestampMs": 11860,
+          "confidence": null
+        },
+        {
+          "text": " nửa,",
+          "startMs": 12000,
+          "endMs": 12800,
+          "timestampMs": 12400,
+          "confidence": null
+        },
+        {
+          "text": " khung",
+          "startMs": 12827,
+          "endMs": 12960,
+          "timestampMs": 12894,
+          "confidence": null
+        },
+        {
+          "text": " giờ",
+          "startMs": 13020,
+          "endMs": 13200,
+          "timestampMs": 13110,
+          "confidence": null
+        },
+        {
+          "text": " lấy,",
+          "startMs": 13280,
+          "endMs": 13600,
+          "timestampMs": 13440,
+          "confidence": null
+        },
+        {
+          "text": " lưu",
+          "startMs": 13720,
+          "endMs": 14080,
+          "timestampMs": 13900,
+          "confidence": null
+        },
+        {
+          "text": " ý",
+          "startMs": 14160,
+          "endMs": 14240,
+          "timestampMs": 14200,
+          "confidence": null
+        },
+        {
+          "text": " dị",
+          "startMs": 14293,
+          "endMs": 14400,
+          "timestampMs": 14347,
+          "confidence": null
+        },
+        {
+          "text": " ứng",
+          "startMs": 14480,
+          "endMs": 14720,
+          "timestampMs": 14600,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 14853,
+          "endMs": 15120,
+          "timestampMs": 14987,
+          "confidence": null
+        },
+        {
+          "text": " nút",
+          "startMs": 15200,
+          "endMs": 15440,
+          "timestampMs": 15320,
+          "confidence": null
+        },
+        {
+          "text": " chỉ",
+          "startMs": 15480,
+          "endMs": 15600,
+          "timestampMs": 15540,
+          "confidence": null
+        },
+        {
+          "text": " đường.",
+          "startMs": 15653,
+          "endMs": 16240,
+          "timestampMs": 15947,
+          "confidence": null
+        },
+        {
+          "text": " Ở",
+          "startMs": 16640,
+          "endMs": 17040,
+          "timestampMs": 16840,
+          "confidence": null
+        },
+        {
+          "text": " bước",
+          "startMs": 17088,
+          "endMs": 17280,
+          "timestampMs": 17184,
+          "confidence": null
+        },
+        {
+          "text": " đặt",
+          "startMs": 17320,
+          "endMs": 17440,
+          "timestampMs": 17380,
+          "confidence": null
+        },
+        {
+          "text": " suất,",
+          "startMs": 17504,
+          "endMs": 18240,
+          "timestampMs": 17872,
+          "confidence": null
+        },
+        {
+          "text": " bạn",
+          "startMs": 18300,
+          "endMs": 18480,
+          "timestampMs": 18390,
+          "confidence": null
+        },
+        {
+          "text": " có",
+          "startMs": 18507,
+          "endMs": 18587,
+          "timestampMs": 18547,
+          "confidence": null
+        },
+        {
+          "text": " thể",
+          "startMs": 18600,
+          "endMs": 18720,
+          "timestampMs": 18660,
+          "confidence": null
+        },
+        {
+          "text": " chọn",
+          "startMs": 18784,
+          "endMs": 19040,
+          "timestampMs": 18912,
+          "confidence": null
+        },
+        {
+          "text": " góp",
+          "startMs": 19100,
+          "endMs": 19280,
+          "timestampMs": 19190,
+          "confidence": null
+        },
+        {
+          "text": " thêm",
+          "startMs": 19312,
+          "endMs": 19440,
+          "timestampMs": 19376,
+          "confidence": null
+        },
+        {
+          "text": " một",
+          "startMs": 19460,
+          "endMs": 19540,
+          "timestampMs": 19500,
+          "confidence": null
+        },
+        {
+          "text": " nghìn",
+          "startMs": 19560,
+          "endMs": 19760,
+          "timestampMs": 19660,
+          "confidence": null
+        },
+        {
+          "text": " đồng",
+          "startMs": 19824,
+          "endMs": 20080,
+          "timestampMs": 19952,
+          "confidence": null
+        },
+        {
+          "text": " cho",
+          "startMs": 20140,
+          "endMs": 20320,
+          "timestampMs": 20230,
+          "confidence": null
+        },
+        {
+          "text": " Quỹ",
+          "startMs": 20373,
+          "endMs": 20560,
+          "timestampMs": 20467,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 20613,
+          "endMs": 20800,
+          "timestampMs": 20707,
+          "confidence": null
+        },
+        {
+          "text": " treo,",
+          "startMs": 20860,
+          "endMs": 21760,
+          "timestampMs": 21310,
+          "confidence": null
+        },
+        {
+          "text": " thanh",
+          "startMs": 21787,
+          "endMs": 21920,
+          "timestampMs": 21854,
+          "confidence": null
+        },
+        {
+          "text": " toán",
+          "startMs": 21984,
+          "endMs": 22240,
+          "timestampMs": 22112,
+          "confidence": null
+        },
+        {
+          "text": " qua",
+          "startMs": 22300,
+          "endMs": 22480,
+          "timestampMs": 22390,
+          "confidence": null
+        },
+        {
+          "text": " QR",
+          "startMs": 22613,
+          "endMs": 22880,
+          "timestampMs": 22747,
+          "confidence": null
+        },
+        {
+          "text": " SePay",
+          "startMs": 22960,
+          "endMs": 23520,
+          "timestampMs": 23240,
+          "confidence": null
+        },
+        {
+          "text": " tự",
+          "startMs": 23680,
+          "endMs": 24000,
+          "timestampMs": 23840,
+          "confidence": null
+        },
+        {
+          "text": " động",
+          "startMs": 24048,
+          "endMs": 24240,
+          "timestampMs": 24144,
+          "confidence": null
+        },
+        {
+          "text": " xác",
+          "startMs": 24280,
+          "endMs": 24400,
+          "timestampMs": 24340,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 24464,
+          "endMs": 24720,
+          "timestampMs": 24592,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 24853,
+          "endMs": 25120,
+          "timestampMs": 24987,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 25184,
+          "endMs": 25440,
+          "timestampMs": 25312,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 25493,
+          "endMs": 25600,
+          "timestampMs": 25547,
+          "confidence": null
+        },
+        {
+          "text": " QR",
+          "startMs": 25760,
+          "endMs": 26080,
+          "timestampMs": 25920,
+          "confidence": null
+        },
+        {
+          "text": " cỡ",
+          "startMs": 26120,
+          "endMs": 26240,
+          "timestampMs": 26180,
+          "confidence": null
+        },
+        {
+          "text": " lớn",
+          "startMs": 26320,
+          "endMs": 26560,
+          "timestampMs": 26440,
+          "confidence": null
+        },
+        {
+          "text": " để",
+          "startMs": 26800,
+          "endMs": 27280,
+          "timestampMs": 27040,
+          "confidence": null
+        },
+        {
+          "text": " ghé",
+          "startMs": 27333,
+          "endMs": 27520,
+          "timestampMs": 27427,
+          "confidence": null
+        },
+        {
+          "text": " quán",
+          "startMs": 27568,
+          "endMs": 27760,
+          "timestampMs": 27664,
+          "confidence": null
+        },
+        {
+          "text": " lấy",
+          "startMs": 27800,
+          "endMs": 27920,
+          "timestampMs": 27860,
+          "confidence": null
+        },
+        {
+          "text": " món,",
+          "startMs": 28020,
+          "endMs": 28880,
+          "timestampMs": 28450,
+          "confidence": null
+        },
+        {
+          "text": " kèm",
+          "startMs": 28920,
+          "endMs": 29040,
+          "timestampMs": 28980,
+          "confidence": null
+        },
+        {
+          "text": " hộp",
+          "startMs": 29100,
+          "endMs": 29280,
+          "timestampMs": 29190,
+          "confidence": null
+        },
+        {
+          "text": " thư",
+          "startMs": 29340,
+          "endMs": 29520,
+          "timestampMs": 29430,
+          "confidence": null
+        },
+        {
+          "text": " thông",
+          "startMs": 29560,
+          "endMs": 29760,
+          "timestampMs": 29660,
+          "confidence": null
+        },
+        {
+          "text": " báo",
+          "startMs": 29840,
+          "endMs": 30080,
+          "timestampMs": 29960,
+          "confidence": null
+        },
+        {
+          "text": " từng",
+          "startMs": 30144,
+          "endMs": 30400,
+          "timestampMs": 30272,
+          "confidence": null
+        },
+        {
+          "text": " trạng",
+          "startMs": 30440,
+          "endMs": 30640,
+          "timestampMs": 30540,
+          "confidence": null
+        },
+        {
+          "text": " thái",
+          "startMs": 30688,
+          "endMs": 30880,
+          "timestampMs": 30784,
+          "confidence": null
+        },
+        {
+          "text": " đơn.",
+          "startMs": 30960,
+          "endMs": 31440,
+          "timestampMs": 31200,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "04-support",
+      "role": "Người nhận hỗ trợ · Suất treo 0đ",
+      "narration": "Với người cần bữa ăn được tổ chức từ thiện giới thiệu, mục Suất treo không đồng hiển thị ngay các quán đang có suất miễn phí hôm nay. Chỉ cần nhập mã cá nhân có hiệu lực ba tháng, tối đa một suất mỗi ngày, bạn nhận ngay mã QR lấy suất không đồng thật kín đáo, không hiển thị tiền và hoàn toàn bảo mật thông tin cá nhân trước quán.",
+      "fromFrame": 2347,
+      "durationInFrames": 663,
+      "durationSec": 22.08,
+      "audioSrc": "audio/04-support.mp3",
+      "videoSrc": "clips/04-support.mp4",
+      "captions": [
+        {
+          "text": "Với",
+          "startMs": 0,
+          "endMs": 80,
+          "timestampMs": 40,
+          "confidence": null
+        },
+        {
+          "text": " người",
+          "startMs": 120,
+          "endMs": 320,
+          "timestampMs": 220,
+          "confidence": null
+        },
+        {
+          "text": " cần",
+          "startMs": 400,
+          "endMs": 640,
+          "timestampMs": 520,
+          "confidence": null
+        },
+        {
+          "text": " bữa",
+          "startMs": 680,
+          "endMs": 800,
+          "timestampMs": 740,
+          "confidence": null
+        },
+        {
+          "text": " ăn",
+          "startMs": 907,
+          "endMs": 1120,
+          "timestampMs": 1014,
+          "confidence": null
+        },
+        {
+          "text": " được",
+          "startMs": 1184,
+          "endMs": 1440,
+          "timestampMs": 1312,
+          "confidence": null
+        },
+        {
+          "text": " tổ",
+          "startMs": 1493,
+          "endMs": 1600,
+          "timestampMs": 1547,
+          "confidence": null
+        },
+        {
+          "text": " chức",
+          "startMs": 1664,
+          "endMs": 1920,
+          "timestampMs": 1792,
+          "confidence": null
+        },
+        {
+          "text": " từ",
+          "startMs": 2053,
+          "endMs": 2320,
+          "timestampMs": 2187,
+          "confidence": null
+        },
+        {
+          "text": " thiện",
+          "startMs": 2373,
+          "endMs": 2640,
+          "timestampMs": 2507,
+          "confidence": null
+        },
+        {
+          "text": " giới",
+          "startMs": 2688,
+          "endMs": 2880,
+          "timestampMs": 2784,
+          "confidence": null
+        },
+        {
+          "text": " thiệu,",
+          "startMs": 2933,
+          "endMs": 3600,
+          "timestampMs": 3267,
+          "confidence": null
+        },
+        {
+          "text": " mục",
+          "startMs": 3700,
+          "endMs": 4000,
+          "timestampMs": 3850,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 4053,
+          "endMs": 4240,
+          "timestampMs": 4147,
+          "confidence": null
+        },
+        {
+          "text": " treo",
+          "startMs": 4300,
+          "endMs": 4600,
+          "timestampMs": 4450,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 4620,
+          "endMs": 4720,
+          "timestampMs": 4670,
+          "confidence": null
+        },
+        {
+          "text": " đồng",
+          "startMs": 4784,
+          "endMs": 5040,
+          "timestampMs": 4912,
+          "confidence": null
+        },
+        {
+          "text": " hiển",
+          "startMs": 5168,
+          "endMs": 5680,
+          "timestampMs": 5424,
+          "confidence": null
+        },
+        {
+          "text": " thị",
+          "startMs": 5720,
+          "endMs": 5840,
+          "timestampMs": 5780,
+          "confidence": null
+        },
+        {
+          "text": " ngay",
+          "startMs": 5888,
+          "endMs": 6080,
+          "timestampMs": 5984,
+          "confidence": null
+        },
+        {
+          "text": " các",
+          "startMs": 6140,
+          "endMs": 6320,
+          "timestampMs": 6230,
+          "confidence": null
+        },
+        {
+          "text": " quán",
+          "startMs": 6400,
+          "endMs": 6720,
+          "timestampMs": 6560,
+          "confidence": null
+        },
+        {
+          "text": " đang",
+          "startMs": 6768,
+          "endMs": 6960,
+          "timestampMs": 6864,
+          "confidence": null
+        },
+        {
+          "text": " có",
+          "startMs": 7013,
+          "endMs": 7120,
+          "timestampMs": 7067,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 7168,
+          "endMs": 7360,
+          "timestampMs": 7264,
+          "confidence": null
+        },
+        {
+          "text": " miễn",
+          "startMs": 7408,
+          "endMs": 7600,
+          "timestampMs": 7504,
+          "confidence": null
+        },
+        {
+          "text": " phí",
+          "startMs": 7640,
+          "endMs": 7760,
+          "timestampMs": 7700,
+          "confidence": null
+        },
+        {
+          "text": " hôm",
+          "startMs": 7820,
+          "endMs": 8000,
+          "timestampMs": 7910,
+          "confidence": null
+        },
+        {
+          "text": " nay.",
+          "startMs": 8060,
+          "endMs": 8480,
+          "timestampMs": 8270,
+          "confidence": null
+        },
+        {
+          "text": " Chỉ",
+          "startMs": 8660,
+          "endMs": 9200,
+          "timestampMs": 8930,
+          "confidence": null
+        },
+        {
+          "text": " cần",
+          "startMs": 9260,
+          "endMs": 9440,
+          "timestampMs": 9350,
+          "confidence": null
+        },
+        {
+          "text": " nhập",
+          "startMs": 9488,
+          "endMs": 9680,
+          "timestampMs": 9584,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 9733,
+          "endMs": 9840,
+          "timestampMs": 9787,
+          "confidence": null
+        },
+        {
+          "text": " cá",
+          "startMs": 9893,
+          "endMs": 10000,
+          "timestampMs": 9947,
+          "confidence": null
+        },
+        {
+          "text": " nhân",
+          "startMs": 10064,
+          "endMs": 10320,
+          "timestampMs": 10192,
+          "confidence": null
+        },
+        {
+          "text": " có",
+          "startMs": 10373,
+          "endMs": 10480,
+          "timestampMs": 10427,
+          "confidence": null
+        },
+        {
+          "text": " hiệu",
+          "startMs": 10512,
+          "endMs": 10640,
+          "timestampMs": 10576,
+          "confidence": null
+        },
+        {
+          "text": " lực",
+          "startMs": 10680,
+          "endMs": 10800,
+          "timestampMs": 10740,
+          "confidence": null
+        },
+        {
+          "text": " ba",
+          "startMs": 10853,
+          "endMs": 10960,
+          "timestampMs": 10907,
+          "confidence": null
+        },
+        {
+          "text": " tháng,",
+          "startMs": 11027,
+          "endMs": 11760,
+          "timestampMs": 11394,
+          "confidence": null
+        },
+        {
+          "text": " tối",
+          "startMs": 11820,
+          "endMs": 12000,
+          "timestampMs": 11910,
+          "confidence": null
+        },
+        {
+          "text": " đa",
+          "startMs": 12053,
+          "endMs": 12160,
+          "timestampMs": 12107,
+          "confidence": null
+        },
+        {
+          "text": " một",
+          "startMs": 12220,
+          "endMs": 12400,
+          "timestampMs": 12310,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 12448,
+          "endMs": 12640,
+          "timestampMs": 12544,
+          "confidence": null
+        },
+        {
+          "text": " mỗi",
+          "startMs": 12680,
+          "endMs": 12800,
+          "timestampMs": 12740,
+          "confidence": null
+        },
+        {
+          "text": " ngày,",
+          "startMs": 12864,
+          "endMs": 13680,
+          "timestampMs": 13272,
+          "confidence": null
+        },
+        {
+          "text": " bạn",
+          "startMs": 13720,
+          "endMs": 13840,
+          "timestampMs": 13780,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 13888,
+          "endMs": 14080,
+          "timestampMs": 13984,
+          "confidence": null
+        },
+        {
+          "text": " ngay",
+          "startMs": 14128,
+          "endMs": 14320,
+          "timestampMs": 14224,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 14400,
+          "endMs": 14560,
+          "timestampMs": 14480,
+          "confidence": null
+        },
+        {
+          "text": " QR",
+          "startMs": 14773,
+          "endMs": 15200,
+          "timestampMs": 14987,
+          "confidence": null
+        },
+        {
+          "text": " lấy",
+          "startMs": 15260,
+          "endMs": 15440,
+          "timestampMs": 15350,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 15488,
+          "endMs": 15680,
+          "timestampMs": 15584,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 15720,
+          "endMs": 15920,
+          "timestampMs": 15820,
+          "confidence": null
+        },
+        {
+          "text": " đồng",
+          "startMs": 15968,
+          "endMs": 16160,
+          "timestampMs": 16064,
+          "confidence": null
+        },
+        {
+          "text": " thật",
+          "startMs": 16208,
+          "endMs": 16400,
+          "timestampMs": 16304,
+          "confidence": null
+        },
+        {
+          "text": " kín",
+          "startMs": 16440,
+          "endMs": 16560,
+          "timestampMs": 16500,
+          "confidence": null
+        },
+        {
+          "text": " đáo,",
+          "startMs": 16660,
+          "endMs": 17360,
+          "timestampMs": 17010,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 17387,
+          "endMs": 17520,
+          "timestampMs": 17454,
+          "confidence": null
+        },
+        {
+          "text": " hiển",
+          "startMs": 17568,
+          "endMs": 17760,
+          "timestampMs": 17664,
+          "confidence": null
+        },
+        {
+          "text": " thị",
+          "startMs": 17800,
+          "endMs": 17920,
+          "timestampMs": 17860,
+          "confidence": null
+        },
+        {
+          "text": " tiền",
+          "startMs": 18048,
+          "endMs": 18560,
+          "timestampMs": 18304,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 18720,
+          "endMs": 19040,
+          "timestampMs": 18880,
+          "confidence": null
+        },
+        {
+          "text": " hoàn",
+          "startMs": 19088,
+          "endMs": 19280,
+          "timestampMs": 19184,
+          "confidence": null
+        },
+        {
+          "text": " toàn",
+          "startMs": 19344,
+          "endMs": 19600,
+          "timestampMs": 19472,
+          "confidence": null
+        },
+        {
+          "text": " bảo",
+          "startMs": 19640,
+          "endMs": 19760,
+          "timestampMs": 19700,
+          "confidence": null
+        },
+        {
+          "text": " mật",
+          "startMs": 19820,
+          "endMs": 20000,
+          "timestampMs": 19910,
+          "confidence": null
+        },
+        {
+          "text": " thông",
+          "startMs": 20027,
+          "endMs": 20160,
+          "timestampMs": 20094,
+          "confidence": null
+        },
+        {
+          "text": " tin",
+          "startMs": 20240,
+          "endMs": 20480,
+          "timestampMs": 20360,
+          "confidence": null
+        },
+        {
+          "text": " cá",
+          "startMs": 20533,
+          "endMs": 20640,
+          "timestampMs": 20587,
+          "confidence": null
+        },
+        {
+          "text": " nhân",
+          "startMs": 20688,
+          "endMs": 20880,
+          "timestampMs": 20784,
+          "confidence": null
+        },
+        {
+          "text": " trước",
+          "startMs": 20907,
+          "endMs": 21040,
+          "timestampMs": 20974,
+          "confidence": null
+        },
+        {
+          "text": " quán.",
+          "startMs": 21120,
+          "endMs": 21680,
+          "timestampMs": 21400,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "05-store-meals",
+      "role": "Cửa hàng · Suất cuối ngày & Ví",
+      "narration": "Khi cửa hàng đối tác đăng nhập, bảng điều khiển hiển thị ngay tổng quan hoạt động trong tháng. Vào mục Suất cuối ngày, bốn phân mục được sắp xếp gọn gàng: đăng suất dư mới với giá giải cứu tự tính năm mươi phần trăm không thấp hơn giá vốn và ghim bản đồ địa điểm; quản lý tăng giảm số lượng hoặc đóng sớm; quét mã QR giao suất và kiểm tra mã suất treo ẩn danh; cùng ví quán minh bạch phí mười phần trăm và gửi yêu cầu rút tiền.",
+      "fromFrame": 3010,
+      "durationInFrames": 927,
+      "durationSec": 30.88,
+      "audioSrc": "audio/05-store-meals.mp3",
+      "videoSrc": "clips/05-store-meals.mp4",
+      "captions": [
+        {
+          "text": "Khi",
+          "startMs": 0,
+          "endMs": 160,
+          "timestampMs": 80,
+          "confidence": null
+        },
+        {
+          "text": " cửa",
+          "startMs": 200,
+          "endMs": 320,
+          "timestampMs": 260,
+          "confidence": null
+        },
+        {
+          "text": " hàng",
+          "startMs": 368,
+          "endMs": 560,
+          "timestampMs": 464,
+          "confidence": null
+        },
+        {
+          "text": " đối",
+          "startMs": 600,
+          "endMs": 720,
+          "timestampMs": 660,
+          "confidence": null
+        },
+        {
+          "text": " tác",
+          "startMs": 780,
+          "endMs": 960,
+          "timestampMs": 870,
+          "confidence": null
+        },
+        {
+          "text": " đăng",
+          "startMs": 1008,
+          "endMs": 1200,
+          "timestampMs": 1104,
+          "confidence": null
+        },
+        {
+          "text": " nhập,",
+          "startMs": 1248,
+          "endMs": 1760,
+          "timestampMs": 1504,
+          "confidence": null
+        },
+        {
+          "text": " bảng",
+          "startMs": 1808,
+          "endMs": 2000,
+          "timestampMs": 1904,
+          "confidence": null
+        },
+        {
+          "text": " điều",
+          "startMs": 2048,
+          "endMs": 2240,
+          "timestampMs": 2144,
+          "confidence": null
+        },
+        {
+          "text": " khiển",
+          "startMs": 2293,
+          "endMs": 2560,
+          "timestampMs": 2427,
+          "confidence": null
+        },
+        {
+          "text": " hiển",
+          "startMs": 2608,
+          "endMs": 2800,
+          "timestampMs": 2704,
+          "confidence": null
+        },
+        {
+          "text": " thị",
+          "startMs": 2860,
+          "endMs": 3040,
+          "timestampMs": 2950,
+          "confidence": null
+        },
+        {
+          "text": " ngay",
+          "startMs": 3088,
+          "endMs": 3280,
+          "timestampMs": 3184,
+          "confidence": null
+        },
+        {
+          "text": " tổng",
+          "startMs": 3344,
+          "endMs": 3600,
+          "timestampMs": 3472,
+          "confidence": null
+        },
+        {
+          "text": " quan",
+          "startMs": 3664,
+          "endMs": 3920,
+          "timestampMs": 3792,
+          "confidence": null
+        },
+        {
+          "text": " hoạt",
+          "startMs": 3952,
+          "endMs": 4080,
+          "timestampMs": 4016,
+          "confidence": null
+        },
+        {
+          "text": " động",
+          "startMs": 4112,
+          "endMs": 4240,
+          "timestampMs": 4176,
+          "confidence": null
+        },
+        {
+          "text": " trong",
+          "startMs": 4280,
+          "endMs": 4480,
+          "timestampMs": 4380,
+          "confidence": null
+        },
+        {
+          "text": " tháng.",
+          "startMs": 4547,
+          "endMs": 5120,
+          "timestampMs": 4834,
+          "confidence": null
+        },
+        {
+          "text": " Vào",
+          "startMs": 5440,
+          "endMs": 5880,
+          "timestampMs": 5660,
+          "confidence": null
+        },
+        {
+          "text": " mục",
+          "startMs": 5910,
+          "endMs": 6000,
+          "timestampMs": 5955,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 6053,
+          "endMs": 6240,
+          "timestampMs": 6147,
+          "confidence": null
+        },
+        {
+          "text": " cuối",
+          "startMs": 6288,
+          "endMs": 6480,
+          "timestampMs": 6384,
+          "confidence": null
+        },
+        {
+          "text": " ngày,",
+          "startMs": 6544,
+          "endMs": 7280,
+          "timestampMs": 6912,
+          "confidence": null
+        },
+        {
+          "text": " bốn",
+          "startMs": 7320,
+          "endMs": 7440,
+          "timestampMs": 7380,
+          "confidence": null
+        },
+        {
+          "text": " phân",
+          "startMs": 7488,
+          "endMs": 7680,
+          "timestampMs": 7584,
+          "confidence": null
+        },
+        {
+          "text": " mục",
+          "startMs": 7740,
+          "endMs": 7920,
+          "timestampMs": 7830,
+          "confidence": null
+        },
+        {
+          "text": " được",
+          "startMs": 7968,
+          "endMs": 8160,
+          "timestampMs": 8064,
+          "confidence": null
+        },
+        {
+          "text": " sắp",
+          "startMs": 8200,
+          "endMs": 8320,
+          "timestampMs": 8260,
+          "confidence": null
+        },
+        {
+          "text": " xếp",
+          "startMs": 8400,
+          "endMs": 8640,
+          "timestampMs": 8520,
+          "confidence": null
+        },
+        {
+          "text": " gọn",
+          "startMs": 8700,
+          "endMs": 8880,
+          "timestampMs": 8790,
+          "confidence": null
+        },
+        {
+          "text": " gàng:",
+          "startMs": 8920,
+          "endMs": 9360,
+          "timestampMs": 9140,
+          "confidence": null
+        },
+        {
+          "text": " đăng",
+          "startMs": 9504,
+          "endMs": 10080,
+          "timestampMs": 9792,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 10128,
+          "endMs": 10320,
+          "timestampMs": 10224,
+          "confidence": null
+        },
+        {
+          "text": " dư",
+          "startMs": 10400,
+          "endMs": 10560,
+          "timestampMs": 10480,
+          "confidence": null
+        },
+        {
+          "text": " mới",
+          "startMs": 10660,
+          "endMs": 10960,
+          "timestampMs": 10810,
+          "confidence": null
+        },
+        {
+          "text": " với",
+          "startMs": 11060,
+          "endMs": 11360,
+          "timestampMs": 11210,
+          "confidence": null
+        },
+        {
+          "text": " giá",
+          "startMs": 11420,
+          "endMs": 11600,
+          "timestampMs": 11510,
+          "confidence": null
+        },
+        {
+          "text": " giải",
+          "startMs": 11664,
+          "endMs": 11920,
+          "timestampMs": 11792,
+          "confidence": null
+        },
+        {
+          "text": " cứu",
+          "startMs": 11980,
+          "endMs": 12160,
+          "timestampMs": 12070,
+          "confidence": null
+        },
+        {
+          "text": " tự",
+          "startMs": 12240,
+          "endMs": 12400,
+          "timestampMs": 12320,
+          "confidence": null
+        },
+        {
+          "text": " tính",
+          "startMs": 12448,
+          "endMs": 12640,
+          "timestampMs": 12544,
+          "confidence": null
+        },
+        {
+          "text": " năm",
+          "startMs": 12680,
+          "endMs": 12800,
+          "timestampMs": 12740,
+          "confidence": null
+        },
+        {
+          "text": " mươi",
+          "startMs": 12840,
+          "endMs": 12960,
+          "timestampMs": 12900,
+          "confidence": null
+        },
+        {
+          "text": " phần",
+          "startMs": 12992,
+          "endMs": 13120,
+          "timestampMs": 13056,
+          "confidence": null
+        },
+        {
+          "text": " trăm",
+          "startMs": 13232,
+          "endMs": 13680,
+          "timestampMs": 13456,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 13760,
+          "endMs": 14160,
+          "timestampMs": 13960,
+          "confidence": null
+        },
+        {
+          "text": " thấp",
+          "startMs": 14208,
+          "endMs": 14400,
+          "timestampMs": 14304,
+          "confidence": null
+        },
+        {
+          "text": " hơn",
+          "startMs": 14460,
+          "endMs": 14640,
+          "timestampMs": 14550,
+          "confidence": null
+        },
+        {
+          "text": " giá",
+          "startMs": 14680,
+          "endMs": 14800,
+          "timestampMs": 14740,
+          "confidence": null
+        },
+        {
+          "text": " vốn",
+          "startMs": 14900,
+          "endMs": 15200,
+          "timestampMs": 15050,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 15440,
+          "endMs": 15920,
+          "timestampMs": 15680,
+          "confidence": null
+        },
+        {
+          "text": " ghim",
+          "startMs": 16000,
+          "endMs": 16240,
+          "timestampMs": 16120,
+          "confidence": null
+        },
+        {
+          "text": " bản",
+          "startMs": 16300,
+          "endMs": 16480,
+          "timestampMs": 16390,
+          "confidence": null
+        },
+        {
+          "text": " đồ",
+          "startMs": 16533,
+          "endMs": 16640,
+          "timestampMs": 16587,
+          "confidence": null
+        },
+        {
+          "text": " địa",
+          "startMs": 16700,
+          "endMs": 16880,
+          "timestampMs": 16790,
+          "confidence": null
+        },
+        {
+          "text": " điểm;",
+          "startMs": 16928,
+          "endMs": 17280,
+          "timestampMs": 17104,
+          "confidence": null
+        },
+        {
+          "text": " quản",
+          "startMs": 17520,
+          "endMs": 18480,
+          "timestampMs": 18000,
+          "confidence": null
+        },
+        {
+          "text": " lý",
+          "startMs": 18533,
+          "endMs": 18640,
+          "timestampMs": 18587,
+          "confidence": null
+        },
+        {
+          "text": " tăng",
+          "startMs": 18688,
+          "endMs": 18880,
+          "timestampMs": 18784,
+          "confidence": null
+        },
+        {
+          "text": " giảm",
+          "startMs": 18944,
+          "endMs": 19200,
+          "timestampMs": 19072,
+          "confidence": null
+        },
+        {
+          "text": " số",
+          "startMs": 19253,
+          "endMs": 19360,
+          "timestampMs": 19307,
+          "confidence": null
+        },
+        {
+          "text": " lượng",
+          "startMs": 19427,
+          "endMs": 19760,
+          "timestampMs": 19594,
+          "confidence": null
+        },
+        {
+          "text": " hoặc",
+          "startMs": 19808,
+          "endMs": 20000,
+          "timestampMs": 19904,
+          "confidence": null
+        },
+        {
+          "text": " đóng",
+          "startMs": 20048,
+          "endMs": 20240,
+          "timestampMs": 20144,
+          "confidence": null
+        },
+        {
+          "text": " sớm;",
+          "startMs": 20340,
+          "endMs": 20800,
+          "timestampMs": 20570,
+          "confidence": null
+        },
+        {
+          "text": " quét",
+          "startMs": 21040,
+          "endMs": 21600,
+          "timestampMs": 21320,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 21680,
+          "endMs": 21840,
+          "timestampMs": 21760,
+          "confidence": null
+        },
+        {
+          "text": " QR",
+          "startMs": 22027,
+          "endMs": 22400,
+          "timestampMs": 22214,
+          "confidence": null
+        },
+        {
+          "text": " giao",
+          "startMs": 22448,
+          "endMs": 22640,
+          "timestampMs": 22544,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 22720,
+          "endMs": 23040,
+          "timestampMs": 22880,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 23147,
+          "endMs": 23360,
+          "timestampMs": 23254,
+          "confidence": null
+        },
+        {
+          "text": " kiểm",
+          "startMs": 23424,
+          "endMs": 23680,
+          "timestampMs": 23552,
+          "confidence": null
+        },
+        {
+          "text": " tra",
+          "startMs": 23740,
+          "endMs": 23920,
+          "timestampMs": 23830,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 23973,
+          "endMs": 24080,
+          "timestampMs": 24027,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 24144,
+          "endMs": 24400,
+          "timestampMs": 24272,
+          "confidence": null
+        },
+        {
+          "text": " treo",
+          "startMs": 24440,
+          "endMs": 24640,
+          "timestampMs": 24540,
+          "confidence": null
+        },
+        {
+          "text": " ẩn",
+          "startMs": 24693,
+          "endMs": 24800,
+          "timestampMs": 24747,
+          "confidence": null
+        },
+        {
+          "text": " danh;",
+          "startMs": 24864,
+          "endMs": 25280,
+          "timestampMs": 25072,
+          "confidence": null
+        },
+        {
+          "text": " cùng",
+          "startMs": 25456,
+          "endMs": 26160,
+          "timestampMs": 25808,
+          "confidence": null
+        },
+        {
+          "text": " ví",
+          "startMs": 26240,
+          "endMs": 26400,
+          "timestampMs": 26320,
+          "confidence": null
+        },
+        {
+          "text": " quán",
+          "startMs": 26480,
+          "endMs": 26800,
+          "timestampMs": 26640,
+          "confidence": null
+        },
+        {
+          "text": " minh",
+          "startMs": 26848,
+          "endMs": 27040,
+          "timestampMs": 26944,
+          "confidence": null
+        },
+        {
+          "text": " bạch",
+          "startMs": 27120,
+          "endMs": 27280,
+          "timestampMs": 27200,
+          "confidence": null
+        },
+        {
+          "text": " phí",
+          "startMs": 27360,
+          "endMs": 27600,
+          "timestampMs": 27480,
+          "confidence": null
+        },
+        {
+          "text": " mười",
+          "startMs": 27720,
+          "endMs": 27960,
+          "timestampMs": 27840,
+          "confidence": null
+        },
+        {
+          "text": " phần",
+          "startMs": 27984,
+          "endMs": 28080,
+          "timestampMs": 28032,
+          "confidence": null
+        },
+        {
+          "text": " trăm",
+          "startMs": 28176,
+          "endMs": 28560,
+          "timestampMs": 28368,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 28747,
+          "endMs": 29120,
+          "timestampMs": 28934,
+          "confidence": null
+        },
+        {
+          "text": " gửi",
+          "startMs": 29200,
+          "endMs": 29440,
+          "timestampMs": 29320,
+          "confidence": null
+        },
+        {
+          "text": " yêu",
+          "startMs": 29480,
+          "endMs": 29600,
+          "timestampMs": 29540,
+          "confidence": null
+        },
+        {
+          "text": " cầu",
+          "startMs": 29660,
+          "endMs": 29840,
+          "timestampMs": 29750,
+          "confidence": null
+        },
+        {
+          "text": " rút",
+          "startMs": 29900,
+          "endMs": 30080,
+          "timestampMs": 29990,
+          "confidence": null
+        },
+        {
+          "text": " tiền.",
+          "startMs": 30128,
+          "endMs": 30480,
+          "timestampMs": 30304,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "06-store-b2b",
+      "role": "Cửa hàng · Kho Lô tặng B2B",
+      "narration": "Bên cạnh suất bán cuối ngày, cửa hàng còn có phân hệ Lô tặng kết nối trực tiếp tới các tổ chức từ thiện. Hệ thống tự phân loại độ tươi theo nhãn Xanh, Vàng, Đỏ kèm đồng hồ đếm ngược, giúp quán ưu tiên trao đi các lô thực phẩm cần dùng sớm và xem bản đồ nhu cầu từ các mái ấm gần nhất.",
+      "fromFrame": 3937,
+      "durationInFrames": 622,
+      "durationSec": 20.72,
+      "audioSrc": "audio/06-store-b2b.mp3",
+      "videoSrc": "clips/06-store-b2b.mp4",
+      "captions": [
+        {
+          "text": "Bên",
+          "startMs": 0,
+          "endMs": 240,
+          "timestampMs": 120,
+          "confidence": null
+        },
+        {
+          "text": " cạnh",
+          "startMs": 272,
+          "endMs": 400,
+          "timestampMs": 336,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 448,
+          "endMs": 640,
+          "timestampMs": 544,
+          "confidence": null
+        },
+        {
+          "text": " bán",
+          "startMs": 700,
+          "endMs": 880,
+          "timestampMs": 790,
+          "confidence": null
+        },
+        {
+          "text": " cuối",
+          "startMs": 912,
+          "endMs": 1040,
+          "timestampMs": 976,
+          "confidence": null
+        },
+        {
+          "text": " ngày,",
+          "startMs": 1120,
+          "endMs": 1760,
+          "timestampMs": 1440,
+          "confidence": null
+        },
+        {
+          "text": " cửa",
+          "startMs": 1800,
+          "endMs": 1920,
+          "timestampMs": 1860,
+          "confidence": null
+        },
+        {
+          "text": " hàng",
+          "startMs": 1968,
+          "endMs": 2160,
+          "timestampMs": 2064,
+          "confidence": null
+        },
+        {
+          "text": " còn",
+          "startMs": 2200,
+          "endMs": 2320,
+          "timestampMs": 2260,
+          "confidence": null
+        },
+        {
+          "text": " có",
+          "startMs": 2400,
+          "endMs": 2560,
+          "timestampMs": 2480,
+          "confidence": null
+        },
+        {
+          "text": " phân",
+          "startMs": 2624,
+          "endMs": 2880,
+          "timestampMs": 2752,
+          "confidence": null
+        },
+        {
+          "text": " hệ",
+          "startMs": 2960,
+          "endMs": 3120,
+          "timestampMs": 3040,
+          "confidence": null
+        },
+        {
+          "text": " Lô",
+          "startMs": 3200,
+          "endMs": 3360,
+          "timestampMs": 3280,
+          "confidence": null
+        },
+        {
+          "text": " tặng",
+          "startMs": 3424,
+          "endMs": 3680,
+          "timestampMs": 3552,
+          "confidence": null
+        },
+        {
+          "text": " kết",
+          "startMs": 3880,
+          "endMs": 4480,
+          "timestampMs": 4180,
+          "confidence": null
+        },
+        {
+          "text": " nối",
+          "startMs": 4540,
+          "endMs": 4720,
+          "timestampMs": 4630,
+          "confidence": null
+        },
+        {
+          "text": " trực",
+          "startMs": 4752,
+          "endMs": 4880,
+          "timestampMs": 4816,
+          "confidence": null
+        },
+        {
+          "text": " tiếp",
+          "startMs": 4960,
+          "endMs": 5280,
+          "timestampMs": 5120,
+          "confidence": null
+        },
+        {
+          "text": " tới",
+          "startMs": 5340,
+          "endMs": 5520,
+          "timestampMs": 5430,
+          "confidence": null
+        },
+        {
+          "text": " các",
+          "startMs": 5580,
+          "endMs": 5760,
+          "timestampMs": 5670,
+          "confidence": null
+        },
+        {
+          "text": " tổ",
+          "startMs": 5813,
+          "endMs": 5920,
+          "timestampMs": 5867,
+          "confidence": null
+        },
+        {
+          "text": " chức",
+          "startMs": 5952,
+          "endMs": 6080,
+          "timestampMs": 6016,
+          "confidence": null
+        },
+        {
+          "text": " từ",
+          "startMs": 6160,
+          "endMs": 6320,
+          "timestampMs": 6240,
+          "confidence": null
+        },
+        {
+          "text": " thiện.",
+          "startMs": 6373,
+          "endMs": 6960,
+          "timestampMs": 6667,
+          "confidence": null
+        },
+        {
+          "text": " Hệ",
+          "startMs": 7147,
+          "endMs": 7520,
+          "timestampMs": 7334,
+          "confidence": null
+        },
+        {
+          "text": " thống",
+          "startMs": 7573,
+          "endMs": 7840,
+          "timestampMs": 7707,
+          "confidence": null
+        },
+        {
+          "text": " tự",
+          "startMs": 7893,
+          "endMs": 8000,
+          "timestampMs": 7947,
+          "confidence": null
+        },
+        {
+          "text": " phân",
+          "startMs": 8064,
+          "endMs": 8320,
+          "timestampMs": 8192,
+          "confidence": null
+        },
+        {
+          "text": " loại",
+          "startMs": 8368,
+          "endMs": 8560,
+          "timestampMs": 8464,
+          "confidence": null
+        },
+        {
+          "text": " độ",
+          "startMs": 8613,
+          "endMs": 8720,
+          "timestampMs": 8667,
+          "confidence": null
+        },
+        {
+          "text": " tươi",
+          "startMs": 8784,
+          "endMs": 9040,
+          "timestampMs": 8912,
+          "confidence": null
+        },
+        {
+          "text": " theo",
+          "startMs": 9088,
+          "endMs": 9280,
+          "timestampMs": 9184,
+          "confidence": null
+        },
+        {
+          "text": " nhãn",
+          "startMs": 9333,
+          "endMs": 9680,
+          "timestampMs": 9507,
+          "confidence": null
+        },
+        {
+          "text": " Xanh,",
+          "startMs": 9800,
+          "endMs": 10160,
+          "timestampMs": 9980,
+          "confidence": null
+        },
+        {
+          "text": " Vàng,",
+          "startMs": 10320,
+          "endMs": 10720,
+          "timestampMs": 10520,
+          "confidence": null
+        },
+        {
+          "text": " Đỏ",
+          "startMs": 10840,
+          "endMs": 11520,
+          "timestampMs": 11180,
+          "confidence": null
+        },
+        {
+          "text": " kèm",
+          "startMs": 11620,
+          "endMs": 11920,
+          "timestampMs": 11770,
+          "confidence": null
+        },
+        {
+          "text": " đồng",
+          "startMs": 11952,
+          "endMs": 12080,
+          "timestampMs": 12016,
+          "confidence": null
+        },
+        {
+          "text": " hồ",
+          "startMs": 12133,
+          "endMs": 12240,
+          "timestampMs": 12187,
+          "confidence": null
+        },
+        {
+          "text": " đếm",
+          "startMs": 12320,
+          "endMs": 12640,
+          "timestampMs": 12480,
+          "confidence": null
+        },
+        {
+          "text": " ngược,",
+          "startMs": 12667,
+          "endMs": 13280,
+          "timestampMs": 12974,
+          "confidence": null
+        },
+        {
+          "text": " giúp",
+          "startMs": 13312,
+          "endMs": 13440,
+          "timestampMs": 13376,
+          "confidence": null
+        },
+        {
+          "text": " quán",
+          "startMs": 13520,
+          "endMs": 13840,
+          "timestampMs": 13680,
+          "confidence": null
+        },
+        {
+          "text": " ưu",
+          "startMs": 13920,
+          "endMs": 14080,
+          "timestampMs": 14000,
+          "confidence": null
+        },
+        {
+          "text": " tiên",
+          "startMs": 14144,
+          "endMs": 14400,
+          "timestampMs": 14272,
+          "confidence": null
+        },
+        {
+          "text": " trao",
+          "startMs": 14464,
+          "endMs": 14720,
+          "timestampMs": 14592,
+          "confidence": null
+        },
+        {
+          "text": " đi",
+          "startMs": 14773,
+          "endMs": 14880,
+          "timestampMs": 14827,
+          "confidence": null
+        },
+        {
+          "text": " các",
+          "startMs": 14940,
+          "endMs": 15120,
+          "timestampMs": 15030,
+          "confidence": null
+        },
+        {
+          "text": " lô",
+          "startMs": 15173,
+          "endMs": 15280,
+          "timestampMs": 15227,
+          "confidence": null
+        },
+        {
+          "text": " thực",
+          "startMs": 15328,
+          "endMs": 15520,
+          "timestampMs": 15424,
+          "confidence": null
+        },
+        {
+          "text": " phẩm",
+          "startMs": 15584,
+          "endMs": 15840,
+          "timestampMs": 15712,
+          "confidence": null
+        },
+        {
+          "text": " cần",
+          "startMs": 15900,
+          "endMs": 16080,
+          "timestampMs": 15990,
+          "confidence": null
+        },
+        {
+          "text": " dùng",
+          "startMs": 16128,
+          "endMs": 16320,
+          "timestampMs": 16224,
+          "confidence": null
+        },
+        {
+          "text": " sớm",
+          "startMs": 16420,
+          "endMs": 16720,
+          "timestampMs": 16570,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 16907,
+          "endMs": 17280,
+          "timestampMs": 17094,
+          "confidence": null
+        },
+        {
+          "text": " xem",
+          "startMs": 17360,
+          "endMs": 17600,
+          "timestampMs": 17480,
+          "confidence": null
+        },
+        {
+          "text": " bản",
+          "startMs": 17660,
+          "endMs": 17840,
+          "timestampMs": 17750,
+          "confidence": null
+        },
+        {
+          "text": " đồ",
+          "startMs": 17893,
+          "endMs": 18000,
+          "timestampMs": 17947,
+          "confidence": null
+        },
+        {
+          "text": " nhu",
+          "startMs": 18060,
+          "endMs": 18240,
+          "timestampMs": 18150,
+          "confidence": null
+        },
+        {
+          "text": " cầu",
+          "startMs": 18320,
+          "endMs": 18560,
+          "timestampMs": 18440,
+          "confidence": null
+        },
+        {
+          "text": " từ",
+          "startMs": 18613,
+          "endMs": 18720,
+          "timestampMs": 18667,
+          "confidence": null
+        },
+        {
+          "text": " các",
+          "startMs": 18760,
+          "endMs": 18880,
+          "timestampMs": 18820,
+          "confidence": null
+        },
+        {
+          "text": " mái",
+          "startMs": 18920,
+          "endMs": 19040,
+          "timestampMs": 18980,
+          "confidence": null
+        },
+        {
+          "text": " ấm",
+          "startMs": 19120,
+          "endMs": 19280,
+          "timestampMs": 19200,
+          "confidence": null
+        },
+        {
+          "text": " gần",
+          "startMs": 19340,
+          "endMs": 19520,
+          "timestampMs": 19430,
+          "confidence": null
+        },
+        {
+          "text": " nhất.",
+          "startMs": 19568,
+          "endMs": 20000,
+          "timestampMs": 19784,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "07-charity",
+      "role": "Tổ chức từ thiện · Bản đồ & Suất treo 0đ",
+      "narration": "Ở cổng Tổ chức từ thiện, bản đồ tương tác hiển thị trực quan từng cửa hàng trong bán kính mười cây số quanh điểm nhận, đánh dấu rõ lô nhãn Đỏ cần ưu tiên và tính sẵn lộ trình chuyến lấy hàng. Đồng thời, trong mục Suất treo không đồng, tổ chức dễ dàng thêm người được giới thiệu bằng thông tin tối thiểu không thu giấy tờ tùy thân, sao chép hoặc in thẻ mã cá nhân, theo dõi số suất đã nhận, gia hạn hoặc thu hồi mã khi cần.",
+      "fromFrame": 4559,
+      "durationInFrames": 855,
+      "durationSec": 28.48,
+      "audioSrc": "audio/07-charity.mp3",
+      "videoSrc": "clips/07-charity.mp4",
+      "captions": [
+        {
+          "text": "Ở",
+          "startMs": 0,
+          "endMs": 160,
+          "timestampMs": 80,
+          "confidence": null
+        },
+        {
+          "text": " cổng",
+          "startMs": 200,
+          "endMs": 400,
+          "timestampMs": 300,
+          "confidence": null
+        },
+        {
+          "text": " Tổ",
+          "startMs": 453,
+          "endMs": 560,
+          "timestampMs": 507,
+          "confidence": null
+        },
+        {
+          "text": " chức",
+          "startMs": 592,
+          "endMs": 720,
+          "timestampMs": 656,
+          "confidence": null
+        },
+        {
+          "text": " từ",
+          "startMs": 773,
+          "endMs": 880,
+          "timestampMs": 827,
+          "confidence": null
+        },
+        {
+          "text": " thiện,",
+          "startMs": 947,
+          "endMs": 1760,
+          "timestampMs": 1354,
+          "confidence": null
+        },
+        {
+          "text": " bản",
+          "startMs": 1800,
+          "endMs": 1920,
+          "timestampMs": 1860,
+          "confidence": null
+        },
+        {
+          "text": " đồ",
+          "startMs": 1973,
+          "endMs": 2080,
+          "timestampMs": 2027,
+          "confidence": null
+        },
+        {
+          "text": " tương",
+          "startMs": 2120,
+          "endMs": 2320,
+          "timestampMs": 2220,
+          "confidence": null
+        },
+        {
+          "text": " tác",
+          "startMs": 2400,
+          "endMs": 2640,
+          "timestampMs": 2520,
+          "confidence": null
+        },
+        {
+          "text": " hiển",
+          "startMs": 2688,
+          "endMs": 2880,
+          "timestampMs": 2784,
+          "confidence": null
+        },
+        {
+          "text": " thị",
+          "startMs": 2940,
+          "endMs": 3120,
+          "timestampMs": 3030,
+          "confidence": null
+        },
+        {
+          "text": " trực",
+          "startMs": 3184,
+          "endMs": 3440,
+          "timestampMs": 3312,
+          "confidence": null
+        },
+        {
+          "text": " quan",
+          "startMs": 3504,
+          "endMs": 3760,
+          "timestampMs": 3632,
+          "confidence": null
+        },
+        {
+          "text": " từng",
+          "startMs": 3792,
+          "endMs": 3920,
+          "timestampMs": 3856,
+          "confidence": null
+        },
+        {
+          "text": " cửa",
+          "startMs": 3980,
+          "endMs": 4160,
+          "timestampMs": 4070,
+          "confidence": null
+        },
+        {
+          "text": " hàng",
+          "startMs": 4208,
+          "endMs": 4400,
+          "timestampMs": 4304,
+          "confidence": null
+        },
+        {
+          "text": " trong",
+          "startMs": 4440,
+          "endMs": 4640,
+          "timestampMs": 4540,
+          "confidence": null
+        },
+        {
+          "text": " bán",
+          "startMs": 4680,
+          "endMs": 4800,
+          "timestampMs": 4740,
+          "confidence": null
+        },
+        {
+          "text": " kính",
+          "startMs": 4848,
+          "endMs": 5040,
+          "timestampMs": 4944,
+          "confidence": null
+        },
+        {
+          "text": " mười",
+          "startMs": 5120,
+          "endMs": 5280,
+          "timestampMs": 5200,
+          "confidence": null
+        },
+        {
+          "text": " cây",
+          "startMs": 5340,
+          "endMs": 5520,
+          "timestampMs": 5430,
+          "confidence": null
+        },
+        {
+          "text": " số",
+          "startMs": 5600,
+          "endMs": 5760,
+          "timestampMs": 5680,
+          "confidence": null
+        },
+        {
+          "text": " quanh",
+          "startMs": 5813,
+          "endMs": 6080,
+          "timestampMs": 5947,
+          "confidence": null
+        },
+        {
+          "text": " điểm",
+          "startMs": 6128,
+          "endMs": 6320,
+          "timestampMs": 6224,
+          "confidence": null
+        },
+        {
+          "text": " nhận,",
+          "startMs": 6384,
+          "endMs": 7360,
+          "timestampMs": 6872,
+          "confidence": null
+        },
+        {
+          "text": " đánh",
+          "startMs": 7392,
+          "endMs": 7520,
+          "timestampMs": 7456,
+          "confidence": null
+        },
+        {
+          "text": " dấu",
+          "startMs": 7580,
+          "endMs": 7760,
+          "timestampMs": 7670,
+          "confidence": null
+        },
+        {
+          "text": " rõ",
+          "startMs": 7867,
+          "endMs": 8080,
+          "timestampMs": 7974,
+          "confidence": null
+        },
+        {
+          "text": " lô",
+          "startMs": 8133,
+          "endMs": 8240,
+          "timestampMs": 8187,
+          "confidence": null
+        },
+        {
+          "text": " nhãn",
+          "startMs": 8293,
+          "endMs": 8480,
+          "timestampMs": 8387,
+          "confidence": null
+        },
+        {
+          "text": " Đỏ",
+          "startMs": 8560,
+          "endMs": 8800,
+          "timestampMs": 8680,
+          "confidence": null
+        },
+        {
+          "text": " cần",
+          "startMs": 8880,
+          "endMs": 9120,
+          "timestampMs": 9000,
+          "confidence": null
+        },
+        {
+          "text": " ưu",
+          "startMs": 9147,
+          "endMs": 9227,
+          "timestampMs": 9187,
+          "confidence": null
+        },
+        {
+          "text": " tiên",
+          "startMs": 9328,
+          "endMs": 9840,
+          "timestampMs": 9584,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 9973,
+          "endMs": 10240,
+          "timestampMs": 10107,
+          "confidence": null
+        },
+        {
+          "text": " tính",
+          "startMs": 10288,
+          "endMs": 10480,
+          "timestampMs": 10384,
+          "confidence": null
+        },
+        {
+          "text": " sẵn",
+          "startMs": 10560,
+          "endMs": 10800,
+          "timestampMs": 10680,
+          "confidence": null
+        },
+        {
+          "text": " lộ",
+          "startMs": 10853,
+          "endMs": 10960,
+          "timestampMs": 10907,
+          "confidence": null
+        },
+        {
+          "text": " trình",
+          "startMs": 11013,
+          "endMs": 11280,
+          "timestampMs": 11147,
+          "confidence": null
+        },
+        {
+          "text": " chuyến",
+          "startMs": 11314,
+          "endMs": 11520,
+          "timestampMs": 11417,
+          "confidence": null
+        },
+        {
+          "text": " lấy",
+          "startMs": 11560,
+          "endMs": 11680,
+          "timestampMs": 11620,
+          "confidence": null
+        },
+        {
+          "text": " hàng.",
+          "startMs": 11744,
+          "endMs": 12240,
+          "timestampMs": 11992,
+          "confidence": null
+        },
+        {
+          "text": " Đồng",
+          "startMs": 12384,
+          "endMs": 12960,
+          "timestampMs": 12672,
+          "confidence": null
+        },
+        {
+          "text": " thời,",
+          "startMs": 13024,
+          "endMs": 13360,
+          "timestampMs": 13192,
+          "confidence": null
+        },
+        {
+          "text": " trong",
+          "startMs": 13400,
+          "endMs": 13600,
+          "timestampMs": 13500,
+          "confidence": null
+        },
+        {
+          "text": " mục",
+          "startMs": 13640,
+          "endMs": 13760,
+          "timestampMs": 13700,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 13813,
+          "endMs": 14000,
+          "timestampMs": 13907,
+          "confidence": null
+        },
+        {
+          "text": " treo",
+          "startMs": 14060,
+          "endMs": 14240,
+          "timestampMs": 14150,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 14280,
+          "endMs": 14480,
+          "timestampMs": 14380,
+          "confidence": null
+        },
+        {
+          "text": " đồng,",
+          "startMs": 14544,
+          "endMs": 15440,
+          "timestampMs": 14992,
+          "confidence": null
+        },
+        {
+          "text": " tổ",
+          "startMs": 15493,
+          "endMs": 15600,
+          "timestampMs": 15547,
+          "confidence": null
+        },
+        {
+          "text": " chức",
+          "startMs": 15648,
+          "endMs": 15840,
+          "timestampMs": 15744,
+          "confidence": null
+        },
+        {
+          "text": " dễ",
+          "startMs": 15920,
+          "endMs": 16080,
+          "timestampMs": 16000,
+          "confidence": null
+        },
+        {
+          "text": " dàng",
+          "startMs": 16144,
+          "endMs": 16400,
+          "timestampMs": 16272,
+          "confidence": null
+        },
+        {
+          "text": " thêm",
+          "startMs": 16464,
+          "endMs": 16720,
+          "timestampMs": 16592,
+          "confidence": null
+        },
+        {
+          "text": " người",
+          "startMs": 16760,
+          "endMs": 16960,
+          "timestampMs": 16860,
+          "confidence": null
+        },
+        {
+          "text": " được",
+          "startMs": 16992,
+          "endMs": 17120,
+          "timestampMs": 17056,
+          "confidence": null
+        },
+        {
+          "text": " giới",
+          "startMs": 17168,
+          "endMs": 17360,
+          "timestampMs": 17264,
+          "confidence": null
+        },
+        {
+          "text": " thiệu",
+          "startMs": 17400,
+          "endMs": 17600,
+          "timestampMs": 17500,
+          "confidence": null
+        },
+        {
+          "text": " bằng",
+          "startMs": 17648,
+          "endMs": 17840,
+          "timestampMs": 17744,
+          "confidence": null
+        },
+        {
+          "text": " thông",
+          "startMs": 17880,
+          "endMs": 18080,
+          "timestampMs": 17980,
+          "confidence": null
+        },
+        {
+          "text": " tin",
+          "startMs": 18140,
+          "endMs": 18320,
+          "timestampMs": 18230,
+          "confidence": null
+        },
+        {
+          "text": " tối",
+          "startMs": 18380,
+          "endMs": 18560,
+          "timestampMs": 18470,
+          "confidence": null
+        },
+        {
+          "text": " thiểu",
+          "startMs": 18667,
+          "endMs": 19200,
+          "timestampMs": 18934,
+          "confidence": null
+        },
+        {
+          "text": " không",
+          "startMs": 19280,
+          "endMs": 19680,
+          "timestampMs": 19480,
+          "confidence": null
+        },
+        {
+          "text": " thu",
+          "startMs": 19740,
+          "endMs": 19920,
+          "timestampMs": 19830,
+          "confidence": null
+        },
+        {
+          "text": " giấy",
+          "startMs": 19968,
+          "endMs": 20160,
+          "timestampMs": 20064,
+          "confidence": null
+        },
+        {
+          "text": " tờ",
+          "startMs": 20213,
+          "endMs": 20320,
+          "timestampMs": 20267,
+          "confidence": null
+        },
+        {
+          "text": " tùy",
+          "startMs": 20380,
+          "endMs": 20560,
+          "timestampMs": 20470,
+          "confidence": null
+        },
+        {
+          "text": " thân,",
+          "startMs": 20624,
+          "endMs": 20960,
+          "timestampMs": 20792,
+          "confidence": null
+        },
+        {
+          "text": " sao",
+          "startMs": 21120,
+          "endMs": 21600,
+          "timestampMs": 21360,
+          "confidence": null
+        },
+        {
+          "text": " chép",
+          "startMs": 21653,
+          "endMs": 21920,
+          "timestampMs": 21787,
+          "confidence": null
+        },
+        {
+          "text": " hoặc",
+          "startMs": 22016,
+          "endMs": 22400,
+          "timestampMs": 22208,
+          "confidence": null
+        },
+        {
+          "text": " in",
+          "startMs": 22480,
+          "endMs": 22640,
+          "timestampMs": 22560,
+          "confidence": null
+        },
+        {
+          "text": " thẻ",
+          "startMs": 22680,
+          "endMs": 22800,
+          "timestampMs": 22740,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 22880,
+          "endMs": 23040,
+          "timestampMs": 22960,
+          "confidence": null
+        },
+        {
+          "text": " cá",
+          "startMs": 23093,
+          "endMs": 23200,
+          "timestampMs": 23147,
+          "confidence": null
+        },
+        {
+          "text": " nhân,",
+          "startMs": 23264,
+          "endMs": 23760,
+          "timestampMs": 23512,
+          "confidence": null
+        },
+        {
+          "text": " theo",
+          "startMs": 23840,
+          "endMs": 24160,
+          "timestampMs": 24000,
+          "confidence": null
+        },
+        {
+          "text": " dõi",
+          "startMs": 24240,
+          "endMs": 24480,
+          "timestampMs": 24360,
+          "confidence": null
+        },
+        {
+          "text": " số",
+          "startMs": 24560,
+          "endMs": 24720,
+          "timestampMs": 24640,
+          "confidence": null
+        },
+        {
+          "text": " suất",
+          "startMs": 24752,
+          "endMs": 24880,
+          "timestampMs": 24816,
+          "confidence": null
+        },
+        {
+          "text": " đã",
+          "startMs": 24933,
+          "endMs": 25040,
+          "timestampMs": 24987,
+          "confidence": null
+        },
+        {
+          "text": " nhận,",
+          "startMs": 25104,
+          "endMs": 25840,
+          "timestampMs": 25472,
+          "confidence": null
+        },
+        {
+          "text": " gia",
+          "startMs": 25880,
+          "endMs": 26000,
+          "timestampMs": 25940,
+          "confidence": null
+        },
+        {
+          "text": " hạn",
+          "startMs": 26100,
+          "endMs": 26400,
+          "timestampMs": 26250,
+          "confidence": null
+        },
+        {
+          "text": " hoặc",
+          "startMs": 26448,
+          "endMs": 26640,
+          "timestampMs": 26544,
+          "confidence": null
+        },
+        {
+          "text": " thu",
+          "startMs": 26700,
+          "endMs": 26880,
+          "timestampMs": 26790,
+          "confidence": null
+        },
+        {
+          "text": " hồi",
+          "startMs": 26940,
+          "endMs": 27120,
+          "timestampMs": 27030,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 27200,
+          "endMs": 27360,
+          "timestampMs": 27280,
+          "confidence": null
+        },
+        {
+          "text": " khi",
+          "startMs": 27420,
+          "endMs": 27600,
+          "timestampMs": 27510,
+          "confidence": null
+        },
+        {
+          "text": " cần.",
+          "startMs": 27660,
+          "endMs": 28080,
+          "timestampMs": 27870,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "08-volunteer",
+      "role": "Tình nguyện viên · Lộ trình bản đồ",
+      "narration": "Khi tổ chức phân công chuyến lấy hàng, tình nguyện viên chỉ cần mở ứng dụng trên điện thoại để nhận chuyến, xem ngay bản đồ lộ trình xe máy nối từng điểm lấy thực phẩm về mái ấm, mở chỉ đường nhanh và xác nhận bàn giao gọn nhẹ tại từng điểm dừng.",
+      "fromFrame": 5414,
+      "durationInFrames": 497,
+      "durationSec": 16.56,
+      "audioSrc": "audio/08-volunteer.mp3",
+      "videoSrc": "clips/08-volunteer.mp4",
+      "captions": [
+        {
+          "text": "Khi",
+          "startMs": 0,
+          "endMs": 160,
+          "timestampMs": 80,
+          "confidence": null
+        },
+        {
+          "text": " tổ",
+          "startMs": 240,
+          "endMs": 400,
+          "timestampMs": 320,
+          "confidence": null
+        },
+        {
+          "text": " chức",
+          "startMs": 448,
+          "endMs": 640,
+          "timestampMs": 544,
+          "confidence": null
+        },
+        {
+          "text": " phân",
+          "startMs": 688,
+          "endMs": 880,
+          "timestampMs": 784,
+          "confidence": null
+        },
+        {
+          "text": " công",
+          "startMs": 944,
+          "endMs": 1200,
+          "timestampMs": 1072,
+          "confidence": null
+        },
+        {
+          "text": " chuyến",
+          "startMs": 1246,
+          "endMs": 1520,
+          "timestampMs": 1383,
+          "confidence": null
+        },
+        {
+          "text": " lấy",
+          "startMs": 1560,
+          "endMs": 1680,
+          "timestampMs": 1620,
+          "confidence": null
+        },
+        {
+          "text": " hàng,",
+          "startMs": 1760,
+          "endMs": 2480,
+          "timestampMs": 2120,
+          "confidence": null
+        },
+        {
+          "text": " tình",
+          "startMs": 2512,
+          "endMs": 2640,
+          "timestampMs": 2576,
+          "confidence": null
+        },
+        {
+          "text": " nguyện",
+          "startMs": 2674,
+          "endMs": 2880,
+          "timestampMs": 2777,
+          "confidence": null
+        },
+        {
+          "text": " viên",
+          "startMs": 2944,
+          "endMs": 3200,
+          "timestampMs": 3072,
+          "confidence": null
+        },
+        {
+          "text": " chỉ",
+          "startMs": 3240,
+          "endMs": 3360,
+          "timestampMs": 3300,
+          "confidence": null
+        },
+        {
+          "text": " cần",
+          "startMs": 3440,
+          "endMs": 3680,
+          "timestampMs": 3560,
+          "confidence": null
+        },
+        {
+          "text": " mở",
+          "startMs": 3760,
+          "endMs": 3920,
+          "timestampMs": 3840,
+          "confidence": null
+        },
+        {
+          "text": " ứng",
+          "startMs": 3960,
+          "endMs": 4080,
+          "timestampMs": 4020,
+          "confidence": null
+        },
+        {
+          "text": " dụng",
+          "startMs": 4128,
+          "endMs": 4320,
+          "timestampMs": 4224,
+          "confidence": null
+        },
+        {
+          "text": " trên",
+          "startMs": 4368,
+          "endMs": 4560,
+          "timestampMs": 4464,
+          "confidence": null
+        },
+        {
+          "text": " điện",
+          "startMs": 4608,
+          "endMs": 4800,
+          "timestampMs": 4704,
+          "confidence": null
+        },
+        {
+          "text": " thoại",
+          "startMs": 4840,
+          "endMs": 5040,
+          "timestampMs": 4940,
+          "confidence": null
+        },
+        {
+          "text": " để",
+          "startMs": 5093,
+          "endMs": 5200,
+          "timestampMs": 5147,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 5248,
+          "endMs": 5440,
+          "timestampMs": 5344,
+          "confidence": null
+        },
+        {
+          "text": " chuyến,",
+          "startMs": 5497,
+          "endMs": 6320,
+          "timestampMs": 5909,
+          "confidence": null
+        },
+        {
+          "text": " xem",
+          "startMs": 6400,
+          "endMs": 6640,
+          "timestampMs": 6520,
+          "confidence": null
+        },
+        {
+          "text": " ngay",
+          "startMs": 6672,
+          "endMs": 6800,
+          "timestampMs": 6736,
+          "confidence": null
+        },
+        {
+          "text": " bản",
+          "startMs": 6860,
+          "endMs": 7040,
+          "timestampMs": 6950,
+          "confidence": null
+        },
+        {
+          "text": " đồ",
+          "startMs": 7120,
+          "endMs": 7280,
+          "timestampMs": 7200,
+          "confidence": null
+        },
+        {
+          "text": " lộ",
+          "startMs": 7360,
+          "endMs": 7520,
+          "timestampMs": 7440,
+          "confidence": null
+        },
+        {
+          "text": " trình",
+          "startMs": 7560,
+          "endMs": 7760,
+          "timestampMs": 7660,
+          "confidence": null
+        },
+        {
+          "text": " xe",
+          "startMs": 7840,
+          "endMs": 8000,
+          "timestampMs": 7920,
+          "confidence": null
+        },
+        {
+          "text": " máy",
+          "startMs": 8080,
+          "endMs": 8320,
+          "timestampMs": 8200,
+          "confidence": null
+        },
+        {
+          "text": " nối",
+          "startMs": 8500,
+          "endMs": 9040,
+          "timestampMs": 8770,
+          "confidence": null
+        },
+        {
+          "text": " từng",
+          "startMs": 9104,
+          "endMs": 9360,
+          "timestampMs": 9232,
+          "confidence": null
+        },
+        {
+          "text": " điểm",
+          "startMs": 9408,
+          "endMs": 9600,
+          "timestampMs": 9504,
+          "confidence": null
+        },
+        {
+          "text": " lấy",
+          "startMs": 9640,
+          "endMs": 9760,
+          "timestampMs": 9700,
+          "confidence": null
+        },
+        {
+          "text": " thực",
+          "startMs": 9808,
+          "endMs": 10000,
+          "timestampMs": 9904,
+          "confidence": null
+        },
+        {
+          "text": " phẩm",
+          "startMs": 10048,
+          "endMs": 10240,
+          "timestampMs": 10144,
+          "confidence": null
+        },
+        {
+          "text": " về",
+          "startMs": 10320,
+          "endMs": 10480,
+          "timestampMs": 10400,
+          "confidence": null
+        },
+        {
+          "text": " mái",
+          "startMs": 10520,
+          "endMs": 10640,
+          "timestampMs": 10580,
+          "confidence": null
+        },
+        {
+          "text": " ấm,",
+          "startMs": 10747,
+          "endMs": 11600,
+          "timestampMs": 11174,
+          "confidence": null
+        },
+        {
+          "text": " mở",
+          "startMs": 11707,
+          "endMs": 11920,
+          "timestampMs": 11814,
+          "confidence": null
+        },
+        {
+          "text": " chỉ",
+          "startMs": 11980,
+          "endMs": 12160,
+          "timestampMs": 12070,
+          "confidence": null
+        },
+        {
+          "text": " đường",
+          "startMs": 12187,
+          "endMs": 12320,
+          "timestampMs": 12254,
+          "confidence": null
+        },
+        {
+          "text": " nhanh",
+          "startMs": 12387,
+          "endMs": 12720,
+          "timestampMs": 12554,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 12880,
+          "endMs": 13200,
+          "timestampMs": 13040,
+          "confidence": null
+        },
+        {
+          "text": " xác",
+          "startMs": 13280,
+          "endMs": 13520,
+          "timestampMs": 13400,
+          "confidence": null
+        },
+        {
+          "text": " nhận",
+          "startMs": 13568,
+          "endMs": 13760,
+          "timestampMs": 13664,
+          "confidence": null
+        },
+        {
+          "text": " bàn",
+          "startMs": 13820,
+          "endMs": 14000,
+          "timestampMs": 13910,
+          "confidence": null
+        },
+        {
+          "text": " giao",
+          "startMs": 14048,
+          "endMs": 14240,
+          "timestampMs": 14144,
+          "confidence": null
+        },
+        {
+          "text": " gọn",
+          "startMs": 14320,
+          "endMs": 14560,
+          "timestampMs": 14440,
+          "confidence": null
+        },
+        {
+          "text": " nhẹ",
+          "startMs": 14640,
+          "endMs": 14880,
+          "timestampMs": 14760,
+          "confidence": null
+        },
+        {
+          "text": " tại",
+          "startMs": 14960,
+          "endMs": 15200,
+          "timestampMs": 15080,
+          "confidence": null
+        },
+        {
+          "text": " từng",
+          "startMs": 15264,
+          "endMs": 15520,
+          "timestampMs": 15392,
+          "confidence": null
+        },
+        {
+          "text": " điểm",
+          "startMs": 15568,
+          "endMs": 15760,
+          "timestampMs": 15664,
+          "confidence": null
+        },
+        {
+          "text": " dừng.",
+          "startMs": 15808,
+          "endMs": 16160,
+          "timestampMs": 15984,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "09-admin",
+      "role": "Quản trị viên · Duyệt, Quỹ & Kiểm toán",
+      "narration": "Cuối cùng là cổng Quản trị viên bảo vệ bằng xác thực hai bước MFA. Tại Hàng đợi duyệt, quản trị viên rà soát trực tiếp hồ sơ đăng ký đối tác mới và gửi liên kết kích hoạt. Trong mục Quỹ và Suất ăn, toàn bộ năm nghiệp vụ được gom gọn: theo dõi Quỹ Suất treo tách bạch và xuất báo cáo CSV theo tháng, duyệt cấp mã hỗ trợ ba tháng, đối soát giao dịch SePay, duyệt rút tiền hai bước và cấu hình hệ thống. Mọi thao tác đều lưu vết bất biến trong Nhật ký kiểm toán. FoodSave — cứu một bữa ăn, lan tỏa sẻ chia minh bạch.",
+      "fromFrame": 5911,
+      "durationInFrames": 1205,
+      "durationSec": 40.16,
+      "audioSrc": "audio/09-admin.mp3",
+      "videoSrc": "clips/09-admin.mp4",
+      "captions": [
+        {
+          "text": "Cuối",
+          "startMs": 0,
+          "endMs": 160,
+          "timestampMs": 80,
+          "confidence": null
+        },
+        {
+          "text": " cùng",
+          "startMs": 224,
+          "endMs": 480,
+          "timestampMs": 352,
+          "confidence": null
+        },
+        {
+          "text": " là",
+          "startMs": 533,
+          "endMs": 640,
+          "timestampMs": 587,
+          "confidence": null
+        },
+        {
+          "text": " cổng",
+          "startMs": 720,
+          "endMs": 880,
+          "timestampMs": 800,
+          "confidence": null
+        },
+        {
+          "text": " Quản",
+          "startMs": 944,
+          "endMs": 1200,
+          "timestampMs": 1072,
+          "confidence": null
+        },
+        {
+          "text": " trị",
+          "startMs": 1260,
+          "endMs": 1440,
+          "timestampMs": 1350,
+          "confidence": null
+        },
+        {
+          "text": " viên",
+          "startMs": 1488,
+          "endMs": 1680,
+          "timestampMs": 1584,
+          "confidence": null
+        },
+        {
+          "text": " bảo",
+          "startMs": 1740,
+          "endMs": 1920,
+          "timestampMs": 1830,
+          "confidence": null
+        },
+        {
+          "text": " vệ",
+          "startMs": 2000,
+          "endMs": 2160,
+          "timestampMs": 2080,
+          "confidence": null
+        },
+        {
+          "text": " bằng",
+          "startMs": 2240,
+          "endMs": 2560,
+          "timestampMs": 2400,
+          "confidence": null
+        },
+        {
+          "text": " xác",
+          "startMs": 2620,
+          "endMs": 2800,
+          "timestampMs": 2710,
+          "confidence": null
+        },
+        {
+          "text": " thực",
+          "startMs": 2848,
+          "endMs": 3040,
+          "timestampMs": 2944,
+          "confidence": null
+        },
+        {
+          "text": " hai",
+          "startMs": 3080,
+          "endMs": 3200,
+          "timestampMs": 3140,
+          "confidence": null
+        },
+        {
+          "text": " bước",
+          "startMs": 3264,
+          "endMs": 3520,
+          "timestampMs": 3392,
+          "confidence": null
+        },
+        {
+          "text": " MFA.",
+          "startMs": 3640,
+          "endMs": 4400,
+          "timestampMs": 4020,
+          "confidence": null
+        },
+        {
+          "text": " Tại",
+          "startMs": 4620,
+          "endMs": 5280,
+          "timestampMs": 4950,
+          "confidence": null
+        },
+        {
+          "text": " Hàng",
+          "startMs": 5328,
+          "endMs": 5520,
+          "timestampMs": 5424,
+          "confidence": null
+        },
+        {
+          "text": " đợi",
+          "startMs": 5600,
+          "endMs": 5760,
+          "timestampMs": 5680,
+          "confidence": null
+        },
+        {
+          "text": " duyệt,",
+          "startMs": 5813,
+          "endMs": 6320,
+          "timestampMs": 6067,
+          "confidence": null
+        },
+        {
+          "text": " quản",
+          "startMs": 6352,
+          "endMs": 6480,
+          "timestampMs": 6416,
+          "confidence": null
+        },
+        {
+          "text": " trị",
+          "startMs": 6540,
+          "endMs": 6720,
+          "timestampMs": 6630,
+          "confidence": null
+        },
+        {
+          "text": " viên",
+          "startMs": 6768,
+          "endMs": 6960,
+          "timestampMs": 6864,
+          "confidence": null
+        },
+        {
+          "text": " rà",
+          "startMs": 7040,
+          "endMs": 7200,
+          "timestampMs": 7120,
+          "confidence": null
+        },
+        {
+          "text": " soát",
+          "startMs": 7264,
+          "endMs": 7520,
+          "timestampMs": 7392,
+          "confidence": null
+        },
+        {
+          "text": " trực",
+          "startMs": 7584,
+          "endMs": 7840,
+          "timestampMs": 7712,
+          "confidence": null
+        },
+        {
+          "text": " tiếp",
+          "startMs": 7872,
+          "endMs": 8000,
+          "timestampMs": 7936,
+          "confidence": null
+        },
+        {
+          "text": " hồ",
+          "startMs": 8080,
+          "endMs": 8240,
+          "timestampMs": 8160,
+          "confidence": null
+        },
+        {
+          "text": " sơ",
+          "startMs": 8293,
+          "endMs": 8400,
+          "timestampMs": 8347,
+          "confidence": null
+        },
+        {
+          "text": " đăng",
+          "startMs": 8432,
+          "endMs": 8560,
+          "timestampMs": 8496,
+          "confidence": null
+        },
+        {
+          "text": " ký",
+          "startMs": 8613,
+          "endMs": 8720,
+          "timestampMs": 8667,
+          "confidence": null
+        },
+        {
+          "text": " đối",
+          "startMs": 8760,
+          "endMs": 8880,
+          "timestampMs": 8820,
+          "confidence": null
+        },
+        {
+          "text": " tác",
+          "startMs": 8920,
+          "endMs": 9040,
+          "timestampMs": 8980,
+          "confidence": null
+        },
+        {
+          "text": " mới",
+          "startMs": 9200,
+          "endMs": 9680,
+          "timestampMs": 9440,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 9813,
+          "endMs": 10080,
+          "timestampMs": 9947,
+          "confidence": null
+        },
+        {
+          "text": " gửi",
+          "startMs": 10140,
+          "endMs": 10320,
+          "timestampMs": 10230,
+          "confidence": null
+        },
+        {
+          "text": " liên",
+          "startMs": 10368,
+          "endMs": 10560,
+          "timestampMs": 10464,
+          "confidence": null
+        },
+        {
+          "text": " kết",
+          "startMs": 10620,
+          "endMs": 10800,
+          "timestampMs": 10710,
+          "confidence": null
+        },
+        {
+          "text": " kích",
+          "startMs": 10848,
+          "endMs": 11040,
+          "timestampMs": 10944,
+          "confidence": null
+        },
+        {
+          "text": " hoạt.",
+          "startMs": 11104,
+          "endMs": 12000,
+          "timestampMs": 11552,
+          "confidence": null
+        },
+        {
+          "text": " Trong",
+          "startMs": 12107,
+          "endMs": 12640,
+          "timestampMs": 12374,
+          "confidence": null
+        },
+        {
+          "text": " mục",
+          "startMs": 12700,
+          "endMs": 12880,
+          "timestampMs": 12790,
+          "confidence": null
+        },
+        {
+          "text": " Quỹ",
+          "startMs": 12933,
+          "endMs": 13200,
+          "timestampMs": 13067,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 13253,
+          "endMs": 13360,
+          "timestampMs": 13307,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 13413,
+          "endMs": 13600,
+          "timestampMs": 13507,
+          "confidence": null
+        },
+        {
+          "text": " ăn,",
+          "startMs": 13680,
+          "endMs": 14080,
+          "timestampMs": 13880,
+          "confidence": null
+        },
+        {
+          "text": " toàn",
+          "startMs": 14128,
+          "endMs": 14320,
+          "timestampMs": 14224,
+          "confidence": null
+        },
+        {
+          "text": " bộ",
+          "startMs": 14400,
+          "endMs": 14560,
+          "timestampMs": 14480,
+          "confidence": null
+        },
+        {
+          "text": " năm",
+          "startMs": 14620,
+          "endMs": 14800,
+          "timestampMs": 14710,
+          "confidence": null
+        },
+        {
+          "text": " nghiệp",
+          "startMs": 14834,
+          "endMs": 15040,
+          "timestampMs": 14937,
+          "confidence": null
+        },
+        {
+          "text": " vụ",
+          "startMs": 15120,
+          "endMs": 15280,
+          "timestampMs": 15200,
+          "confidence": null
+        },
+        {
+          "text": " được",
+          "startMs": 15328,
+          "endMs": 15520,
+          "timestampMs": 15424,
+          "confidence": null
+        },
+        {
+          "text": " gom",
+          "startMs": 15560,
+          "endMs": 15760,
+          "timestampMs": 15660,
+          "confidence": null
+        },
+        {
+          "text": " gọn:",
+          "startMs": 15840,
+          "endMs": 16240,
+          "timestampMs": 16040,
+          "confidence": null
+        },
+        {
+          "text": " theo",
+          "startMs": 16384,
+          "endMs": 16960,
+          "timestampMs": 16672,
+          "confidence": null
+        },
+        {
+          "text": " dõi",
+          "startMs": 17040,
+          "endMs": 17280,
+          "timestampMs": 17160,
+          "confidence": null
+        },
+        {
+          "text": " Quỹ",
+          "startMs": 17333,
+          "endMs": 17520,
+          "timestampMs": 17427,
+          "confidence": null
+        },
+        {
+          "text": " Suất",
+          "startMs": 17573,
+          "endMs": 17760,
+          "timestampMs": 17667,
+          "confidence": null
+        },
+        {
+          "text": " treo",
+          "startMs": 17820,
+          "endMs": 18080,
+          "timestampMs": 17950,
+          "confidence": null
+        },
+        {
+          "text": " tách",
+          "startMs": 18112,
+          "endMs": 18240,
+          "timestampMs": 18176,
+          "confidence": null
+        },
+        {
+          "text": " bạch",
+          "startMs": 18320,
+          "endMs": 18560,
+          "timestampMs": 18440,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 18720,
+          "endMs": 19040,
+          "timestampMs": 18880,
+          "confidence": null
+        },
+        {
+          "text": " xuất",
+          "startMs": 19104,
+          "endMs": 19360,
+          "timestampMs": 19232,
+          "confidence": null
+        },
+        {
+          "text": " báo",
+          "startMs": 19420,
+          "endMs": 19600,
+          "timestampMs": 19510,
+          "confidence": null
+        },
+        {
+          "text": " cáo",
+          "startMs": 19680,
+          "endMs": 19920,
+          "timestampMs": 19800,
+          "confidence": null
+        },
+        {
+          "text": " CSV",
+          "startMs": 20100,
+          "endMs": 20640,
+          "timestampMs": 20370,
+          "confidence": null
+        },
+        {
+          "text": " theo",
+          "startMs": 20688,
+          "endMs": 20880,
+          "timestampMs": 20784,
+          "confidence": null
+        },
+        {
+          "text": " tháng,",
+          "startMs": 20947,
+          "endMs": 22080,
+          "timestampMs": 21514,
+          "confidence": null
+        },
+        {
+          "text": " duyệt",
+          "startMs": 22120,
+          "endMs": 22320,
+          "timestampMs": 22220,
+          "confidence": null
+        },
+        {
+          "text": " cấp",
+          "startMs": 22380,
+          "endMs": 22560,
+          "timestampMs": 22470,
+          "confidence": null
+        },
+        {
+          "text": " mã",
+          "startMs": 22640,
+          "endMs": 22800,
+          "timestampMs": 22720,
+          "confidence": null
+        },
+        {
+          "text": " hỗ",
+          "startMs": 22853,
+          "endMs": 22960,
+          "timestampMs": 22907,
+          "confidence": null
+        },
+        {
+          "text": " trợ",
+          "startMs": 23040,
+          "endMs": 23280,
+          "timestampMs": 23160,
+          "confidence": null
+        },
+        {
+          "text": " ba",
+          "startMs": 23333,
+          "endMs": 23440,
+          "timestampMs": 23387,
+          "confidence": null
+        },
+        {
+          "text": " tháng,",
+          "startMs": 23520,
+          "endMs": 24160,
+          "timestampMs": 23840,
+          "confidence": null
+        },
+        {
+          "text": " đối",
+          "startMs": 24340,
+          "endMs": 24880,
+          "timestampMs": 24610,
+          "confidence": null
+        },
+        {
+          "text": " soát",
+          "startMs": 24944,
+          "endMs": 25200,
+          "timestampMs": 25072,
+          "confidence": null
+        },
+        {
+          "text": " giao",
+          "startMs": 25248,
+          "endMs": 25440,
+          "timestampMs": 25344,
+          "confidence": null
+        },
+        {
+          "text": " dịch",
+          "startMs": 25472,
+          "endMs": 25600,
+          "timestampMs": 25536,
+          "confidence": null
+        },
+        {
+          "text": " SePay,",
+          "startMs": 25707,
+          "endMs": 26320,
+          "timestampMs": 26014,
+          "confidence": null
+        },
+        {
+          "text": " duyệt",
+          "startMs": 26480,
+          "endMs": 27280,
+          "timestampMs": 26880,
+          "confidence": null
+        },
+        {
+          "text": " rút",
+          "startMs": 27340,
+          "endMs": 27520,
+          "timestampMs": 27430,
+          "confidence": null
+        },
+        {
+          "text": " tiền",
+          "startMs": 27584,
+          "endMs": 27840,
+          "timestampMs": 27712,
+          "confidence": null
+        },
+        {
+          "text": " hai",
+          "startMs": 27880,
+          "endMs": 28000,
+          "timestampMs": 27940,
+          "confidence": null
+        },
+        {
+          "text": " bước",
+          "startMs": 28112,
+          "endMs": 28560,
+          "timestampMs": 28336,
+          "confidence": null
+        },
+        {
+          "text": " và",
+          "startMs": 28667,
+          "endMs": 28880,
+          "timestampMs": 28774,
+          "confidence": null
+        },
+        {
+          "text": " cấu",
+          "startMs": 28960,
+          "endMs": 29200,
+          "timestampMs": 29080,
+          "confidence": null
+        },
+        {
+          "text": " hình",
+          "startMs": 29232,
+          "endMs": 29360,
+          "timestampMs": 29296,
+          "confidence": null
+        },
+        {
+          "text": " hệ",
+          "startMs": 29413,
+          "endMs": 29520,
+          "timestampMs": 29467,
+          "confidence": null
+        },
+        {
+          "text": " thống.",
+          "startMs": 29573,
+          "endMs": 29920,
+          "timestampMs": 29747,
+          "confidence": null
+        },
+        {
+          "text": " Mọi",
+          "startMs": 30440,
+          "endMs": 31120,
+          "timestampMs": 30780,
+          "confidence": null
+        },
+        {
+          "text": " thao",
+          "startMs": 31152,
+          "endMs": 31280,
+          "timestampMs": 31216,
+          "confidence": null
+        },
+        {
+          "text": " tác",
+          "startMs": 31360,
+          "endMs": 31600,
+          "timestampMs": 31480,
+          "confidence": null
+        },
+        {
+          "text": " đều",
+          "startMs": 31660,
+          "endMs": 31840,
+          "timestampMs": 31750,
+          "confidence": null
+        },
+        {
+          "text": " lưu",
+          "startMs": 31900,
+          "endMs": 32080,
+          "timestampMs": 31990,
+          "confidence": null
+        },
+        {
+          "text": " vết",
+          "startMs": 32140,
+          "endMs": 32320,
+          "timestampMs": 32230,
+          "confidence": null
+        },
+        {
+          "text": " bất",
+          "startMs": 32380,
+          "endMs": 32560,
+          "timestampMs": 32470,
+          "confidence": null
+        },
+        {
+          "text": " biến",
+          "startMs": 32624,
+          "endMs": 32880,
+          "timestampMs": 32752,
+          "confidence": null
+        },
+        {
+          "text": " trong",
+          "startMs": 32933,
+          "endMs": 33200,
+          "timestampMs": 33067,
+          "confidence": null
+        },
+        {
+          "text": " Nhật",
+          "startMs": 33232,
+          "endMs": 33360,
+          "timestampMs": 33296,
+          "confidence": null
+        },
+        {
+          "text": " ký",
+          "startMs": 33440,
+          "endMs": 33600,
+          "timestampMs": 33520,
+          "confidence": null
+        },
+        {
+          "text": " kiểm",
+          "startMs": 33632,
+          "endMs": 33760,
+          "timestampMs": 33696,
+          "confidence": null
+        },
+        {
+          "text": " toán.",
+          "startMs": 33840,
+          "endMs": 34400,
+          "timestampMs": 34120,
+          "confidence": null
+        },
+        {
+          "text": " FoodSave",
+          "startMs": 34672,
+          "endMs": 36160,
+          "timestampMs": 35416,
+          "confidence": null
+        },
+        {
+          "text": " —",
+          "startMs": 36400,
+          "endMs": 36640,
+          "timestampMs": 36520,
+          "confidence": null
+        },
+        {
+          "text": " cứu",
+          "startMs": 36680,
+          "endMs": 36800,
+          "timestampMs": 36740,
+          "confidence": null
+        },
+        {
+          "text": " một",
+          "startMs": 36840,
+          "endMs": 36960,
+          "timestampMs": 36900,
+          "confidence": null
+        },
+        {
+          "text": " bữa",
+          "startMs": 37000,
+          "endMs": 37120,
+          "timestampMs": 37060,
+          "confidence": null
+        },
+        {
+          "text": " ăn,",
+          "startMs": 37227,
+          "endMs": 37840,
+          "timestampMs": 37534,
+          "confidence": null
+        },
+        {
+          "text": " lan",
+          "startMs": 37900,
+          "endMs": 38080,
+          "timestampMs": 37990,
+          "confidence": null
+        },
+        {
+          "text": " tỏa",
+          "startMs": 38200,
+          "endMs": 38480,
+          "timestampMs": 38340,
+          "confidence": null
+        },
+        {
+          "text": " sẻ",
+          "startMs": 38587,
+          "endMs": 38800,
+          "timestampMs": 38694,
+          "confidence": null
+        },
+        {
+          "text": " chia",
+          "startMs": 38864,
+          "endMs": 39120,
+          "timestampMs": 38992,
+          "confidence": null
+        },
+        {
+          "text": " minh",
+          "startMs": 39168,
+          "endMs": 39360,
+          "timestampMs": 39264,
+          "confidence": null
+        },
+        {
+          "text": " bạch.",
+          "startMs": 39400,
+          "endMs": 39760,
+          "timestampMs": 39580,
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

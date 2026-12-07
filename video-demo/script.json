@@ -1,0 +1,64 @@
+{
+  "title": "FoodSave — Giới thiệu toàn bộ chức năng hệ thống (≤ 5 phút)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "uiHeight": 968,
+  "captionHeight": 112,
+  "scenes": [
+    {
+      "id": "01-landing",
+      "role": "Trang chủ & Quỹ Suất treo",
+      "targetSeconds": 28,
+      "narration": "Chào mừng bạn đến với FoodSave, nền tảng giải cứu thực phẩm dư cuối ngày và vận hành Quỹ Suất treo không đồng minh bạch. Ngay tại trang chủ, ai cũng có thể xem danh sách suất ăn đang mở mà chưa cần đăng nhập, theo dõi số liệu tác động thực tế, chuyển nhanh song ngữ Việt Anh, và đóng góp trực tiếp vào Quỹ Suất treo qua mã VietQR ghi nhận tức thì."
+    },
+    {
+      "id": "02-auth",
+      "role": "Đăng ký hợp nhất & Đăng nhập",
+      "targetSeconds": 25,
+      "narration": "FoodSave gộp toàn bộ luồng đăng ký vào một màn hình duy nhất. Người mua và người nhận hỗ trợ tạo tài khoản cá nhân nhanh chóng, còn quán ăn và tổ chức từ thiện gửi hồ sơ kèm số điện thoại và địa chỉ ngay tại tab Đối tác để quản trị viên xác minh. Khi đăng nhập, hệ thống tự nhận diện vai trò và đưa thẳng vào đúng không gian làm việc."
+    },
+    {
+      "id": "03-buyer",
+      "role": "Người mua · Suất cuối ngày",
+      "targetSeconds": 35,
+      "narration": "Trong chợ Suất cuối ngày, người mua dễ dàng tìm kiếm món ăn không cần gõ dấu, lọc theo loại món, giá thấp nhất hoặc quán gần vị trí của mình. Mở chi tiết suất ăn sẽ thấy rõ giá giảm một nửa, khung giờ lấy, lưu ý dị ứng và nút chỉ đường. Ở bước đặt suất, bạn có thể chọn góp thêm một nghìn đồng cho Quỹ Suất treo, thanh toán qua QR SePay tự động xác nhận và nhận mã QR cỡ lớn để ghé quán lấy món, kèm hộp thư thông báo từng trạng thái đơn."
+    },
+    {
+      "id": "04-support",
+      "role": "Người nhận hỗ trợ · Suất treo 0đ",
+      "targetSeconds": 24,
+      "narration": "Với người cần bữa ăn được tổ chức từ thiện giới thiệu, mục Suất treo không đồng hiển thị ngay các quán đang có suất miễn phí hôm nay. Chỉ cần nhập mã cá nhân có hiệu lực ba tháng, tối đa một suất mỗi ngày, bạn nhận ngay mã QR lấy suất không đồng thật kín đáo, không hiển thị tiền và hoàn toàn bảo mật thông tin cá nhân trước quán."
+    },
+    {
+      "id": "05-store-meals",
+      "role": "Cửa hàng · Suất cuối ngày & Ví",
+      "targetSeconds": 34,
+      "narration": "Khi cửa hàng đối tác đăng nhập, bảng điều khiển hiển thị ngay tổng quan hoạt động trong tháng. Vào mục Suất cuối ngày, bốn phân mục được sắp xếp gọn gàng: đăng suất dư mới với giá giải cứu tự tính năm mươi phần trăm không thấp hơn giá vốn và ghim bản đồ địa điểm; quản lý tăng giảm số lượng hoặc đóng sớm; quét mã QR giao suất và kiểm tra mã suất treo ẩn danh; cùng ví quán minh bạch phí mười phần trăm và gửi yêu cầu rút tiền."
+    },
+    {
+      "id": "06-store-b2b",
+      "role": "Cửa hàng · Kho Lô tặng B2B",
+      "targetSeconds": 22,
+      "narration": "Bên cạnh suất bán cuối ngày, cửa hàng còn có phân hệ Lô tặng kết nối trực tiếp tới các tổ chức từ thiện. Hệ thống tự phân loại độ tươi theo nhãn Xanh, Vàng, Đỏ kèm đồng hồ đếm ngược, giúp quán ưu tiên trao đi các lô thực phẩm cần dùng sớm và xem bản đồ nhu cầu từ các mái ấm gần nhất."
+    },
+    {
+      "id": "07-charity",
+      "role": "Tổ chức từ thiện · Bản đồ & Suất treo 0đ",
+      "targetSeconds": 35,
+      "narration": "Ở cổng Tổ chức từ thiện, bản đồ tương tác hiển thị trực quan từng cửa hàng trong bán kính mười cây số quanh điểm nhận, đánh dấu rõ lô nhãn Đỏ cần ưu tiên và tính sẵn lộ trình chuyến lấy hàng. Đồng thời, trong mục Suất treo không đồng, tổ chức dễ dàng thêm người được giới thiệu bằng thông tin tối thiểu không thu giấy tờ tùy thân, sao chép hoặc in thẻ mã cá nhân, theo dõi số suất đã nhận, gia hạn hoặc thu hồi mã khi cần."
+    },
+    {
+      "id": "08-volunteer",
+      "role": "Tình nguyện viên · Lộ trình bản đồ",
+      "targetSeconds": 20,
+      "narration": "Khi tổ chức phân công chuyến lấy hàng, tình nguyện viên chỉ cần mở ứng dụng trên điện thoại để nhận chuyến, xem ngay bản đồ lộ trình xe máy nối từng điểm lấy thực phẩm về mái ấm, mở chỉ đường nhanh và xác nhận bàn giao gọn nhẹ tại từng điểm dừng."
+    },
+    {
+      "id": "09-admin",
+      "role": "Quản trị viên · Duyệt, Quỹ & Kiểm toán",
+      "targetSeconds": 35,
+      "narration": "Cuối cùng là cổng Quản trị viên bảo vệ bằng xác thực hai bước MFA. Tại Hàng đợi duyệt, quản trị viên rà soát trực tiếp hồ sơ đăng ký đối tác mới và gửi liên kết kích hoạt. Trong mục Quỹ và Suất ăn, toàn bộ năm nghiệp vụ được gom gọn: theo dõi Quỹ Suất treo tách bạch và xuất báo cáo CSV theo tháng, duyệt cấp mã hỗ trợ ba tháng, đối soát giao dịch SePay, duyệt rút tiền hai bước và cấu hình hệ thống. Mọi thao tác đều lưu vết bất biến trong Nhật ký kiểm toán. FoodSave — cứu một bữa ăn, lan tỏa sẻ chia minh bạch."
+    }
+  ]
+}

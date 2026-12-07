@@ -56,6 +56,7 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "src/types/database.types.ts",
     "public/maplibre/**",
+    "video-demo/**",
   ]),
 ]);
 

@@ -1,0 +1,31 @@
+{
+  "name": "foodsave-video-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voices": "node scripts/list-voices.mjs",
+    "tts": "node scripts/generate-voiceover.mjs",
+    "record": "node scripts/record-scenes.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts FoodSaveDemo out/foodsave-demo.mp4 --codec=h264 --crf=18 --fps=30 --concurrency=2",
+    "render:full": "remotion render src/index.ts FoodSaveDemo out/foodsave-full-walkthrough.mp4 --codec=h264 --crf=18 --fps=30 --concurrency=2",
+    "typecheck": "tsc --noEmit",
+    "build:all": "pnpm run tts && pnpm run record && pnpm run render"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.440",
+    "@remotion/cli": "4.0.440",
+    "@remotion/google-fonts": "4.0.440",
+    "dotenv": "^16.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.440",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "typescript": "^5.8.3"
+  }
+}
