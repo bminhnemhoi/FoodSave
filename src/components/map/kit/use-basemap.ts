@@ -38,30 +38,34 @@ export type Basemap = {
  * dự phòng OpenFreeMap (cũng được phối màu, có nhãn Hoàng Sa/Trường Sa của FoodSave).
  */
 export function useBasemap(): Basemap {
-  // Khi chưa cấu hình key Goong tile, khởi tạo thẳng ở chế độ dự phòng OpenFreeMap để áp lớp nhãn chủ quyền Việt Nam ngay từ đầu.
-  const [fallback, setFallback] = useState(() => !clientEnv.NEXT_PUBLIC_GOONG_MAPTILES_KEY);
+  const hasGoongKey = Boolean(clientEnv.NEXT_PUBLIC_GOONG_MAPTILES_KEY);
+  // Chỉ báo "dự phòng" khi Goong đã cấu hình nhưng bị lỗi rơi về OpenFreeMap; còn khi chạy stack OpenFreeMap miễn phí mặc định thì vẫn áp lớp nhãn chủ quyền Việt Nam mà không hiện cảnh báo lỗi.
+  const [failedOver, setFailedOver] = useState(false);
+  const useOpenFreeMap = !hasGoongKey || failedOver;
   // Đổi sang dự phòng: giữ style cũ tới khi style mới sẵn sàng (bản đồ không bị gỡ ra, giữ nguyên khung nhìn)
   const [style, setStyle] = useState<StyleSpecification | string | null>(null);
-  const url = mapStyleUrl(fallback);
+  const url = mapStyleUrl(useOpenFreeMap);
 
   useEffect(() => {
     let alive = true;
-    patched(url, fallback ? "fallback" : "goong").then(
+    patched(url, useOpenFreeMap ? "fallback" : "goong").then(
       (next) => {
         if (alive) setStyle(next);
       },
       () => {
         if (!alive) return;
         // Goong lỗi ⇒ thử dự phòng; dự phòng cũng lỗi ⇒ để MapLibre tự tải URL (hiện lỗi tile như cũ)
-        if (!fallback) setFallback(true);
+        if (!useOpenFreeMap) setFailedOver(true);
         else setStyle(url);
       },
     );
     return () => {
       alive = false;
     };
-  }, [url, fallback]);
+  }, [url, useOpenFreeMap]);
 
-  const onError = useCallback(() => setFallback(true), []);
-  return { style, fallback, onError };
+  const onError = useCallback(() => {
+    if (hasGoongKey) setFailedOver(true);
+  }, [hasGoongKey]);
+  return { style, fallback: failedOver, onError };
 }

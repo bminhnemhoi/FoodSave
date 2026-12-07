@@ -51,3 +51,10 @@ public/maplibre/
 
 # Ghi chú nội bộ không đưa lên repo công khai
 Changes/
+
+# Video demo (render outputs, raw captures, local audio/clips & deps)
+video-demo/node_modules/
+video-demo/out/
+video-demo/raw/
+video-demo/public/audio/
+video-demo/public/clips/
