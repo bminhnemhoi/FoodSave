@@ -33,7 +33,7 @@ async function loadMarket(): Promise<{ initial: Market; serverNow: number } | nu
 export default async function MarketPage({
   searchParams,
 }: PageProps<"/suat-cuoi-ngay">): Promise<ReactElement> {
-  const [{ muc }, market] = await Promise.all([searchParams, loadMarket()]);
+  const [{ muc, mon, chon }, market] = await Promise.all([searchParams, loadMarket()]);
   if (muc === "quan-tri" && market?.initial.admin_mfa_required) {
     redirect(`/admin/mfa?next=${encodeURIComponent(MARKET_ADMIN_PATH)}`);
   }
@@ -45,6 +45,8 @@ export default async function MarketPage({
         : muc === "quy"
           ? "Khám phá"
           : undefined;
+  const initialMealId = typeof mon === "string" && mon.length > 0 ? mon : undefined;
+  const autoBuyerMode = chon === "buyer";
 
   if (!market) {
     return (
@@ -69,5 +71,13 @@ export default async function MarketPage({
     );
   }
 
-  return <MarketApp key={initialView} {...market} initialView={initialView} />;
+  return (
+    <MarketApp
+      key={`${initialView ?? ""}-${initialMealId ?? ""}`}
+      {...market}
+      initialView={initialView}
+      initialMealId={initialMealId}
+      autoBuyerMode={autoBuyerMode}
+    />
+  );
 }

@@ -110,9 +110,9 @@ export function AuthShell({ title, description, children, footer, scene = "login
           alt=""
           fill
           preload
-          quality={92}
+          quality={85}
           placeholder="blur"
-          sizes="50vw"
+          sizes="(min-width: 1024px) 50vw, 1px"
           className={cn("-z-20 object-cover", s.position)}
         />
         {/* Phủ gradient nhẹ ở đỉnh cho logo và sâu êm ở phần dưới để chữ overlay nổi bật mà vẫn giữ ảnh sáng đẹp */}
@@ -193,22 +193,22 @@ export function AuthShell({ title, description, children, footer, scene = "login
         </div>
 
         {/* Thẻ form trung tâm */}
-        <div className="mx-auto my-auto w-full max-w-[460px] py-2">
-          <div className="w-full border border-t-4 border-[#E2DCC9] border-t-[#0E5B60] bg-white px-5 py-5 shadow-[0_14px_40px_rgba(5,68,71,0.06)] sm:px-7 sm:py-5 xl:px-8 xl:py-7">
+        <div className="mx-auto my-auto w-full max-w-[460px] py-1">
+          <div className="w-full border border-t-4 border-[#E2DCC9] border-t-[#0E5B60] bg-white px-5 py-4 shadow-[0_14px_40px_rgba(5,68,71,0.06)] sm:px-7 sm:py-4 xl:px-8 xl:py-6">
             <p className="text-[11px] font-extrabold tracking-[0.11em] text-[#0E5B60] uppercase">
               Tài khoản FoodSave
             </p>
-            <h1 className="mt-1.5 text-[24px] leading-[1.18] font-extrabold tracking-[-0.015em] text-[#054447] uppercase xl:text-[28px]">
+            <h1 className="mt-1 text-[23px] leading-[1.16] font-extrabold tracking-[-0.015em] text-[#054447] uppercase xl:text-[27px]">
               {title}
             </h1>
             {description ? (
-              <div className="mt-2 text-[13.5px] leading-[1.55] text-[#4A5A54]">{description}</div>
+              <div className="mt-1.5 text-[13px] leading-[1.5] text-[#4A5A54]">{description}</div>
             ) : null}
 
-            <div className="mt-5">{children}</div>
+            <div className="mt-4">{children}</div>
 
             {footer ? (
-              <div className="mt-5 border-t border-[#EAE4D4] pt-4 text-[13.5px] text-[#4A5A54]">{footer}</div>
+              <div className="mt-4 border-t border-[#EAE4D4] pt-3.5 text-[13px] text-[#4A5A54]">{footer}</div>
             ) : null}
 
             <div className="mt-4 border-t border-[#EAE4D4] pt-3.5 text-xs text-[#55645E] lg:hidden">

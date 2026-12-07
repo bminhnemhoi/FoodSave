@@ -292,20 +292,24 @@ export function PublicMarketSection() {
                       <p className="mt-2 text-[14px] text-[#555555]">
                         {isVi ? (
                           <>
-                            Còn <strong className="text-[#13261E]">{m.remaining}</strong> suất · Hạn nhận{" "}
-                            {formatDateTime(m.pickupEnd)}
+                            Còn <strong className="text-[#13261E]">{m.remaining}</strong> suất ·{" "}
+                            {Date.parse(m.pickupEnd) - state.now > 36 * 3_600_000
+                              ? "Mở nhận cuối ngày hôm nay"
+                              : `Hạn nhận ${formatDateTime(m.pickupEnd)}`}
                           </>
                         ) : (
                           <>
-                            <strong className="text-[#13261E]">{m.remaining}</strong> left · Pickup by{" "}
-                            {formatDateTime(m.pickupEnd)}
+                            <strong className="text-[#13261E]">{m.remaining}</strong> left ·{" "}
+                            {Date.parse(m.pickupEnd) - state.now > 36 * 3_600_000
+                              ? "Open for evening pickup today"
+                              : `Pickup by ${formatDateTime(m.pickupEnd)}`}
                           </>
                         )}
                       </p>
                       <div className="mt-6 pt-2">
                         <Link
                           prefetch={false}
-                          href={MARKET_PATH}
+                          href={`${MARKET_PATH}?mon=${encodeURIComponent(m.id)}`}
                           className="inline-flex min-h-11 items-center justify-center bg-[#A7C5BF] px-6 text-[13px] font-extrabold tracking-[0.07em] text-[#13261E] uppercase transition-colors hover:bg-[#0E5B60] hover:text-[#F9F6EC]"
                         >
                           {isVi ? "Đặt suất ngay" : "Reserve Meal"}
@@ -495,19 +499,37 @@ export function PublicMarketSection() {
                   </p>
                 </div>
                 <div className="mt-6">
-                  <div className="mb-2 flex justify-between text-xs font-bold text-[#2D2D2D]">
-                    <span>
-                      {isVi ? `Đã phát: ${s.supportCount} suất` : `Delivered: ${s.supportCount} meals`}
-                    </span>
-                    <span>
-                      {isVi ? `Đang mở: ${s.availableSupport} suất` : `Open: ${s.availableSupport} meals`}
-                    </span>
-                  </div>
-                  <AnimatedProgressBar
-                    label={isVi ? "Tiến độ Quỹ Suất treo" : "Suspended Meal Fund Progress"}
-                    value={s.supportCount}
-                    max={Math.max(10, s.supportCount + s.availableSupport)}
-                  />
+                  {(() => {
+                    const fundedCapacity = Math.floor(s.fund / 20_000);
+                    const goalMeals = Math.max(20, s.supportCount + s.availableSupport + fundedCapacity);
+                    const progressVal =
+                      s.supportCount > 0 ? s.supportCount : Math.min(goalMeals, fundedCapacity);
+                    return (
+                      <>
+                        <div className="mb-2 flex justify-between text-xs font-bold text-[#2D2D2D]">
+                          <span>
+                            {s.supportCount > 0
+                              ? isVi
+                                ? `Đã phát: ${s.supportCount} suất`
+                                : `Delivered: ${s.supportCount} meals`
+                              : isVi
+                                ? `Quỹ bảo trợ: ${fundedCapacity} suất`
+                                : `Fund capacity: ${fundedCapacity} meals`}
+                          </span>
+                          <span>
+                            {isVi
+                              ? `Đang mở: ${s.availableSupport} suất`
+                              : `Open: ${s.availableSupport} meals`}
+                          </span>
+                        </div>
+                        <AnimatedProgressBar
+                          label={isVi ? "Tiến độ Quỹ Suất treo" : "Suspended Meal Fund Progress"}
+                          value={progressVal}
+                          max={goalMeals}
+                        />
+                      </>
+                    );
+                  })()}
                 </div>
               </div>
             </Reveal>

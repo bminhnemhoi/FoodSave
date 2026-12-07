@@ -30,13 +30,19 @@ type Step = "amount" | "vietqr" | "card" | "success";
 function formatShortVnd(amount: number, lang: "vi" | "en") {
   if (amount >= 1_000_000) {
     const m = amount / 1_000_000;
-    return lang === "vi" ? `₫${m}Tr` : `₫${m}M`;
+    return lang === "vi" ? `${m}Tr đ` : `₫${m}M`;
   }
-  return `₫${Math.round(amount / 1_000)}K`;
+  const k = Math.round(amount / 1_000);
+  return lang === "vi" ? `${k}K đ` : `₫${k}K`;
 }
 
 function formatFullVnd(amount: number, lang: "vi" | "en") {
   return amount.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
+}
+
+function formatMoney(amount: number, lang: "vi" | "en") {
+  const formatted = formatFullVnd(Math.max(0, amount), lang);
+  return lang === "vi" ? `${formatted} đ` : `₫${formatted}`;
 }
 
 function formatCardNumber(raw: string) {
@@ -209,12 +215,12 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
       onClick={closeDonateModal}
       className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[#071F21]/80 backdrop-blur-[3px]"
     >
-      {/* Nút đóng tròn góc trên phải giống GFN */}
+      {/* Nút đóng góc trên phải đồng bộ cạnh sắc FoodSave */}
       <button
         type="button"
         onClick={closeDonateModal}
         aria-label={isVi ? "Đóng cửa sổ quyên góp" : "Close donation modal"}
-        className="fixed top-3 right-3 z-[60] inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#13261E] shadow-lg transition-transform hover:scale-105 hover:bg-white sm:top-5 sm:right-5"
+        className="fixed top-3 right-3 z-[60] inline-flex size-10 cursor-pointer items-center justify-center rounded-none border border-[#E2DCC9] bg-[#F9F6EC] text-[#054447] shadow-lg transition-colors hover:bg-[#FFBC38] sm:top-5 sm:right-5"
       >
         <X className="size-5" />
       </button>
@@ -227,13 +233,13 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: EASE_OUT }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full shrink-0 overflow-hidden rounded-2xl bg-white text-[#13261E] shadow-[0_32px_90px_rgba(0,0,0,0.45)]"
+            className="w-full shrink-0 overflow-hidden rounded-none border border-t-4 border-[#E2DCC9] border-t-[#FFBC38] bg-white text-[#13261E] shadow-[0_32px_90px_rgba(5,36,39,0.5)]"
           >
             <div className="grid md:grid-cols-12">
               {/* Cột trái trên desktop / bên dưới trên mobile: Ảnh sứ mệnh + Logo + Thông điệp tác động */}
               <div className="order-2 flex flex-col justify-between bg-white p-5 md:order-1 md:col-span-6 md:p-7">
                 <div>
-                  <div className="overflow-hidden rounded-xl bg-[#016D74]">
+                  <div className="overflow-hidden border-t-4 border-[#FFBC38] bg-[#016D74]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/chia-suat-an.jpg"
@@ -249,14 +255,14 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E4DA] pb-4">
                     <Logo tone="color" className="h-9 w-auto" />
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#E8F5F1] px-2.5 py-1 text-[11px] font-bold tracking-[0.04em] text-[#054447] uppercase">
+                      <span className="inline-flex items-center gap-1 border border-[#C8DED9] bg-[#E6F2EF] px-2.5 py-1 text-[11px] font-extrabold tracking-[0.05em] text-[#054447] uppercase">
                         <ShieldCheck className="size-3.5 text-[#0E5B60]" aria-hidden />
                         {isVi ? "Minh bạch 100%" : "100% Transparent"}
                       </span>
                     </div>
                   </div>
 
-                  <h2 className="mt-5 text-[24px] leading-[1.25] font-extrabold tracking-[-0.02em] text-[#13261E]">
+                  <h2 className="mt-5 text-[24px] leading-[1.22] font-extrabold tracking-[-0.02em] text-[#054447]">
                     {isVi ? "Tăng tốc tác động sẻ chia" : "Accelerate Our Impact"}
                   </h2>
 
@@ -267,25 +273,21 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                   </p>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-[#DCEAE6] bg-[#F4FAF8] p-4">
-                  <p className="text-xs font-bold tracking-[0.08em] text-[#0E5B60] uppercase">
+                <div className="mt-6 border border-l-4 border-[#DCEAE6] border-l-[#0E5B60] bg-[#F4FAF8] p-4">
+                  <p className="text-xs font-extrabold tracking-[0.08em] text-[#0E5B60] uppercase">
                     {isVi ? "Tác động ước tính từ khoản đóng góp của bạn" : "Estimated impact of your gift"}
                   </p>
                   <p className="mt-1.5 text-[15px] leading-snug text-[#13261E]">
                     {isVi ? (
                       <>
-                        <strong className="text-[#054447]">
-                          ₫{formatFullVnd(Math.max(0, amount), lang)}
-                        </strong>{" "}
+                        <strong className="text-[#054447]">{formatMoney(amount, lang)}</strong>{" "}
                         {frequency === "monthly" ? "mỗi tháng " : ""}tài trợ trực tiếp khoảng{" "}
                         <strong className="text-[#D24740]">{mealsSponsored} suất ăn 0đ</strong> đến tay người
                         cần.
                       </>
                     ) : (
                       <>
-                        <strong className="text-[#054447]">
-                          ₫{formatFullVnd(Math.max(0, amount), lang)}
-                        </strong>{" "}
+                        <strong className="text-[#054447]">{formatMoney(amount, lang)}</strong>{" "}
                         {frequency === "monthly" ? "per month " : ""}directly funds approximately{" "}
                         <strong className="text-[#D24740]">{mealsSponsored} zero-cost meals</strong> for
                         neighbors in need.
@@ -295,34 +297,33 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                 </div>
               </div>
 
-              {/* Cột phải trên desktop / lên đầu trên mobile: Khung thanh toán tương tác chuẩn Fundraise Up */}
-              <div className="order-1 border-b border-[#E6E6E6] bg-[#FAFBF9] p-5 md:order-2 md:col-span-6 md:border-b-0 md:border-l md:p-7">
-                <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#E6E6E6] pb-3 md:hidden">
+              {/* Cột phải trên desktop / lên đầu trên mobile: Khung thanh toán đồng bộ FoodSave */}
+              <div className="order-1 border-b border-[#E4DEC9] bg-[#F9F6EC] p-5 md:order-2 md:col-span-6 md:border-b-0 md:border-l md:p-7">
+                <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#E4DEC9] pb-3 md:hidden">
                   <Logo tone="color" className="h-7 w-auto" />
-                  <span className="rounded-md bg-[#E8F5F1] px-2.5 py-1 text-xs font-extrabold text-[#054447]">
-                    ₫{formatFullVnd(Math.max(0, amount), lang)} ≈ {mealsSponsored}{" "}
-                    {isVi ? "suất 0đ" : "meals"}
+                  <span className="border border-[#C8DED9] bg-[#E6F2EF] px-2.5 py-1 text-xs font-extrabold text-[#054447]">
+                    {formatMoney(amount, lang)} ≈ {mealsSponsored} {isVi ? "suất 0đ" : "meals"}
                   </span>
                 </div>
                 {step === "amount" && (
                   <div className="flex h-full flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 text-[17px] font-bold text-[#13261E]">
-                        <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#E3F6EE] text-[#0E5B60]">
+                      <div className="flex items-center gap-2 text-[15px] font-extrabold tracking-[0.04em] text-[#054447] uppercase">
+                        <span className="inline-flex size-7 items-center justify-center bg-[#0E5B60] text-[#FFBC38]">
                           <ShieldCheck className="size-4" aria-hidden />
                         </span>
-                        <span>{isVi ? "Quyên góp an toàn" : "Secure donation"}</span>
+                        <span>{isVi ? "Quyên góp Quỹ Suất treo" : "Secure donation"}</span>
                       </div>
 
                       {/* Toggle Một lần / Hàng tháng */}
-                      <div className="mt-5 grid grid-cols-2 gap-2.5">
+                      <div className="mt-5 grid grid-cols-2 border border-[#D9D2BE] bg-white p-1">
                         <button
                           type="button"
                           onClick={() => setFrequency("once")}
-                          className={`flex min-h-11 cursor-pointer items-center justify-center rounded-lg border text-[15px] font-semibold transition-all ${
+                          className={`flex min-h-10 cursor-pointer items-center justify-center text-[13px] font-extrabold tracking-[0.04em] uppercase transition-colors ${
                             frequency === "once"
-                              ? "border-[#1A65D6] bg-[#EEF5FF] text-[#0D3C84] ring-1 ring-[#1A65D6]"
-                              : "border-[#D4D8D6] bg-white text-[#2D3A35] hover:border-[#0E5B60]"
+                              ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
+                              : "text-[#054447] hover:bg-[#F3EFE2]"
                           }`}
                         >
                           {isVi ? "Một lần" : "Give once"}
@@ -330,19 +331,26 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                         <button
                           type="button"
                           onClick={() => setFrequency("monthly")}
-                          className={`flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-[15px] font-semibold transition-all ${
+                          className={`flex min-h-10 cursor-pointer items-center justify-center gap-1.5 text-[13px] font-extrabold tracking-[0.04em] uppercase transition-colors ${
                             frequency === "monthly"
-                              ? "border-[#1A65D6] bg-[#EEF5FF] text-[#0D3C84] ring-1 ring-[#1A65D6]"
-                              : "border-[#D4D8D6] bg-white text-[#2D3A35] hover:border-[#0E5B60]"
+                              ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
+                              : "text-[#054447] hover:bg-[#F3EFE2]"
                           }`}
                         >
-                          <Heart className="size-4 fill-[#D24740] text-[#D24740]" aria-hidden />
+                          <Heart
+                            className={`size-3.5 ${
+                              frequency === "monthly"
+                                ? "fill-[#FFBC38] text-[#FFBC38]"
+                                : "fill-[#D24740] text-[#D24740]"
+                            }`}
+                            aria-hidden
+                          />
                           <span>{isVi ? "Hàng tháng" : "Monthly"}</span>
                         </button>
                       </div>
 
                       {/* 6 mức quyên góp */}
-                      <div className="mt-4 grid grid-cols-3 gap-2.5">
+                      <div className="mt-4 grid grid-cols-3 gap-2">
                         {PRESET_AMOUNTS.map((val) => {
                           const active = amount === val;
                           return (
@@ -350,10 +358,10 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                               key={val}
                               type="button"
                               onClick={() => handleSelectPreset(val)}
-                              className={`min-h-11 cursor-pointer rounded-lg border px-2 text-[15px] font-bold transition-all ${
+                              className={`min-h-11 cursor-pointer border px-2 text-[14px] font-extrabold transition-colors ${
                                 active
-                                  ? "border-[#1A65D6] bg-[#EEF5FF] text-[#0D3C84] ring-1 ring-[#1A65D6]"
-                                  : "border-[#D4D8D6] bg-white text-[#1D2D27] hover:border-[#0E5B60]"
+                                  ? "border-[#054447] bg-[#0E5B60] text-[#F9F6EC] shadow-sm"
+                                  : "border-[#D4CEBC] bg-white text-[#054447] hover:border-[#0E5B60] hover:bg-[#E6F2EF]"
                               }`}
                             >
                               {formatShortVnd(val, lang)}
@@ -363,17 +371,16 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       </div>
 
                       {/* Ô nhập số tiền tùy chỉnh */}
-                      <div className="mt-4 flex items-center rounded-lg border border-[#C5CCC9] bg-white px-3.5 py-2.5 focus-within:border-[#1A65D6] focus-within:ring-2 focus-within:ring-[#1A65D6]/20">
-                        <span className="text-[20px] font-semibold text-[#5A6A64]">₫</span>
+                      <div className="mt-4 flex items-center border border-[#C9C2B0] bg-white px-3.5 py-2.5 focus-within:border-[#0E5B60] focus-within:ring-2 focus-within:ring-[#0E5B60]/20">
                         <input
                           type="text"
                           inputMode="numeric"
                           value={amountInput}
                           onChange={(e) => handleCustomAmountChange(e.target.value)}
                           aria-label={isVi ? "Số tiền quyên góp (VND)" : "Donation amount (VND)"}
-                          className="ml-1.5 w-full bg-transparent text-[22px] font-bold text-[#13261E] outline-none"
+                          className="w-full bg-transparent text-[22px] font-extrabold text-[#054447] outline-none"
                         />
-                        <span className="ml-2 shrink-0 text-xs font-bold tracking-[0.06em] text-[#5A6A64] uppercase">
+                        <span className="ml-2 shrink-0 text-xs font-extrabold tracking-[0.06em] text-[#5A6A64] uppercase">
                           VND
                         </span>
                       </div>
@@ -384,7 +391,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                           type="checkbox"
                           checked={dedicate}
                           onChange={(e) => setDedicate(e.target.checked)}
-                          className="size-4 rounded border-[#B9C2BE] accent-[#0E5B60]"
+                          className="size-4 border-[#B9C2BE] accent-[#0E5B60]"
                         />
                         <span>
                           {isVi ? "Gửi lời nhắn hoặc ghi danh khoản đóng góp" : "Dedicate this donation"}
@@ -400,7 +407,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                             placeholder={
                               isVi ? "Tên hiển thị của bạn (tùy chọn)" : "Your display name (optional)"
                             }
-                            className="w-full rounded-lg border border-[#D4D8D6] bg-white px-3 py-2 text-sm text-[#13261E] outline-none focus:border-[#0E5B60]"
+                            className="w-full border border-[#C9C2B0] bg-white px-3 py-2 text-sm text-[#13261E] outline-none focus:border-[#0E5B60]"
                           />
                           <input
                             type="text"
@@ -409,7 +416,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                             placeholder={
                               isVi ? "Lời nhắn gửi đến cộng đồng..." : "Message to the community..."
                             }
-                            className="w-full rounded-lg border border-[#D4D8D6] bg-white px-3 py-2 text-sm text-[#13261E] outline-none focus:border-[#0E5B60]"
+                            className="w-full border border-[#C9C2B0] bg-white px-3 py-2 text-sm text-[#13261E] outline-none focus:border-[#0E5B60]"
                           />
                         </div>
                       )}
@@ -417,12 +424,12 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       {formError && <p className="mt-3 text-xs font-semibold text-[#D24740]">{formError}</p>}
                     </div>
 
-                    {/* Nút thanh toán */}
+                    {/* Nút thanh toán đồng bộ FoodSave */}
                     <div className="mt-6 space-y-2.5">
                       <button
                         type="button"
                         onClick={() => proceedToStep("vietqr")}
-                        className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#11181C] px-4 text-[15px] font-bold text-white transition-colors hover:bg-[#1E2A30]"
+                        className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447]"
                       >
                         <QrCode className="size-5 text-[#FFBC38]" aria-hidden />
                         <span>
@@ -433,7 +440,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       <button
                         type="button"
                         onClick={() => proceedToStep("card")}
-                        className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#2A6DE1] px-4 text-[15px] font-bold text-white transition-colors hover:bg-[#1E5CC7]"
+                        className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#FFBC38] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#13261E] uppercase transition-colors hover:bg-[#ffd066]"
                       >
                         <CreditCard className="size-5" aria-hidden />
                         <span>
@@ -448,19 +455,19 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       </button>
 
                       <div className="flex items-center justify-center gap-2 pt-2 text-[11px] font-extrabold tracking-[0.04em] text-[#6B7872]">
-                        <span className="rounded border border-[#DCE0DE] bg-white px-2 py-0.5 text-[#0E5B60]">
+                        <span className="border border-[#D9D2BE] bg-white px-2 py-0.5 text-[#0E5B60]">
                           VietQR
                         </span>
-                        <span className="rounded border border-[#DCE0DE] bg-white px-2 py-0.5 text-[#1A1F71]">
+                        <span className="border border-[#D9D2BE] bg-white px-2 py-0.5 text-[#1A1F71]">
                           VISA
                         </span>
-                        <span className="rounded border border-[#DCE0DE] bg-white px-2 py-0.5 text-[#EB001B]">
+                        <span className="border border-[#D9D2BE] bg-white px-2 py-0.5 text-[#EB001B]">
                           Mastercard
                         </span>
-                        <span className="rounded border border-[#DCE0DE] bg-white px-2 py-0.5 text-[#A50064]">
+                        <span className="border border-[#D9D2BE] bg-white px-2 py-0.5 text-[#A50064]">
                           MoMo
                         </span>
-                        <span className="rounded border border-[#DCE0DE] bg-white px-2 py-0.5 text-[#0066B3]">
+                        <span className="border border-[#D9D2BE] bg-white px-2 py-0.5 text-[#0066B3]">
                           napas
                         </span>
                       </div>
@@ -474,27 +481,27 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       <button
                         type="button"
                         onClick={() => setStep("amount")}
-                        className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[#0E5B60] hover:underline"
+                        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-extrabold tracking-[0.05em] text-[#0E5B60] uppercase hover:underline"
                       >
                         <ArrowLeft className="size-4" />
                         {isVi ? "Đổi mức đóng góp" : "Change amount"}
                       </button>
 
                       <div className="mt-3 flex items-baseline justify-between">
-                        <h3 className="text-[18px] font-extrabold text-[#13261E]">
+                        <h3 className="text-[18px] font-extrabold text-[#054447]">
                           {isVi ? "Quét mã VietQR" : "Scan VietQR Code"}
                         </h3>
                         <span className="text-[18px] font-extrabold text-[#0E5B60]">
-                          ₫{formatFullVnd(amount, lang)}
+                          {formatMoney(amount, lang)}
                         </span>
                       </div>
 
-                      <div className="mt-4 flex justify-center rounded-xl border border-[#DCE4E1] bg-white p-3">
+                      <div className="mt-4 flex justify-center border border-[#D9D2BE] bg-white p-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={vietQrUrl} alt="VietQR FoodSave" className="h-52 w-52 object-contain" />
                       </div>
 
-                      <div className="mt-4 space-y-2 rounded-xl border border-[#E4E8E6] bg-white p-3.5 text-sm">
+                      <div className="mt-4 space-y-2 border border-[#D9D2BE] bg-white p-3.5 text-sm">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[#5A6A64]">{isVi ? "Ngân hàng" : "Bank"}</span>
                           <span className="font-bold text-[#13261E]">{bankName}</span>
@@ -540,7 +547,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       type="button"
                       disabled={submitting}
                       onClick={() => handleCompletePayment()}
-                      className="mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0E5B60] px-4 text-[15px] font-bold text-white transition-colors hover:bg-[#054447] disabled:opacity-70"
+                      className="mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447] disabled:opacity-70"
                     >
                       {submitting ? (
                         <>
@@ -560,32 +567,32 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       <button
                         type="button"
                         onClick={() => setStep("amount")}
-                        className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[#0E5B60] hover:underline"
+                        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-extrabold tracking-[0.05em] text-[#0E5B60] uppercase hover:underline"
                       >
                         <ArrowLeft className="size-4" />
                         {isVi ? "Quay lại chọn mức tiền" : "Back to amount"}
                       </button>
 
                       <div className="mt-3 flex items-baseline justify-between">
-                        <h3 className="text-[18px] font-extrabold text-[#13261E]">
+                        <h3 className="text-[18px] font-extrabold text-[#054447]">
                           {isVi ? "Thông tin thanh toán" : "Payment details"}
                         </h3>
                         <span className="text-[18px] font-extrabold text-[#0E5B60]">
-                          ₫{formatFullVnd(amount, lang)}
+                          {formatMoney(amount, lang)}
                         </span>
                       </div>
 
-                      <div className="mt-4 grid grid-cols-2 gap-2">
+                      <div className="mt-4 grid grid-cols-2 border border-[#D9D2BE] bg-white p-1">
                         <button
                           type="button"
                           onClick={() => {
                             setCardMethod("card");
                             setFormError(null);
                           }}
-                          className={`flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-sm font-bold ${
+                          className={`flex min-h-10 cursor-pointer items-center justify-center gap-1.5 text-xs font-extrabold tracking-[0.04em] uppercase ${
                             cardMethod === "card"
-                              ? "border-[#2A6DE1] bg-[#EEF5FF] text-[#0D3C84]"
-                              : "border-[#D4D8D6] bg-white text-[#3A4A44]"
+                              ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
+                              : "text-[#054447] hover:bg-[#F3EFE2]"
                           }`}
                         >
                           <CreditCard className="size-4" />
@@ -597,10 +604,10 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                             setCardMethod("momo");
                             setFormError(null);
                           }}
-                          className={`flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-sm font-bold ${
+                          className={`flex min-h-10 cursor-pointer items-center justify-center gap-1.5 text-xs font-extrabold tracking-[0.04em] uppercase ${
                             cardMethod === "momo"
-                              ? "border-[#A50064] bg-[#FDF0F7] text-[#A50064]"
-                              : "border-[#D4D8D6] bg-white text-[#3A4A44]"
+                              ? "border-b-2 border-[#FFBC38] bg-[#A50064] text-white"
+                              : "text-[#054447] hover:bg-[#F3EFE2]"
                           }`}
                         >
                           <Smartphone className="size-4" />
@@ -619,7 +626,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                               value={cardHolder}
                               onChange={(e) => setCardHolder(e.target.value)}
                               placeholder="NGUYEN VAN A"
-                              className="w-full rounded-lg border border-[#C8D0CC] bg-white px-3.5 py-2.5 text-sm font-semibold uppercase outline-none focus:border-[#2A6DE1]"
+                              className="w-full border border-[#C9C2B0] bg-white px-3.5 py-2.5 text-sm font-semibold uppercase outline-none focus:border-[#0E5B60]"
                             />
                           </div>
                           <div>
@@ -632,7 +639,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                               value={cardNumber}
                               onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
                               placeholder="4123 4567 8901 2345"
-                              className="w-full rounded-lg border border-[#C8D0CC] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#2A6DE1]"
+                              className="w-full border border-[#C9C2B0] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#0E5B60]"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-3">
@@ -646,7 +653,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                                 value={cardExpiry}
                                 onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
                                 placeholder="MM/YY"
-                                className="w-full rounded-lg border border-[#C8D0CC] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#2A6DE1]"
+                                className="w-full border border-[#C9C2B0] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#0E5B60]"
                               />
                             </div>
                             <div>
@@ -658,7 +665,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                                 value={cardCvv}
                                 onChange={(e) => setCardCvv(e.target.value.replace(/\D/g, "").slice(0, 4))}
                                 placeholder="•••"
-                                className="w-full rounded-lg border border-[#C8D0CC] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#2A6DE1]"
+                                className="w-full border border-[#C9C2B0] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#0E5B60]"
                               />
                             </div>
                           </div>
@@ -674,10 +681,10 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                               value={momoPhone}
                               onChange={(e) => setMomoPhone(e.target.value)}
                               placeholder="0901 234 567"
-                              className="w-full rounded-lg border border-[#C8D0CC] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#A50064]"
+                              className="w-full border border-[#C9C2B0] bg-white px-3.5 py-2.5 font-mono text-sm font-semibold outline-none focus:border-[#A50064]"
                             />
                           </div>
-                          <p className="rounded-lg bg-[#FDF0F7] px-3.5 py-2.5 text-xs leading-relaxed text-[#7A004A]">
+                          <p className="border-l-4 border-[#A50064] bg-[#FDF0F7] px-3.5 py-2.5 text-xs leading-relaxed text-[#7A004A]">
                             {isVi
                               ? "Yêu cầu xác nhận thanh toán sẽ được gửi trực tiếp tới ứng dụng MoMo trên điện thoại của bạn."
                               : "A payment confirmation prompt will be sent directly to your MoMo app."}
@@ -691,7 +698,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="mt-6 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#2A6DE1] px-4 text-[15px] font-bold text-white transition-colors hover:bg-[#1E5CC7] disabled:opacity-70"
+                      className="mt-6 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447] disabled:opacity-70"
                     >
                       {submitting ? (
                         <>
@@ -701,8 +708,8 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       ) : (
                         <span>
                           {isVi
-                            ? `Xác nhận đóng góp ₫${formatFullVnd(amount, lang)}`
-                            : `Confirm gift of ₫${formatFullVnd(amount, lang)}`}
+                            ? `Xác nhận đóng góp ${formatMoney(amount, lang)}`
+                            : `Confirm gift of ${formatMoney(amount, lang)}`}
                         </span>
                       )}
                     </button>
@@ -711,24 +718,24 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
 
                 {step === "success" && (
                   <div className="flex h-full flex-col items-center justify-center py-6 text-center">
-                    <div className="inline-flex size-16 items-center justify-center rounded-full bg-[#E3F6EE] text-[#0E5B60]">
+                    <div className="inline-flex size-16 items-center justify-center bg-[#0E5B60] text-[#FFBC38]">
                       <CheckCircle2 className="size-10" />
                     </div>
-                    <h3 className="mt-4 text-[22px] font-extrabold text-[#13261E]">
+                    <h3 className="mt-4 text-[22px] font-extrabold text-[#054447]">
                       {isVi ? "Cảm ơn tấm lòng sẻ chia của bạn!" : "Thank you for your generosity!"}
                     </h3>
                     <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-[#3A4A44]">
                       {isVi ? (
                         <>
                           Khoản đóng góp{" "}
-                          <strong className="text-[#054447]">₫{formatFullVnd(amount, lang)}</strong>{" "}
+                          <strong className="text-[#054447]">{formatMoney(amount, lang)}</strong>{" "}
                           {frequency === "monthly" ? "(hàng tháng) " : ""}đã được ghi nhận vào{" "}
                           <strong>Quỹ Suất treo FoodSave</strong> — tương đương{" "}
                           <strong className="text-[#D24740]">{mealsSponsored} suất ăn 0đ</strong>.
                         </>
                       ) : (
                         <>
-                          Your <strong className="text-[#054447]">₫{formatFullVnd(amount, lang)}</strong>{" "}
+                          Your <strong className="text-[#054447]">{formatMoney(amount, lang)}</strong>{" "}
                           {frequency === "monthly" ? "monthly " : ""}gift has been recorded in the{" "}
                           <strong>FoodSave Suspended Meal Fund</strong> — sponsoring{" "}
                           <strong className="text-[#D24740]">{mealsSponsored} zero-cost meals</strong>.
@@ -736,7 +743,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       )}
                     </p>
 
-                    <div className="mt-5 w-full rounded-xl border border-[#DCE4E1] bg-white p-4 text-left text-xs text-[#4A5A54]">
+                    <div className="mt-5 w-full border border-[#D9D2BE] bg-white p-4 text-left text-xs text-[#4A5A54]">
                       <div className="flex justify-between py-1">
                         <span>{isVi ? "Mã biên nhận" : "Receipt ID"}</span>
                         <span className="font-mono font-bold text-[#13261E]">{referenceCode}</span>
@@ -757,9 +764,9 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                     <button
                       type="button"
                       onClick={closeDonateModal}
-                      className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#0E5B60] px-5 text-sm font-bold text-white transition-colors hover:bg-[#054447]"
+                      className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-[#0E5B60] px-5 text-[13px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447]"
                     >
-                      {isVi ? "Hoàn tất & quay lại trang chủ" : "Done & return to homepage"}
+                      {isVi ? "Hoàn tất & quay lại" : "Done & return"}
                     </button>
                   </div>
                 )}

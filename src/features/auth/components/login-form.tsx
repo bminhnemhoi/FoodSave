@@ -173,14 +173,22 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
             <Button
               type="submit"
               variant={otpSent ? "outline" : "default"}
-              className="min-h-11"
+              className={`min-h-11 rounded-none text-[13px] font-extrabold tracking-[0.06em] uppercase ${
+                otpSent
+                  ? "border-[#0E5B60] text-[#0E5B60] hover:bg-[#E6F2EF]"
+                  : "bg-[#0E5B60] text-[#F9F6EC] hover:bg-[#054447]"
+              }`}
               disabled={otpPending}
             >
               {otpPending ? "Đang gửi mã…" : otpSent ? "Gửi lại mã OTP" : "Gửi mã OTP"}
             </Button>
           </form>
           {otpSent ? (
-            <form onSubmit={handleVerifyOtp} className="flex flex-col gap-4 border-t pt-4" noValidate>
+            <form
+              onSubmit={handleVerifyOtp}
+              className="flex flex-col gap-4 border-t border-[#EAE4D4] pt-4"
+              noValidate
+            >
               <TextField
                 label="Mã OTP"
                 name="otp"
@@ -191,7 +199,11 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
               />
-              <Button type="submit" className="min-h-11" disabled={otpPending}>
+              <Button
+                type="submit"
+                className="min-h-11 rounded-none bg-[#0E5B60] text-[13px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase hover:bg-[#054447]"
+                disabled={otpPending}
+              >
                 {otpPending ? "Đang xác nhận…" : "Xác nhận mã OTP"}
               </Button>
             </form>

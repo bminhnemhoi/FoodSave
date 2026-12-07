@@ -4,6 +4,8 @@ import type { ReactElement } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase/client";
+import { LocationPicker } from "@/features/locations/components/location-picker";
+import type { LocationValue } from "@/features/locations/schemas";
 import { Field, Form, values } from "./forms";
 import {
   labels,
@@ -35,7 +37,11 @@ export function Store({
     [scan, setScan] = useState(false),
     [token, setToken] = useState(""),
     [preview, setPreview] = useState<z.infer<typeof deliveryPreview> & { code: string }>(),
-    [estimate, setEstimate] = useState(0);
+    [pricing, setPricing] = useState<{ original: number; cost: number }>({ original: 0, cost: 0 }),
+    [pickedLoc, setPickedLoc] = useState<LocationValue | null>(null);
+  const estimate =
+    pricing.original > 0 ? Math.max(pricing.cost, Math.round((pricing.original * s.config.ratio) / 100)) : 0;
+  const costExceedsOriginal = pricing.original > 0 && pricing.cost > pricing.original;
   const meals = s.meals.filter((m) => m.org === org.id),
     orders = s.orders.filter((o) => o.org === org.id),
     ledger = s.ledger.filter((l) => l.org === org.id),
@@ -67,8 +73,21 @@ export function Store({
             onChange={(e) => {
               const source = previousMeals.find((m) => m.id === e.target.value);
               setCopy(source);
-              setEstimate(
-                source ? Math.max(source.cost ?? 0, Math.round((source.original * s.config.ratio) / 100)) : 0,
+              setPricing({
+                original: source?.original ?? 0,
+                cost: source?.cost ?? 0,
+              });
+              setPickedLoc(
+                source && source.lat !== null && source.lng !== null
+                  ? {
+                      lat: source.lat,
+                      lng: source.lng,
+                      addressLine: source.address,
+                      ward: null,
+                      city: null,
+                      source: "pin",
+                    }
+                  : null,
               );
             }}
           >
@@ -85,8 +104,26 @@ export function Store({
         key={copy?.id || "new"}
         title="Đăng suất dư"
         submit="Đăng suất"
+        disabled={costExceedsOriginal}
         run={async (f) => {
           const v = values(f);
+          const original = Number(v.original);
+          const cost = Number(v.cost);
+          const stock = Number(v.stock);
+          const aid = Number(v.aid);
+          if (!Number.isFinite(original) || original <= 0) throw Error("Giá gốc phải lớn hơn 0 đ.");
+          if (!Number.isFinite(cost) || cost < 0) throw Error("Giá vốn không hợp lệ.");
+          if (cost > original) throw Error("Giá vốn không được lớn hơn giá gốc.");
+          if (!Number.isFinite(stock) || stock < 1) throw Error("Tổng suất phải ít nhất 1.");
+          if (!Number.isFinite(aid) || aid < 0 || aid > stock) {
+            throw Error("Số suất treo phải từ 0 đến tổng số suất.");
+          }
+          const addressText = String(v.address || pickedLoc?.addressLine || "").trim();
+          const lat = pickedLoc?.lat ?? copy?.lat ?? null;
+          const lng = pickedLoc?.lng ?? copy?.lng ?? null;
+          if (!addressText || lat === null || lng === null) {
+            throw Error("Vui lòng chọn địa chỉ quán và ghim vị trí nhận món trên bản đồ.");
+          }
           let photo = copy?.photo || "/images/banh-mi.jpg";
           const file = f.get("image");
           if (file instanceof File && file.size) {
@@ -100,6 +137,9 @@ export function Store({
           }
           return run("publish", {
             ...v,
+            address: addressText,
+            lat,
+            lng,
             photo,
             org: org.id,
             starts: vietnamTimestamp(v.starts),
@@ -115,41 +155,46 @@ export function Store({
           Ảnh món
           <input type="file" name="image" accept="image/jpeg,image/png,image/webp" />
         </label>
-        <Field name="address" label="Địa chỉ nhận" value={copy?.address} />
-        <Field
-          name="lat"
-          label="Vĩ độ điểm nhận"
-          type="number"
-          min={-90}
-          max={90}
-          value={copy?.lat ?? undefined}
-        />
-        <Field
-          name="lng"
-          label="Kinh độ điểm nhận"
-          type="number"
-          min={-180}
-          max={180}
-          value={copy?.lng ?? undefined}
-        />
+        <div style={{ display: "grid", gap: 10 }}>
+          <LocationPicker
+            label="Địa điểm nhận món (tìm địa chỉ hoặc ghim trên bản đồ)"
+            defaultValue={pickedLoc}
+            onChange={(loc) => setPickedLoc(loc)}
+            mapClassName="h-56"
+          />
+          <Field
+            key={pickedLoc?.addressLine ?? copy?.address ?? "addr"}
+            name="address"
+            label="Địa chỉ hiển thị cho khách"
+            value={pickedLoc?.addressLine ?? copy?.address ?? ""}
+          />
+        </div>
         <div
           onChange={(e) => {
             const data = new FormData(e.currentTarget.closest("form")!);
-            setEstimate(
-              Math.max(
-                Number(data.get("cost")),
-                Math.round((Number(data.get("original")) * s.config.ratio) / 100),
-              ),
-            );
+            const origRaw = Number(data.get("original"));
+            const costRaw = Number(data.get("cost"));
+            setPricing({
+              original: Number.isFinite(origRaw) && origRaw > 0 ? origRaw : 0,
+              cost: Number.isFinite(costRaw) && costRaw >= 0 ? costRaw : 0,
+            });
           }}
         >
-          <Field name="original" label="Giá gốc" type="number" min={1} value={copy?.original} />
-          <Field name="cost" label="Giá vốn" type="number" min={0} value={copy?.cost} />
+          <Field name="original" label="Giá gốc (đ)" type="number" min={1000} value={copy?.original} />
+          <Field name="cost" label="Giá vốn (chỉ quán thấy)" type="number" min={0} value={copy?.cost} />
         </div>
-        <p>
-          Giá giải cứu {money(estimate)} · Phí {money(Math.round((estimate * s.config.fee) / 100))} · Thực
-          nhận {money(estimate - Math.round((estimate * s.config.fee) / 100))}
-        </p>
+        {costExceedsOriginal ? (
+          <p role="alert" style={{ color: "#b91c1c", fontWeight: 700, margin: 0 }}>
+            Giá vốn không được cao hơn giá gốc. Vui lòng kiểm tra lại.
+          </p>
+        ) : (
+          <p>
+            Giá giải cứu <strong>{money(estimate)}</strong> · Phí nền tảng {s.config.fee}%:{" "}
+            {money(Math.round((estimate * s.config.fee) / 100))} · Thực nhận bán:{" "}
+            <strong>{money(estimate - Math.round((estimate * s.config.fee) / 100))}</strong>
+            {pricing.cost > 0 ? ` · Thực nhận suất treo 0đ: ${money(pricing.cost)}` : ""}
+          </p>
+        )}
         <Field name="stock" label="Tổng suất" type="number" min={1} />
         <Field name="aid" label="Dành cho suất treo" type="number" min={0} value={copy ? undefined : 0} />
         <p>Khung giờ nhận theo giờ Việt Nam.</p>
@@ -175,34 +220,43 @@ export function Store({
             <summary>
               {m.name} · {m.stock} suất · {time(m.ends)} · {statusLabel}
             </summary>
-            <Form
-              submit="Lưu số lượng và giờ nhận"
-              run={(f) =>
-                run("edit", {
-                  ...values(f),
-                  org: org.id,
-                  id: m.id,
-                  ...(f.has("starts") ? { starts: vietnamTimestamp(String(f.get("starts"))) } : {}),
-                  ends: vietnamTimestamp(String(f.get("ends"))),
-                })
-              }
-            >
-              <Field name="stock" label="Số suất còn" type="number" min={0} value={m.stock} />
-              <Field name="aid" label="Suất treo còn" type="number" min={0} value={m.aid} />
-              {awaiting.has(m.id) ? (
-                <p>Suất có đơn đang chờ. Bạn có thể kéo dài giờ kết thúc.</p>
-              ) : (
-                <Field
-                  name="starts"
-                  label="Bắt đầu nhận"
-                  type="datetime-local"
-                  value={vietnamDateTime(m.starts)}
-                />
-              )}
-              <Field name="ends" label="Hết giờ nhận" type="datetime-local" value={vietnamDateTime(m.ends)} />
-            </Form>
-            {!m.closed && !isExpired && (
-              <button onClick={() => run("close", { org: org.id, id: m.id })}>Đóng bán sớm</button>
+            {!m.closed && !isExpired ? (
+              <>
+                <Form
+                  submit="Lưu số lượng và giờ nhận"
+                  run={(f) =>
+                    run("edit", {
+                      ...values(f),
+                      org: org.id,
+                      id: m.id,
+                      ...(f.has("starts") ? { starts: vietnamTimestamp(String(f.get("starts"))) } : {}),
+                      ends: vietnamTimestamp(String(f.get("ends"))),
+                    })
+                  }
+                >
+                  <Field name="stock" label="Số suất còn" type="number" min={0} value={m.stock} />
+                  <Field name="aid" label="Suất treo còn" type="number" min={0} value={m.aid} />
+                  {awaiting.has(m.id) ? (
+                    <p>Suất có đơn đang chờ. Bạn có thể kéo dài giờ kết thúc.</p>
+                  ) : (
+                    <Field
+                      name="starts"
+                      label="Bắt đầu nhận"
+                      type="datetime-local"
+                      value={vietnamDateTime(m.starts)}
+                    />
+                  )}
+                  <Field
+                    name="ends"
+                    label="Hết giờ nhận"
+                    type="datetime-local"
+                    value={vietnamDateTime(m.ends)}
+                  />
+                </Form>
+                <button onClick={() => run("close", { org: org.id, id: m.id })}>Đóng bán sớm</button>
+              </>
+            ) : (
+              <p>Suất đã kết thúc ({statusLabel}) và không còn chỉnh sửa.</p>
             )}
           </details>
         );

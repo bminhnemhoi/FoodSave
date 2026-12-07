@@ -25,8 +25,8 @@ export default async function OnboardingStepPage(props: PageProps<"/onboarding/[
     getViewerContext(`/onboarding/${kind}/${step}`),
     loadWizard(kind),
   ]);
-  // Chưa có nháp ⇒ chỉ bước 1 (tạo nháp khi lưu lần đầu)
-  if (!data.org && step !== "basics") redirect(`/onboarding/${kind}/basics`);
+  // Quán và tổ chức không tự đăng ký đầy đủ mới: đơn vị chưa có hồ sơ được duyệt/cấp đi qua /doi-tac
+  if (!data.org) redirect(`/doi-tac?kind=${encodeURIComponent(kind)}`);
 
   return (
     <WizardShell

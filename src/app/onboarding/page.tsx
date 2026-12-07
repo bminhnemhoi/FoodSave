@@ -1,10 +1,8 @@
 import { ArrowRight, HandHeart, LogOut, ShieldAlert, ShoppingBag, Store } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import { displayFont } from "@/components/brand/fonts";
-import { photo } from "@/components/brand/photos";
 import { Wordmark } from "@/components/brand/wordmark";
 import { StatusBadge } from "@/components/labels/status-badge";
 import { Button } from "@/components/ui/button";
@@ -17,27 +15,6 @@ import { ORG_KIND_LABEL } from "@/features/organizations/status-copy";
 import { getViewerContext } from "@/server/auth/guards";
 
 export const metadata: Metadata = { title: "Bắt đầu" };
-
-const CHOICES = [
-  {
-    kind: "store",
-    icon: Store,
-    title: "Tôi đại diện cửa hàng",
-    body: "Tiệm bánh, nhà hàng, cửa hàng tiện lợi, siêu thị… có thực phẩm dư muốn trao tặng.",
-    start: "Đăng ký cửa hàng",
-    resume: "Mở hồ sơ cửa hàng",
-    photo: photo("banh-mi-que"),
-  },
-  {
-    kind: "charity",
-    icon: HandHeart,
-    title: "Tôi đại diện tổ chức từ thiện",
-    body: "Mái ấm, bếp ăn từ thiện, viện dưỡng lão… cần nhận thực phẩm cho người được hỗ trợ.",
-    start: "Đăng ký tổ chức",
-    resume: "Mở hồ sơ tổ chức",
-    photo: photo("chia-suat-an"),
-  },
-] as const;
 
 /** `?denied=` do guard cổng gắn khi tài khoản không có vai trò ở cổng vừa mở (UAT 09/10 C5). */
 const DENIED_PORTAL = new Map([
@@ -204,7 +181,7 @@ export default async function OnboardingPage(props: PageProps<"/onboarding">) {
               treo.
             </p>
             <Button asChild className="mt-auto min-h-11 w-fit">
-              <Link href={MARKET_PATH}>
+              <Link href={`${MARKET_PATH}?chon=buyer`}>
                 Vào chế độ Người mua
                 <ArrowRight aria-hidden />
               </Link>
@@ -227,61 +204,30 @@ export default async function OnboardingPage(props: PageProps<"/onboarding">) {
             </Button>
           </div>
         </div>
-        <p className="text-sm text-ink-muted">
-          Bạn muốn đăng ký làm quán hoặc tổ chức đối tác Suất cuối ngày?{" "}
-          <Link href="/doi-tac" className="font-medium text-primary underline-offset-4 hover:underline">
-            Gửi hồ sơ để Admin duyệt & cấp tài khoản
-          </Link>
-          .
-        </p>
       </section>
 
-      <section aria-labelledby="choose-role" className="flex flex-col gap-3">
-        {owned.length > 0 ? (
-          <h2 id="choose-role" className="text-lg font-semibold">
-            Đăng ký thêm
-          </h2>
-        ) : (
-          <h2 id="choose-role" className="sr-only">
-            Chọn vai trò
-          </h2>
-        )}
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {CHOICES.map(({ kind, icon: Icon, title, body, start, resume, photo: p }) => {
-            const hasOne = owned.some((m) => m.org.kind === kind);
-            return (
-              <li
-                key={kind}
-                data-role={kind}
-                className="flex flex-col overflow-hidden rounded-xl border bg-surface shadow-1"
-              >
-                <div className="relative aspect-[16/9]">
-                  <Image
-                    src={p.src}
-                    alt=""
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 640px) 360px, 92vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute bottom-3 left-3 grid size-11 place-items-center rounded-xl bg-surface text-role-accent shadow-2">
-                    <Icon aria-hidden className="size-6" />
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col gap-3 p-6">
-                  <p className="text-lg font-semibold">{title}</p>
-                  <p className="text-sm text-ink-muted">{body}</p>
-                  <Button asChild variant={hasOne ? "outline" : "default"} className="mt-auto min-h-11 w-fit">
-                    <Link href={`/onboarding/${kind}`}>
-                      {hasOne ? resume : start}
-                      <ArrowRight aria-hidden />
-                    </Link>
-                  </Button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+      <section aria-labelledby="partner-apply" className="flex flex-col gap-3">
+        <h2 id="partner-apply" className="text-lg font-semibold">
+          Bạn là quán ăn hoặc tổ chức từ thiện?
+        </h2>
+        <div className="flex flex-col gap-4 rounded-xl border bg-surface p-5 shadow-1 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <Store className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+            <div className="space-y-1">
+              <p className="font-semibold text-ink">Đăng ký đối tác qua xét duyệt Admin</p>
+              <p className="text-sm text-ink-muted">
+                Quán ăn và tổ chức thiện nguyện gửi hồ sơ ngắn để FoodSave xét duyệt và gửi liên kết cấp tài
+                khoản qua email.
+              </p>
+            </div>
+          </div>
+          <Button asChild variant="outline" className="min-h-11 shrink-0">
+            <Link href="/doi-tac">
+              Gửi hồ sơ đối tác
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
       </section>
 
       <p className="text-sm text-ink-subtle">

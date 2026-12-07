@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   // Ảnh trang công khai (public/images): AVIF trước, WebP dự phòng (DESIGN-SYSTEM §2.4)
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85, 92] },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

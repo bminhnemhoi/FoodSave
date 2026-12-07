@@ -14,11 +14,11 @@ import { SUPPORT_EMAIL } from "@/lib/contact";
 
 import styles from "./saved-meal-frame.module.css";
 
-export type SavedMealSection = "market" | "support" | "partner";
+export type SavedMealSection = "market" | "support" | "partner" | "legal";
 
 type SavedMealFrameProps = {
   children: ReactNode;
-  section: SavedMealSection;
+  section?: SavedMealSection;
   onSignOut?: () => Promise<void>;
   /** Chuyển tab tức thì khi đang ở trên /suat-cuoi-ngay. */
   onSelectSection?: (target: "market" | "support" | "fund") => void;
@@ -34,7 +34,8 @@ function SavedMealFrameInner({
 
   const utilityNav = [
     { href: "/", label: "TRANG CHỦ" },
-    { href: "/#cach-hoat-dong", label: "CÁCH THỨC HOẠT ĐỘNG" },
+    { href: MARKET_PATH, label: "TÌM SUẤT CUỐI NGÀY" },
+    { href: MARKET_PROFILE_PATH, label: "NHẬN SUẤT TREO 0Đ" },
     { href: "/#tac-dong", label: "THỰC TRẠNG & TÁC ĐỘNG" },
     { href: "/#cau-hoi-thuong-gap", label: "HỎI ĐÁP" },
     { href: `mailto:${SUPPORT_EMAIL}`, label: "LIÊN HỆ", external: true },

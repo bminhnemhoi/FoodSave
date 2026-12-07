@@ -184,8 +184,8 @@ export default function TermsPage() {
         </li>
         <li>FoodSave không bảo đảm lúc nào cũng có thực phẩm phù hợp cho mọi nhu cầu.</li>
         <li>
-          Số liệu tác động (kg, suất ăn, CO₂e…) là ước tính theo phương pháp FoodSave công bố; dữ liệu demo
-          luôn được gắn nhãn “Dữ liệu demo”.
+          Số liệu tác động (kg, suất ăn, CO₂e…) là ước tính theo phương pháp FoodSave công bố và được tổng hợp
+          từ nhật ký bàn giao thực tế trên hệ thống.
         </li>
       </ul>
 

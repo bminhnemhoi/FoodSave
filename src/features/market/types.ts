@@ -137,6 +137,42 @@ export const time = (v: string) =>
     dateStyle: "short",
     timeStyle: "short",
   });
+
+const hhmm = (v: string) =>
+  new Date(v).toLocaleTimeString("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+
+/** Hiển thị khung giờ nhận món gọn gàng, tự nhiên thay vì dải ngày dài. */
+export function formatPickupWindow(starts: string, ends: string, now: number): string {
+  const startMs = Date.parse(starts);
+  const endMs = Date.parse(ends);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return `${time(starts)} – ${time(ends)}`;
+  const startDay = vietnamDay(startMs);
+  const endDay = vietnamDay(endMs);
+  const today = vietnamDay(now);
+  if (startDay === endDay) {
+    return startDay === today
+      ? `Hôm nay, ${hhmm(starts)} – ${hhmm(ends)}`
+      : `${hhmm(starts)} – ${hhmm(ends)} (${startDay.split("-").reverse().slice(0, 2).join("/")})`;
+  }
+  const spanHours = (endMs - startMs) / 3_600_000;
+  if (spanHours > 36) {
+    return "Đang mở nhận cuối ngày hôm nay";
+  }
+  return `${time(starts)} – ${time(ends)}`;
+}
+
+/** Định dạng bộ đếm ngược dạng MM:SS rõ ràng. */
+export function formatCountdown(totalSeconds: number): string {
+  const clamped = Math.max(0, Math.floor(totalSeconds));
+  const m = Math.floor(clamped / 60);
+  const s = clamped % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 export const labels: Record<string, string> = {
   ready: "Chờ nhận",
   pending: "Chờ thanh toán",

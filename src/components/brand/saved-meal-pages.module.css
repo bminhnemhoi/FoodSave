@@ -299,13 +299,228 @@
 }
 
 .market:global(.meal-demo) :global(.sheet) {
-  border-top: 5px solid #ffbc38;
-  box-shadow: 0 28px 80px rgba(5, 68, 71, 0.38);
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 560px);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #e2dcc9;
+  border-top: 4px solid #ffbc38;
+  box-shadow: 0 28px 80px rgba(5, 36, 39, 0.45);
 }
 
 .market:global(.meal-demo) :global(.sheet)::backdrop {
   background: rgba(5, 36, 39, 0.72);
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(3px);
+}
+
+.sheetHero {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #054447;
+}
+
+.sheetHero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sheetBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #ffbc38;
+  color: #13261e;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.market:global(.meal-demo) .sheetCloseBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid #e2dcc9;
+  background: #f9f6ec;
+  color: #054447;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.market:global(.meal-demo) .sheetCloseBtn:hover {
+  border-color: #ffbc38;
+  background: #ffbc38;
+  color: #13261e;
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px 26px;
+}
+
+.sheetShop {
+  margin: 0;
+  color: #0e5b60;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.market:global(.meal-demo) .sheetBody h2 {
+  margin: 2px 0 0;
+  color: #054447;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.22;
+}
+
+.sheetPriceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ece6d5;
+}
+
+.sheetPrice {
+  color: #054447;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.sheetOriginal {
+  color: #6b7270;
+  font-size: 1rem;
+}
+
+.sheetStockPill {
+  margin-inline-start: auto;
+  background: #e6f2ef;
+  color: #054447;
+  border: 1px solid #c5ded8;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.sheetMetaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #3a4a44;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.sheetMetaRow svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #0e5b60;
+}
+
+.sheetAllergy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-left: 4px solid #ffbc38;
+  background: #fdf7e3;
+  color: #5a4308;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.sheetAllergy svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #b57c06;
+}
+
+.sheetActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.market:global(.meal-demo) .sheetPrimaryCta {
+  flex: 1 1 200px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  background: #0e5b60;
+  color: #f9f6ec;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #0e5b60;
+  transition: background-color 150ms ease;
+}
+
+.market:global(.meal-demo) .sheetPrimaryCta:hover {
+  background: #054447;
+  color: #f9f6ec;
+}
+
+.market:global(.meal-demo) .sheetSecondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 10px 16px;
+  background: #f9f6ec;
+  color: #054447;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #0e5b60;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.market:global(.meal-demo) .sheetSecondaryCta:hover {
+  background: #e6f2ef;
+  color: #054447;
+}
+
+.tabBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-inline-start: 6px;
+  padding: 0 6px;
+  background: #d24740;
+  color: #f9f6ec;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
 /* Banner đầu trang chợ — đồng bộ khối .caraway #016D74 của trang chủ */

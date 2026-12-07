@@ -110,7 +110,7 @@ export default async function PartnerPage(props: PageProps<"/doi-tac">): Promise
                 <button>Gửi email cấp tài khoản</button>
               </form>
             )}
-            {a.status === "approved" && user?.email === a.email && (
+            {a.status === "approved" && user?.email?.toLowerCase() === a.email.toLowerCase() && (
               <form className={styles.form} action={claimPartner}>
                 <input type="hidden" name="id" value={a.id} />
                 <button>Kích hoạt quyền đối tác</button>
