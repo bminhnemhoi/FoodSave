@@ -607,7 +607,7 @@ export function PublicMarketSection() {
                 <Pressable>
                   <Link
                     prefetch={false}
-                    href="/doi-tac"
+                    href="/register?tab=partner"
                     className="inline-flex min-h-[54px] items-center justify-center bg-[#054447] px-8 text-[14px] font-extrabold tracking-[0.07em] text-[#F9F6EC] uppercase shadow-sm transition-colors hover:bg-[#0E5B60]"
                   >
                     {isVi ? "Đăng ký làm đối tác" : "Become a Partner"}

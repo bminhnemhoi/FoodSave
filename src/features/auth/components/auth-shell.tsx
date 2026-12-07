@@ -160,7 +160,7 @@ export function AuthShell({ title, description, children, footer, scene = "login
           <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/20 pt-4 text-[13px] text-[#F9F6EC]/85">
             <span>Quán ăn hoặc tổ chức thiện nguyện mới?</span>
             <Link
-              href="/doi-tac"
+              href="/register?tab=partner"
               className="inline-flex shrink-0 items-center gap-1.5 font-extrabold tracking-[0.05em] text-[#FFBC38] uppercase underline-offset-4 transition-colors hover:text-[#ffd57a] hover:underline"
             >
               <span>Đăng ký đối tác</span>
@@ -213,7 +213,7 @@ export function AuthShell({ title, description, children, footer, scene = "login
 
             <div className="mt-4 border-t border-[#EAE4D4] pt-3.5 text-xs text-[#55645E] lg:hidden">
               Quán ăn hoặc tổ chức thiện nguyện mới?{" "}
-              <Link href="/doi-tac" className="font-bold text-[#0E5B60] underline underline-offset-4">
+              <Link href="/register?tab=partner" className="font-bold text-[#0E5B60] underline underline-offset-4">
                 Đăng ký làm đối tác
               </Link>
             </div>

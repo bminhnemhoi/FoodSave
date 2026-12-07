@@ -1,4 +1,4 @@
-import { ArrowRight, HandHeart, LogOut, ShieldAlert, ShoppingBag, Store } from "lucide-react";
+import { ArrowRight, HandHeart, LogOut, ShieldAlert, ShieldCheck, ShoppingBag, Store } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -103,6 +103,31 @@ export default async function OnboardingPage(props: PageProps<"/onboarding">) {
               : "Tài khoản của bạn đã sẵn sàng. Bạn tham gia FoodSave với vai trò nào?"}
         </p>
       </section>
+
+      {profile.platformRole === "admin" ? (
+        <section aria-labelledby="admin-portal" className="flex flex-col gap-3">
+          <h2 id="admin-portal" className="text-lg font-semibold">
+            Quản trị hệ thống
+          </h2>
+          <div className="flex flex-col gap-4 rounded-xl border bg-surface p-5 shadow-1 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+              <div className="space-y-1">
+                <p className="font-semibold text-ink">Cổng Quản trị FoodSave</p>
+                <p className="text-sm text-ink-muted">
+                  Duyệt hồ sơ đối tác, cấp mã Suất treo 0đ, đối soát Quỹ & SePay và xem nhật ký kiểm toán.
+                </p>
+              </div>
+            </div>
+            <Button asChild className="min-h-11 shrink-0">
+              <Link href="/admin">
+                Vào cổng Quản trị
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </div>
+        </section>
+      ) : null}
 
       {owned.length > 0 ? (
         <section aria-labelledby="my-orgs" className="flex flex-col gap-3">
@@ -222,7 +247,7 @@ export default async function OnboardingPage(props: PageProps<"/onboarding">) {
             </div>
           </div>
           <Button asChild variant="outline" className="min-h-11 shrink-0">
-            <Link href="/doi-tac">
+            <Link href="/register?tab=partner">
               Gửi hồ sơ đối tác
               <ArrowRight aria-hidden />
             </Link>

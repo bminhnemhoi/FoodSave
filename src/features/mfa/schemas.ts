@@ -19,7 +19,7 @@ export function safeAdminNext(raw: string | null | undefined): string {
   // Chuẩn hóa trước (chặn ký tự điều khiển, \, //, ..) rồi mới kiểm tiền tố /admin
   const next = safeNextPath(raw, "");
   if (!next) return ADMIN_HOME_AFTER_MFA;
-  if (next === MARKET_ADMIN_PATH) return next;
+  if (next === MARKET_ADMIN_PATH || next === "/suat-cuoi-ngay?muc=quan-tri") return next;
   if (next !== "/admin" && !next.startsWith("/admin/") && !next.startsWith("/admin?")) {
     return ADMIN_HOME_AFTER_MFA;
   }

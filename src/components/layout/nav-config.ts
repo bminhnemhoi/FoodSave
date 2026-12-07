@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Flag,
   HandHeart,
+  HeartHandshake,
   Home,
   LayoutDashboard,
   type LucideIcon,
@@ -21,6 +22,8 @@ import {
   Store,
   UserRound,
   Users,
+  UtensilsCrossed,
+  Wallet,
 } from "lucide-react";
 
 /** Cổng có app shell. Route gốc đặt `data-role` tương ứng (DESIGN-SYSTEM §3.4). */
@@ -68,6 +71,13 @@ const STORE: PortalNav = {
       description: "Lô đang mở, yêu cầu chờ duyệt và tác động của cửa hàng trong tháng.",
     },
     {
+      href: "/store/meals",
+      label: "Suất cuối ngày",
+      shortLabel: "Suất bán",
+      icon: UtensilsCrossed,
+      description: "Đăng suất dư cuối ngày giảm 50%, suất treo 0đ, quét QR giao suất và quản lý ví rút tiền.",
+    },
+    {
       href: "/store/inventory",
       label: "Lô tặng",
       icon: Package,
@@ -107,7 +117,7 @@ const STORE: PortalNav = {
       description: "Hồ sơ cửa hàng, chi nhánh, giờ mở cửa, ngày nghỉ, nhân viên và tạm ngưng.",
     },
   ],
-  mobileTabs: ["/store/inventory", "/store/connect", "/store/handover", "/store/proofs"],
+  mobileTabs: ["/store/meals", "/store/inventory", "/store/connect", "/store/handover"],
 };
 
 const CHARITY: PortalNav = {
@@ -129,6 +139,13 @@ const CHARITY: PortalNav = {
       label: "Kho tặng",
       icon: Package,
       description: "Bản đồ và danh sách lô tặng quanh điểm nhận, ưu tiên lô Đỏ còn đến kịp.",
+    },
+    {
+      href: "/charity/beneficiaries",
+      label: "Suất treo 0đ",
+      shortLabel: "Suất treo",
+      icon: HeartHandshake,
+      description: "Thêm người được giới thiệu, xem/in mã cá nhân nhận suất treo 0đ, gia hạn và thu hồi mã.",
     },
     {
       href: "/charity/needs",
@@ -170,7 +187,7 @@ const CHARITY: PortalNav = {
       description: "Hồ sơ tổ chức, điểm nhận, giờ nhận hàng, ngày nghỉ, thành viên và tạm ngưng.",
     },
   ],
-  mobileTabs: ["/charity/donations", "/charity/needs", "/charity/pickups", "/charity/proofs"],
+  mobileTabs: ["/charity/donations", "/charity/beneficiaries", "/charity/pickups", "/charity/volunteers"],
 };
 
 const ADMIN: PortalNav = {
@@ -178,13 +195,18 @@ const ADMIN: PortalNav = {
   roleLabel: "Admin",
   roleIcon: ShieldHalf,
   home: "/admin",
-  settingsHref: "/admin/settings",
   items: [
     {
       href: "/admin/reviews",
       label: "Hàng đợi duyệt",
       icon: ClipboardCheck,
-      description: "Duyệt hồ sơ cửa hàng và tổ chức, xem giấy tờ bằng liên kết có thời hạn.",
+      description: "Duyệt hồ sơ cửa hàng và tổ chức (gồm đăng ký đối tác mới), xem giấy tờ bằng liên kết có thời hạn.",
+    },
+    {
+      href: "/admin/market",
+      label: "Quỹ & Suất ăn",
+      icon: Wallet,
+      description: "Duyệt mã suất treo 0đ, quản lý Quỹ Suất treo, đối soát SePay, duyệt rút tiền và cấu hình chợ.",
     },
     {
       href: "/admin/organizations",
@@ -277,6 +299,11 @@ export const PORTAL_NAV: Record<PortalRole, PortalNav> = {
   admin: ADMIN,
   volunteer: VOLUNTEER,
 };
+
+/** Chỉ trả các mục tính năng đang hoạt động (ẩn các mục giữ chỗ P4 "Sắp có" khỏi thanh điều hướng). */
+export function visibleNavItems(role: PortalRole): NavItem[] {
+  return PORTAL_NAV[role].items.filter((item) => !item.phase);
+}
 
 /** Tìm mục nav theo đường dẫn (trang giữ chỗ dùng để lấy tiêu đề, mô tả, giai đoạn). */
 export function findNavItem(role: PortalRole, href: string): NavItem {

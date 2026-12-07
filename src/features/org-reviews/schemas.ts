@@ -112,6 +112,7 @@ export const orgIdSchema = uuid("Mã tổ chức");
 
 export const QUEUE_VIEWS = [
   "submitted",
+  "partner_apps",
   "changes",
   "needs_changes",
   "approved",

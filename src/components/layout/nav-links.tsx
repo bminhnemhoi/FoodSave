@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { SheetClose } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-import { isNavActive, PORTAL_NAV, type NavItem, type PortalRole } from "./nav-config";
+import { isNavActive, PORTAL_NAV, visibleNavItems, type NavItem, type PortalRole } from "./nav-config";
 
 /** Nhãn nhỏ cho mục chưa mở — trung thực, không giả tính năng. */
 export function ComingSoon({ className }: { className?: string }) {
@@ -73,9 +73,10 @@ export function NavList({
 }) {
   const pathname = usePathname();
   const nav = PORTAL_NAV[role];
+  const visible = items ?? visibleNavItems(role);
   return (
     <ul className={cn("flex flex-col gap-1", className)}>
-      {(items ?? nav.items).map((item) => (
+      {visible.map((item) => (
         <li key={item.href}>
           <NavLink
             item={item}

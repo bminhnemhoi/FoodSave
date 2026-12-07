@@ -33,6 +33,7 @@ export function Store({
   org: Market["orgs"][number];
   run: Command;
 }): ReactElement {
+  const [tab, setTab] = useState<"publish" | "manage" | "deliver" | "wallet">("publish");
   const [copy, setCopy] = useState<Meal>(),
     [scan, setScan] = useState(false),
     [token, setToken] = useState(""),
@@ -61,11 +62,60 @@ export function Store({
     if (error) throw Error("Mã không dùng được tại quán hoặc ngoài giờ nhận.");
     setPreview({ ...deliveryPreview.parse(data), code });
   }
+  const todayReadyCount = orders.filter(
+    (o) =>
+      o.status === "ready" &&
+      Boolean(o.starts && o.ends && vietnamDay(o.starts) <= today && vietnamDay(o.ends) >= today),
+  ).length;
+  const walletBalance = ledger.reduce((sum, l) => sum + l.amount, 0);
+
   return (
-    <>
-      <h1>{org.name}</h1>
-      <Link href="/store/settings">Hồ sơ quán và chi nhánh</Link>
-      {!!previousMeals.length && (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-ink">{org.name}</h2>
+          <p className="text-sm text-ink-muted">
+            Quản lý suất ăn cuối ngày, suất treo 0đ, quét QR giao món và ví rút tiền.
+          </p>
+        </div>
+        <Link
+          href="/store/settings"
+          className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-primary hover:bg-muted"
+        >
+          Hồ sơ quán & chi nhánh
+        </Link>
+      </div>
+
+      <div role="tablist" aria-label="Phân mục suất cuối ngày" className="flex flex-wrap gap-2 border-b pb-3">
+        {[
+          { id: "publish" as const, label: "Đăng suất mới" },
+          { id: "manage" as const, label: `Quản lý suất (${meals.length})` },
+          { id: "deliver" as const, label: `Giao suất & QR (${todayReadyCount})` },
+          ...(org.manager
+            ? [{ id: "wallet" as const, label: `Ví & Rút tiền (${money(walletBalance)})` }]
+            : []),
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === item.id}
+            onClick={() => setTab(item.id)}
+            style={
+              tab === item.id
+                ? { background: "#0E5B60", color: "#F9F6EC", borderColor: "#0E5B60" }
+                : { background: "#FFFFFF", color: "#13261E", borderColor: "#D8D2C2" }
+            }
+            className="min-h-10 cursor-pointer rounded-md border px-3.5 py-2 text-sm font-semibold transition-colors"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "publish" && (
+        <div className="space-y-4">
+          {!!previousMeals.length && (
         <label>
           Sao chép suất hôm qua
           <select
@@ -211,7 +261,15 @@ export function Store({
           value={copy ? undefined : vietnamDateTime(now + 7200000)}
         />
       </Form>
-      <h2>Quản lý suất</h2>
+        </div>
+      )}
+
+      {tab === "manage" && (
+        <div className="space-y-3">
+          <h2>Quản lý suất ({meals.length})</h2>
+          {meals.length === 0 && (
+            <p className="text-sm text-ink-muted">Chưa có suất nào được đăng. Chuyển sang mục Đăng suất mới để tạo.</p>
+          )}
       {meals.map((m) => {
         const isExpired = Date.parse(m.ends) <= now;
         const statusLabel = m.closed ? "Đã đóng sớm" : isExpired ? "Đã hết giờ" : "Đang mở";
@@ -261,7 +319,12 @@ export function Store({
           </details>
         );
       })}
-      <h2>Giao suất</h2>
+        </div>
+      )}
+
+      {tab === "deliver" && (
+        <div className="space-y-4">
+          <h2>Giao suất & Quét QR</h2>
       <button onClick={() => setScan(true)}>Quét QR</button>
       {scan && (
         <Scanner
@@ -331,9 +394,12 @@ export function Store({
             ))}
         </section>
       ))}
-      {org.manager && (
-        <>
-          <h2>Ví quán · {money(ledger.reduce((sum, l) => sum + l.amount, 0))}</h2>
+        </div>
+      )}
+
+      {tab === "wallet" && org.manager && (
+        <div className="space-y-4">
+          <h2>Ví quán · {money(walletBalance)}</h2>
           {ledger.map((l) => {
             const o = orders.find((x) => x.id === l.order_id);
             return (
@@ -372,9 +438,9 @@ export function Store({
                 {money(w.amount)} · {payoutStatus(w.status)} · Hạn {time(w.deadline)} {w.reference}
               </p>
             ))}
-        </>
+        </div>
       )}
-    </>
+    </div>
   );
 }
 function RevokeForm({ id, org, run }: { id: string; org: string; run: Command }): ReactElement {
@@ -412,24 +478,72 @@ export function Charity({
   run: Command;
 }): ReactElement {
   const people = s.people.filter((p) => p.org === org);
+  const [charityTab, setCharityTab] = useState<"list" | "add">("list");
+  const supportedCount = people.filter((p) => p.received > 0).length;
+  const activeCount = people.filter(
+    (p) => p.status === "active" && (!p.until || Date.parse(p.until) > now),
+  ).length;
   return (
-    <>
-      <h1>Người được giới thiệu</h1>
-      <p>
-        {people.filter((p) => p.received > 0).length} người đã nhận hỗ trợ ·{" "}
-        <Link href="/charity/volunteers">Quản lý tình nguyện viên</Link>
-      </p>
-      <Form
-        submit="Gửi duyệt"
-        run={(f) => run("refer", { ...values(f), org, confirmed: f.get("confirmed") === "on" })}
-      >
-        <Field name="alias" label="Ký hiệu nhận diện" />
-        <Field name="area" label="Khu vực" />
-        <label>
-          <input required name="confirmed" type="checkbox" />
-          Đã xác nhận tiêu chí hỗ trợ
-        </label>
-      </Form>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-ink">Quản lý người nhận Suất treo 0đ</h2>
+          <p className="text-sm text-ink-muted">
+            <strong>{activeCount}</strong> mã đang hiệu lực · <strong>{supportedCount}</strong> người đã nhận hỗ
+            trợ · thông tin tối thiểu, không thu giấy tờ tùy thân.
+          </p>
+        </div>
+        <Link
+          href="/charity/volunteers"
+          className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-primary hover:bg-muted"
+        >
+          Quản lý tình nguyện viên
+        </Link>
+      </div>
+
+      <div role="tablist" aria-label="Phân mục suất treo tổ chức" className="flex flex-wrap gap-2 border-b pb-3">
+        {[
+          { id: "list" as const, label: `Danh sách & Mã suất treo (${people.length})` },
+          { id: "add" as const, label: "+ Thêm người được giới thiệu" },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={charityTab === item.id}
+            onClick={() => setCharityTab(item.id)}
+            style={
+              charityTab === item.id
+                ? { background: "#0E5B60", color: "#F9F6EC", borderColor: "#0E5B60" }
+                : { background: "#FFFFFF", color: "#13261E", borderColor: "#D8D2C2" }
+            }
+            className="min-h-10 cursor-pointer rounded-md border px-3.5 py-2 text-sm font-semibold transition-colors"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {charityTab === "add" && (
+        <Form
+          title="Thêm người được giới thiệu"
+          submit="Gửi duyệt"
+          run={(f) => run("refer", { ...values(f), org, confirmed: f.get("confirmed") === "on" })}
+        >
+          <Field name="alias" label="Ký hiệu nhận diện (không ghi CCCD)" />
+          <Field name="area" label="Khu vực sinh sống" />
+          <label>
+            <input required name="confirmed" type="checkbox" />
+            Đã xác nhận tiêu chí hỗ trợ
+          </label>
+        </Form>
+      )}
+
+      {charityTab === "list" && (
+        <div className="space-y-3">
+          {people.length === 0 && (
+            <p className="text-sm text-ink-muted">Chưa có hồ sơ người được giới thiệu nào.</p>
+          )}
       {people.map((p) => (
         <section className="referral-card" key={p.id}>
           <h3>
@@ -489,6 +603,8 @@ export function Charity({
           )}
         </section>
       ))}
-    </>
+        </div>
+      )}
+    </div>
   );
 }

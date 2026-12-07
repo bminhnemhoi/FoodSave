@@ -6,14 +6,17 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { LoginForm } from "@/features/auth/components/login-form";
 import { authErrorMessage } from "@/features/auth/errors";
 import { safeNextPath } from "@/features/auth/schemas";
+import { getDefaultHomeForCurrentUser } from "@/server/auth/header-viewer";
 import { getUser } from "@/server/auth/session";
 
 export const metadata: Metadata = { title: "Đăng nhập" };
 
 export default async function LoginPage(props: PageProps<"/login">) {
   const params = await props.searchParams;
-  const next = typeof params.next === "string" ? params.next : undefined;
-  if (await getUser()) redirect(safeNextPath(next));
+  const next = typeof params.next === "string" && params.next.trim() ? params.next : undefined;
+  if (await getUser()) {
+    redirect(next ? safeNextPath(next) : await getDefaultHomeForCurrentUser());
+  }
   const error = typeof params.error === "string" ? authErrorMessage(params.error) : undefined;
 
   return (

@@ -1,12 +1,14 @@
 "use client";
 
-import { Globe, LogIn, Mail, Menu, X } from "lucide-react";
+import { Globe, LayoutDashboard, LogIn, LogOut, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 import { Logo } from "@/components/brand/logo";
-import { MARKET_PATH, MARKET_PROFILE_PATH } from "@/features/market/links";
+import { signOut } from "@/features/auth/actions";
+import { MARKET_PATH, MARKET_SUPPORT_PATH } from "@/features/market/links";
 import { SUPPORT_EMAIL } from "@/lib/contact";
+import type { HeaderViewer } from "@/core/access/resolve-home";
 
 import { useLanding } from "./landing-context";
 import { ScrollProgressBar } from "./motion-primitives";
@@ -17,22 +19,18 @@ import { ScrollProgressBar } from "./motion-primitives";
  * - Bản dịch VI/EN tự nhiên, xúc tích
  * - Logo & chữ FoodSave nổi bật, nút GÓP QUỸ & Ủng hộ Quỹ Suất treo mở modal quyên góp trực tiếp
  */
-export function SiteHeader() {
+export function SiteHeader({ viewer = null }: { viewer?: HeaderViewer | null }) {
   const { lang, setLang, openDonateModal } = useLanding();
   const isVi = lang === "vi";
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const utilityNav = isVi
     ? [
-        { href: MARKET_PATH, label: "TÌM SUẤT CUỐI NGÀY" },
-        { href: MARKET_PROFILE_PATH, label: "NHẬN SUẤT TREO 0Đ" },
         { href: "#tac-dong", label: "THỰC TRẠNG & TÁC ĐỘNG" },
         { href: "#cau-hoi-thuong-gap", label: "HỎI ĐÁP" },
         { href: `mailto:${SUPPORT_EMAIL}`, label: "LIÊN HỆ", external: true },
       ]
     : [
-        { href: MARKET_PATH, label: "FIND EVENING MEALS" },
-        { href: MARKET_PROFILE_PATH, label: "ZERO-COST MEALS" },
         { href: "#tac-dong", label: "REALITY & IMPACT" },
         { href: "#cau-hoi-thuong-gap", label: "FAQ" },
         { href: `mailto:${SUPPORT_EMAIL}`, label: "CONTACT", external: true },
@@ -41,16 +39,16 @@ export function SiteHeader() {
   const mainNav = isVi
     ? [
         { href: MARKET_PATH, lead: "Giải cứu", label: "SUẤT CUỐI NGÀY" },
+        { href: MARKET_SUPPORT_PATH, lead: "Nhận suất", label: "TREO 0Đ" },
         { href: "#cach-hoat-dong", lead: "Cách thức", label: "HOẠT ĐỘNG" },
-        { href: "#tac-dong", lead: "Số liệu &", label: "TÁC ĐỘNG" },
-        { href: "/doi-tac", lead: "Trở thành", label: "ĐỐI TÁC" },
+        { href: "/register?tab=partner", lead: "Trở thành", label: "ĐỐI TÁC" },
         { action: "donate" as const, lead: "Ủng hộ", label: "QUỸ SUẤT TREO" },
       ]
     : [
         { href: MARKET_PATH, lead: "Rescue", label: "EVENING MEALS" },
+        { href: MARKET_SUPPORT_PATH, lead: "Claim", label: "0Đ MEALS" },
         { href: "#cach-hoat-dong", lead: "How it", label: "WORKS" },
-        { href: "#tac-dong", lead: "Data &", label: "IMPACT" },
-        { href: "/doi-tac", lead: "Become a", label: "PARTNER" },
+        { href: "/register?tab=partner", lead: "Become a", label: "PARTNER" },
         { action: "donate" as const, lead: "Support", label: "MEAL FUND" },
       ];
 
@@ -184,15 +182,38 @@ export function SiteHeader() {
               <span>{isVi ? "EN" : "VI"}</span>
             </button>
 
-            <Link
-              prefetch={false}
-              href="/login"
-              aria-label={isVi ? "Đăng nhập" : "Sign in"}
-              className="hidden min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 px-2 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:inline-flex sm:min-h-10 sm:px-3.5 sm:text-[14px]"
-            >
-              <LogIn className="size-4" aria-hidden />
-              <span>{isVi ? "Đăng nhập" : "Sign in"}</span>
-            </Link>
+            {viewer ? (
+              <div className="hidden items-center gap-1 sm:inline-flex">
+                <Link
+                  prefetch={false}
+                  href={viewer.portalHref}
+                  title={viewer.fullName}
+                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 border border-white/25 bg-white/10 px-3 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/20"
+                >
+                  <LayoutDashboard className="size-4 text-[#FFBC38]" aria-hidden />
+                  <span>{viewer.portalLabel}</span>
+                </Link>
+                <form action={signOut}>
+                  <button
+                    type="submit"
+                    aria-label={isVi ? "Đăng xuất" : "Sign out"}
+                    className="inline-flex min-h-10 cursor-pointer items-center justify-center px-2.5 text-[13px] font-semibold text-[#F9F6EC]/85 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <LogOut className="size-4" aria-hidden />
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <Link
+                prefetch={false}
+                href="/login"
+                aria-label={isVi ? "Đăng nhập" : "Sign in"}
+                className="hidden min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 px-2 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:inline-flex sm:min-h-10 sm:px-3.5 sm:text-[14px]"
+              >
+                <LogIn className="size-4" aria-hidden />
+                <span>{isVi ? "Đăng nhập" : "Sign in"}</span>
+              </Link>
+            )}
 
             <button
               type="button"
@@ -264,7 +285,7 @@ export function SiteHeader() {
               )}
               <Link
                 prefetch={false}
-                href={MARKET_PROFILE_PATH}
+                href={MARKET_SUPPORT_PATH}
                 onClick={() => setMobileNavOpen(false)}
                 className="flex min-h-11 items-center justify-between border-b border-white/10 py-2 text-[14px] font-bold text-[#FFBC38]"
               >
@@ -341,7 +362,7 @@ export function SiteFooter() {
             <Link prefetch={false} href={MARKET_PATH} className={linkCls}>
               {isVi ? "Suất cuối ngày" : "Evening Rescue Meals"}
             </Link>
-            <Link prefetch={false} href={MARKET_PROFILE_PATH} className={linkCls}>
+            <Link prefetch={false} href={MARKET_SUPPORT_PATH} className={linkCls}>
               {isVi ? "Nhận suất treo 0đ" : "Claim Zero-Cost Meal"}
             </Link>
             <button
@@ -351,7 +372,7 @@ export function SiteFooter() {
             >
               {isVi ? "Quỹ Suất treo" : "Suspended Meal Fund"}
             </button>
-            <Link prefetch={false} href="/doi-tac" className={linkCls}>
+            <Link prefetch={false} href="/register?tab=partner" className={linkCls}>
               {isVi ? "Đăng ký đối tác" : "Partner Registration"}
             </Link>
           </nav>

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { registerWithEmail, sendPasswordReset } from "@/server/auth/emails";
+import { getDefaultHomeForCurrentUser } from "@/server/auth/header-viewer";
 import { createClient } from "@/server/db/supabase";
 
 import { authErrorMessage } from "./errors";
@@ -34,7 +35,8 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   if (error) {
     return { status: "error", message: authErrorMessage(error.code), values: { email: parsed.data.email } };
   }
-  redirect(safeNextPath(parsed.data.next));
+  const explicitNext = parsed.data.next?.trim();
+  redirect(explicitNext ? safeNextPath(explicitNext) : await getDefaultHomeForCurrentUser());
 }
 
 export async function signUp(_prev: FormState, formData: FormData): Promise<FormState> {

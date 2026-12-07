@@ -96,10 +96,13 @@ export function AppShell({ role, user, orgName, isDemo = false, children }: AppS
               </span>
             ) : null}
           </div>
-          <div className="ml-auto flex shrink-0 items-center gap-1">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
             {!isVolunteer && (
-              <Link className="rounded-md px-2 py-2 text-sm text-primary" href={MARKET_PATH}>
-                Suất ăn
+              <Link
+                className="inline-flex min-h-9 items-center rounded-md border border-border bg-bg px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-muted"
+                href={MARKET_PATH}
+              >
+                Chợ suất cuối ngày
               </Link>
             )}
             <NotificationBell />

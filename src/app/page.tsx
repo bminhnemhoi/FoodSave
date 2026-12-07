@@ -9,6 +9,7 @@ import { LandingProvider } from "@/components/brand/landing/landing-context";
 import { SmoothWheelScroll } from "@/components/brand/landing/motion-primitives";
 import { PublicMarketSection } from "@/components/brand/landing/public-market-section";
 import { SiteFooter, SiteHeader } from "@/components/brand/landing/site-chrome";
+import { getHeaderViewer } from "@/server/auth/header-viewer";
 
 export const metadata: Metadata = {
   title: "FoodSave — Cứu thực phẩm, minh bạch đến từng suất ăn",
@@ -22,14 +23,15 @@ export const metadata: Metadata = {
  * - Cuộn mượt quán tính (SmoothWheelScroll) & số liệu tăng dần từ 0 (CountUpNumber) chuẩn foodbankvietnam.com
  * - Chuyển đổi song ngữ Tiếng Việt / English trực tiếp trên thanh đầu trang
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const viewer = await getHeaderViewer();
   return (
     <LandingProvider>
       <div
         className={`${gfnFont.variable} flex min-h-dvh flex-col bg-[#F9F6EC] font-[family-name:var(--font-gfn)] text-[#13261E] antialiased`}
       >
         <SmoothWheelScroll />
-        <SiteHeader />
+        <SiteHeader viewer={viewer} />
         <main id="noi-dung" className="flex flex-1 flex-col overflow-x-clip">
           <Hero />
           <CommunityApproach />

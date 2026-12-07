@@ -1,45 +1,66 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactElement } from "react";
 import { z } from "zod";
+
 import { SavedMealFrame } from "@/components/brand/saved-meal-frame";
 import styles from "@/components/brand/saved-meal-pages.module.css";
+import { PartnerApplyForm } from "@/features/auth/components/partner-apply-form";
+import { getHeaderViewer } from "@/server/auth/header-viewer";
 import { createClient } from "@/server/db/supabase";
-import { applyPartner, reviewPartner, invitePartner, claimPartner } from "./actions";
+
+import { claimPartner } from "./actions";
+
+const applicationSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  kind: z.enum(["store", "charity"]),
+  email: z.string(),
+  status: z.enum(["pending", "approved", "rejected", "claimed"]),
+  reason: z.string().nullable().optional(),
+});
+
+const STATUS_LABEL: Record<z.infer<typeof applicationSchema>["status"], string> = {
+  pending: "Đang chờ Admin duyệt",
+  approved: "Đã duyệt — sẵn sàng kích hoạt",
+  rejected: "Từ chối",
+  claimed: "Đã kích hoạt quyền đối tác",
+};
+
 export default async function PartnerPage(props: PageProps<"/doi-tac">): Promise<ReactElement> {
-  const db = await createClient(),
-    {
-      data: { user },
-    } = await db.auth.getUser();
-  const { data } = await db.rpc("meal_dashboard");
-  const admin = data && typeof data === "object" && "admin" in data && data.admin === true;
+  const [db, viewer, params] = await Promise.all([
+    createClient(),
+    getHeaderViewer(),
+    props.searchParams,
+  ]);
+  const {
+    data: { user },
+  } = await db.auth.getUser();
   const apps = user ? await db.rpc("meal_applications") : null;
-  const list = z
-    .array(
-      z.object({
-        id: z.string(),
-        name: z.string(),
-        kind: z.string(),
-        email: z.string(),
-        status: z.string(),
-        reason: z.string().nullable(),
-      }),
-    )
-    .parse(apps?.data || []);
-  const { message, kind } = await props.searchParams;
+  const userEmail = user?.email?.toLowerCase() ?? "";
+  // Trang công khai chỉ hiện hồ sơ của CHÍNH người đang đăng nhập; thao tác duyệt Admin nằm tại /admin/reviews.
+  const myApplications = z
+    .array(applicationSchema)
+    .catch([])
+    .parse(apps?.data || [])
+    .filter((a) => userEmail && a.email.toLowerCase() === userEmail);
+
+  const { message, kind } = params;
   const defaultKind = kind === "charity" ? "charity" : "store";
   const charity = defaultKind === "charity";
+
   return (
-    <SavedMealFrame section="partner">
+    <SavedMealFrame section="partner" viewer={viewer}>
       <main id="noi-dung" tabIndex={-1} className={styles.container}>
         <div className={styles.split}>
           <header className={styles.partnerIntro}>
             <h1 className={styles.title}>Đối tác FoodSave</h1>
             <p className={styles.lead}>
               {charity
-                ? "Giới thiệu người cần bữa ăn và cấp mã để họ nhận suất treo tại quán."
+                ? "Giới thiệu người cần bữa ăn và cấp mã để họ nhận suất treo 0đ tại quán, đồng thời kết nối nhận lô thực phẩm từ cửa hàng lân cận."
                 : kind === "store"
-                  ? "Đăng món còn trong ngày và chọn khung giờ khách đến lấy."
-                  : "Quán đăng món còn trong ngày. Tổ chức từ thiện giới thiệu người cần suất treo."}
+                  ? "Đăng món dư cuối ngày giảm 50%, phân bổ suất treo 0đ và quản lý kho lô tặng trên một cổng duy nhất."
+                  : "Quán ăn đăng suất dư cuối ngày & lô tặng. Tổ chức từ thiện kết nối kho tặng và cấp mã suất treo 0đ cho người cần."}
             </p>
             <div className={styles.partnerPhoto}>
               <Image
@@ -52,69 +73,50 @@ export default async function PartnerPage(props: PageProps<"/doi-tac">): Promise
               />
             </div>
           </header>
-          <form className={`${styles.panel} ${styles.form}`} action={applyPartner}>
+
+          <section className={styles.panel}>
             {typeof message === "string" && (
               <p className={styles.status} role="status">
                 {message}
               </p>
             )}
-            <h2>Đăng ký làm đối tác</h2>
-            <label>
-              Loại đối tác
-              <select name="kind" defaultValue={defaultKind}>
-                <option value="store">Quán</option>
-                <option value="charity">Tổ chức từ thiện</option>
-              </select>
-            </label>
-            <label>
-              Tên đơn vị
-              <input required name="name" minLength={2} maxLength={160} />
-            </label>
-            <label>
-              Email nhận tài khoản
-              <input required type="email" name="email" />
-            </label>
-            <button>Gửi hồ sơ để Admin duyệt</button>
-          </form>
-        </div>
-        {list.map((a) => (
-          <section className={`${styles.panel} ${styles.application}`} key={a.id}>
-            <h2>{a.name}</h2>
-            <p>
-              {a.email} ·{" "}
-              {
-                { pending: "Chờ duyệt", approved: "Đã duyệt", rejected: "Từ chối", claimed: "Đã cấp quyền" }[
-                  a.status
-                ]
-              }{" "}
-              {a.reason}
+            <h2 style={{ marginBottom: "14px" }}>Đăng ký làm đối tác</h2>
+            <PartnerApplyForm defaultKind={defaultKind} />
+            <p style={{ marginTop: "14px", fontSize: "13px", color: "#4C5C57" }}>
+              Bạn là người mua hoặc người nhận suất treo?{" "}
+              <Link href="/register" style={{ fontWeight: 700, color: "#0E5B60" }}>
+                Đăng ký tài khoản cá nhân tại đây
+              </Link>
+              .
             </p>
-            {admin && a.status === "pending" && (
-              <form className={styles.form} action={reviewPartner}>
-                <input type="hidden" name="id" value={a.id} />
-                <label>
-                  Lý do khi từ chối
-                  <input name="reason" />
-                </label>
-                <button name="decision" value="approved">
-                  Duyệt đối tác
-                </button>
-                <button className={styles.secondaryButton} name="decision" value="rejected">
-                  Từ chối
-                </button>
-              </form>
-            )}
-            {admin && a.status === "approved" && (
-              <form className={styles.form} action={invitePartner}>
-                <input type="hidden" name="id" value={a.id} />
-                <button>Gửi email cấp tài khoản</button>
-              </form>
-            )}
-            {a.status === "approved" && user?.email?.toLowerCase() === a.email.toLowerCase() && (
+          </section>
+        </div>
+
+        {myApplications.map((a) => (
+          <section className={`${styles.panel} ${styles.application}`} key={a.id}>
+            <h2>
+              {a.name} ({a.kind === "store" ? "Quán ăn" : "Tổ chức từ thiện"})
+            </h2>
+            <p>
+              {a.email} · <strong>{STATUS_LABEL[a.status]}</strong>
+              {a.reason ? ` — ${a.reason}` : ""}
+            </p>
+            {a.status === "approved" && (
               <form className={styles.form} action={claimPartner}>
                 <input type="hidden" name="id" value={a.id} />
-                <button>Kích hoạt quyền đối tác</button>
+                <input type="hidden" name="kind" value={a.kind} />
+                <button>Kích hoạt quyền đối tác & vào cổng quản lý</button>
               </form>
+            )}
+            {a.status === "claimed" && (
+              <p style={{ marginTop: "10px" }}>
+                <Link
+                  href={a.kind === "store" ? "/store/meals" : "/charity/beneficiaries"}
+                  style={{ fontWeight: 700, color: "#0E5B60" }}
+                >
+                  Mở cổng {a.kind === "store" ? "Cửa hàng" : "Tổ chức"} →
+                </Link>
+              </p>
             )}
           </section>
         ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { LogIn, LogOut, Mail, Menu } from "lucide-react";
+import { LayoutDashboard, LogIn, LogOut, Mail, Menu } from "lucide-react";
 import Link from "next/link";
 import type { ReactElement, ReactNode } from "react";
 
@@ -9,8 +9,10 @@ import { DonateModal } from "@/components/brand/landing/donate-modal";
 import { LandingProvider, useLanding } from "@/components/brand/landing/landing-context";
 import { ScrollProgressBar } from "@/components/brand/landing/motion-primitives";
 import { Logo } from "@/components/brand/logo";
-import { MARKET_LOGIN, MARKET_PATH, MARKET_PROFILE_PATH } from "@/features/market/links";
+import { signOut } from "@/features/auth/actions";
+import { MARKET_LOGIN, MARKET_PATH, MARKET_SUPPORT_PATH } from "@/features/market/links";
 import { SUPPORT_EMAIL } from "@/lib/contact";
+import type { HeaderViewer } from "@/core/access/resolve-home";
 
 import styles from "./saved-meal-frame.module.css";
 
@@ -19,6 +21,7 @@ export type SavedMealSection = "market" | "support" | "partner" | "legal";
 type SavedMealFrameProps = {
   children: ReactNode;
   section?: SavedMealSection;
+  viewer?: HeaderViewer | null;
   onSignOut?: () => Promise<void>;
   /** Chuyển tab tức thì khi đang ở trên /suat-cuoi-ngay. */
   onSelectSection?: (target: "market" | "support" | "fund") => void;
@@ -27,6 +30,7 @@ type SavedMealFrameProps = {
 function SavedMealFrameInner({
   children,
   section,
+  viewer,
   onSignOut,
   onSelectSection,
 }: SavedMealFrameProps): ReactElement {
@@ -34,8 +38,6 @@ function SavedMealFrameInner({
 
   const utilityNav = [
     { href: "/", label: "TRANG CHỦ" },
-    { href: MARKET_PATH, label: "TÌM SUẤT CUỐI NGÀY" },
-    { href: MARKET_PROFILE_PATH, label: "NHẬN SUẤT TREO 0Đ" },
     { href: "/#tac-dong", label: "THỰC TRẠNG & TÁC ĐỘNG" },
     { href: "/#cau-hoi-thuong-gap", label: "HỎI ĐÁP" },
     { href: `mailto:${SUPPORT_EMAIL}`, label: "LIÊN HỆ", external: true },
@@ -57,14 +59,14 @@ function SavedMealFrameInner({
       sectionTarget: "market",
     },
     {
-      href: MARKET_PROFILE_PATH,
+      href: MARKET_SUPPORT_PATH,
       lead: "Nhận suất",
       label: "TREO 0Đ",
       current: section === "support",
       sectionTarget: "support",
     },
     { href: "/#cach-hoat-dong", lead: "Cách thức", label: "HOẠT ĐỘNG" },
-    { href: "/doi-tac", lead: "Trở thành", label: "ĐỐI TÁC", current: section === "partner" },
+    { href: "/register?tab=partner", lead: "Trở thành", label: "ĐỐI TÁC", current: section === "partner" },
     { action: "donate", lead: "Ủng hộ", label: "QUỸ SUẤT TREO" },
   ];
 
@@ -195,6 +197,18 @@ function SavedMealFrameInner({
             </nav>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+              {viewer?.workspaceShortcut ? (
+                <Link
+                  prefetch={false}
+                  href={viewer.workspaceShortcut.href}
+                  title={viewer.fullName}
+                  className="hidden min-h-10 shrink-0 items-center gap-1.5 border border-white/25 bg-white/10 px-3 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/20 md:inline-flex"
+                >
+                  <LayoutDashboard className="size-4 text-[#FFBC38]" aria-hidden />
+                  <span>{viewer.portalLabel}</span>
+                </Link>
+              ) : null}
+
               {onSignOut ? (
                 <button
                   type="button"
@@ -204,6 +218,16 @@ function SavedMealFrameInner({
                   <LogOut className="size-4" aria-hidden />
                   <span className="hidden sm:inline">Đăng xuất</span>
                 </button>
+              ) : viewer ? (
+                <form action={signOut}>
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 px-2 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:min-h-10 sm:px-3.5 sm:text-[14px]"
+                  >
+                    <LogOut className="size-4" aria-hidden />
+                    <span className="hidden sm:inline">Đăng xuất</span>
+                  </button>
+                </form>
               ) : (
                 <Link
                   prefetch={false}
@@ -323,7 +347,7 @@ function SavedMealFrameInner({
               </Link>
               <Link
                 prefetch={false}
-                href={MARKET_PROFILE_PATH}
+                href={MARKET_SUPPORT_PATH}
                 className="py-1 text-[15px] text-[#F9F6EC]/80 hover:text-[#FFBC38]"
               >
                 Nhận suất treo 0đ
@@ -337,7 +361,7 @@ function SavedMealFrameInner({
               </button>
               <Link
                 prefetch={false}
-                href="/doi-tac"
+                href="/register?tab=partner"
                 className="py-1 text-[15px] text-[#F9F6EC]/80 hover:text-[#FFBC38]"
               >
                 Đăng ký đối tác

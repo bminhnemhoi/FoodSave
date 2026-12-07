@@ -7,6 +7,7 @@ import styles from "@/components/brand/saved-meal-pages.module.css";
 import { MarketApp } from "@/features/market/app";
 import { MARKET_ADMIN_PATH, MARKET_PATH } from "@/features/market/links";
 import { dashboard, type Market } from "@/features/market/types";
+import { getHeaderViewer } from "@/server/auth/header-viewer";
 import { createClient } from "@/server/db/supabase";
 
 import "@/features/meal-demo/meals.css";
@@ -33,13 +34,21 @@ async function loadMarket(): Promise<{ initial: Market; serverNow: number } | nu
 export default async function MarketPage({
   searchParams,
 }: PageProps<"/suat-cuoi-ngay">): Promise<ReactElement> {
-  const [{ muc, mon, chon }, market] = await Promise.all([searchParams, loadMarket()]);
-  if (muc === "quan-tri" && market?.initial.admin_mfa_required) {
-    redirect(`/admin/mfa?next=${encodeURIComponent(MARKET_ADMIN_PATH)}`);
+  const [{ muc, mon, chon }, market, viewer] = await Promise.all([
+    searchParams,
+    loadMarket(),
+    getHeaderViewer(),
+  ]);
+  if (muc === "quan-tri") {
+    redirect(
+      market?.initial.admin_mfa_required
+        ? `/admin/mfa?next=${encodeURIComponent(MARKET_ADMIN_PATH)}`
+        : MARKET_ADMIN_PATH,
+    );
   }
   const initialView =
-    muc === "quan-tri" && market?.initial.admin
-      ? "Admin"
+    muc === "suat-treo"
+      ? "Suất treo 0đ"
       : muc === "ho-so"
         ? "Hồ sơ"
         : muc === "quy"
@@ -50,7 +59,7 @@ export default async function MarketPage({
 
   if (!market) {
     return (
-      <SavedMealFrame section="market">
+      <SavedMealFrame section="market" viewer={viewer}>
         <main id="noi-dung" tabIndex={-1} className={styles.container}>
           <section className={styles.panel} id={muc === "quy" ? "quy-suat-treo" : undefined}>
             <h1 className={styles.title}>{muc === "quy" ? "Quỹ Suất treo" : "Suất cuối ngày"}</h1>
@@ -62,7 +71,9 @@ export default async function MarketPage({
               action={muc === "quy" ? MARKET_PATH + "#quy-suat-treo" : MARKET_PATH}
               method="get"
             >
-              {(muc === "quy" || muc === "ho-so") && <input type="hidden" name="muc" value={muc} />}
+              {(muc === "quy" || muc === "ho-so" || muc === "suat-treo") && (
+                <input type="hidden" name="muc" value={muc} />
+              )}
               <button type="submit">Tải lại trang</button>
             </form>
           </section>
@@ -75,6 +86,7 @@ export default async function MarketPage({
     <MarketApp
       key={`${initialView ?? ""}-${initialMealId ?? ""}`}
       {...market}
+      viewer={viewer}
       initialView={initialView}
       initialMealId={initialMealId}
       autoBuyerMode={autoBuyerMode}

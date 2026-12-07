@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-import { isNavActive, PORTAL_NAV, type NavItem, type PortalRole } from "./nav-config";
+import { isNavActive, PORTAL_NAV, visibleNavItems, type NavItem, type PortalRole } from "./nav-config";
 import { NavList } from "./nav-links";
 
 const TAB_CLASS =
@@ -41,10 +41,11 @@ export function BottomTabs({ role, alwaysVisible = false }: { role: PortalRole; 
   const nav = PORTAL_NAV[role];
   if (nav.mobileTabs.length === 0) return null;
 
+  const activeItems = visibleNavItems(role);
   const tabs = nav.mobileTabs
-    .map((href) => nav.items.find((i) => i.href === href))
+    .map((href) => activeItems.find((i) => i.href === href))
     .filter((i): i is NavItem => !!i);
-  const rest = nav.items.filter((i) => !nav.mobileTabs.includes(i.href));
+  const rest = activeItems.filter((i) => !nav.mobileTabs.includes(i.href));
   // Trang đầu cổng mở bằng logo trên topbar ⇒ không tô "Thêm" khi đang ở trang đầu
   const restActive = rest.some((i) => i.href !== nav.home && isNavActive(i, pathname, nav.home));
   const columns = tabs.length + (rest.length > 0 ? 1 : 0);

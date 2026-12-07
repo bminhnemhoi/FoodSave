@@ -91,6 +91,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
   const [step, setStep] = useState<Step>("amount");
   const [submitting, setSubmitting] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [serverPayref, setServerPayref] = useState<string | null>(null);
 
   // Card / e-wallet form state
   const [cardMethod, setCardMethod] = useState<"card" | "momo">("card");
@@ -118,9 +119,10 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
   const mealsSponsored = Math.max(1, Math.floor(amount / MEAL_UNIT_COST));
 
   const referenceCode = useMemo(() => {
+    if (serverPayref) return serverPayref;
     const suffix = String((amount % 8999) + 1000);
     return `FSQUY${suffix}`;
-  }, [amount]);
+  }, [amount, serverPayref]);
 
   const vietQrUrl = useMemo(() => {
     const bank = process.env.NEXT_PUBLIC_SEPAY_BANK || "MB";
@@ -136,6 +138,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
   const handleSelectPreset = (val: number) => {
     setAmount(val);
     setAmountInput(formatFullVnd(val, lang));
+    setServerPayref(null);
     setFormError(null);
   };
 
@@ -144,11 +147,13 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
     if (!digits) {
       setAmount(0);
       setAmountInput("");
+      setServerPayref(null);
       return;
     }
     const parsed = Math.min(500_000_000, parseInt(digits, 10));
     setAmount(parsed);
     setAmountInput(formatFullVnd(parsed, lang));
+    setServerPayref(null);
     setFormError(null);
   };
 
@@ -162,16 +167,34 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
     }
   };
 
-  const proceedToStep = (next: "vietqr" | "card") => {
+  const proceedToStep = async (next: "vietqr" | "card") => {
     if (amount < 10_000) {
       setFormError(isVi ? "Số tiền đóng góp tối thiểu là 10.000 đ." : "Minimum donation amount is ₫10,000.");
       return;
     }
     setFormError(null);
+    if (next === "vietqr" && !serverPayref) {
+      setSubmitting(true);
+      try {
+        const res = await fetch("/api/market/donate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount, confirm: false }),
+        });
+        const payload = (await res.json().catch(() => null)) as { payref?: string; error?: string } | null;
+        if (res.ok && payload?.payref) {
+          setServerPayref(payload.payref);
+        }
+      } catch {
+        // Giữ trải nghiệm mượt nếu ngoại tuyến tạm thời
+      } finally {
+        setSubmitting(false);
+      }
+    }
     setStep(next);
   };
 
-  const handleCompletePayment = (e?: React.FormEvent) => {
+  const handleCompletePayment = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (step === "card") {
       if (cardMethod === "card") {
@@ -193,10 +216,34 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
     }
     setFormError(null);
     setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const res = await fetch("/api/market/donate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount,
+          ...(serverPayref ? { payref: serverPayref } : {}),
+          confirm: true,
+        }),
+      });
+      const payload = (await res.json().catch(() => null)) as { payref?: string; error?: string } | null;
+      if (!res.ok) {
+        setFormError(
+          payload?.error ??
+            (isVi ? "Chưa ghi nhận được khoản góp quỹ. Vui lòng thử lại." : "Unable to record donation."),
+        );
+        return;
+      }
+      if (payload?.payref) setServerPayref(payload.payref);
+      window.dispatchEvent(new Event("foodsave:fund-updated"));
       setStep("success");
-    }, 1100);
+    } catch {
+      setFormError(
+        isVi ? "Không thể kết nối máy chủ. Vui lòng kiểm tra mạng và thử lại." : "Network error. Please retry.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const bankName = process.env.NEXT_PUBLIC_SEPAY_BANK || "MB Bank";

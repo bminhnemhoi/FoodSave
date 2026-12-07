@@ -16,10 +16,14 @@ const paymentLabels: Record<Market["payments"][number]["resolution"], string> = 
 };
 
 export function Admin({ s, run, now }: { s: Market; run: Command; now: number }): ReactElement {
+  const [adminTab, setAdminTab] = useState<"referrals" | "fund" | "orders" | "payouts" | "config">("fund");
   const [month, setMonth] = useState(() => vietnamDay(now).slice(0, 7));
   const fund = s.ledger.filter((l) => !l.org && vietnamDay(l.at).startsWith(month));
   const served = fund.filter((l) => l.kind === "support").length;
   const [exceptionsOnly, setExceptionsOnly] = useState(true);
+  const pendingPeople = s.people.filter((p) => p.status === "pending");
+  const pendingPayouts = s.payouts.filter((w) => w.status === "pending");
+  const exceptionPayments = s.payments.filter((t) => !["matched", "refunded"].includes(t.resolution));
   function download(): void {
     const csv = [
       ["Ngày", "Loại", "Số tiền (VND)", "Mã đơn", "Suất đã giao"],
@@ -36,12 +40,56 @@ export function Admin({ s, run, now }: { s: Market; run: Command; now: number })
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <>
-      <h1>Quản trị FoodSave</h1>
-      <Link href="/doi-tac">Duyệt đối tác</Link>
-      <h2>Hồ sơ giới thiệu</h2>
-      {s.people
-        .filter((p) => p.status === "pending")
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-ink">Điều hành Chợ Suất cuối ngày & Quỹ Suất treo</h2>
+          <p className="text-sm text-ink-muted">
+            Số dư Quỹ hiện tại: <strong className="text-ink">{money(s.fund)}</strong> ·{" "}
+            {pendingPeople.length} hồ sơ chờ cấp mã · {pendingPayouts.length} yêu cầu rút tiền chờ xử lý.
+          </p>
+        </div>
+        <Link
+          href="/admin/reviews?view=partner_apps"
+          className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-primary hover:bg-muted"
+        >
+          Duyệt đăng ký đối tác →
+        </Link>
+      </div>
+
+      <div role="tablist" aria-label="Phân mục quản trị chợ" className="flex flex-wrap gap-2 border-b pb-3">
+        {[
+          { id: "fund" as const, label: `Quỹ Suất treo (${money(s.fund)})` },
+          { id: "referrals" as const, label: `Duyệt mã hỗ trợ (${pendingPeople.length})` },
+          { id: "orders" as const, label: `Đơn & SePay (${exceptionPayments.length} cần xử lý)` },
+          { id: "payouts" as const, label: `Rút tiền quán (${pendingPayouts.length})` },
+          { id: "config" as const, label: "Cấu hình & Nhật ký" },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={adminTab === item.id}
+            onClick={() => setAdminTab(item.id)}
+            style={
+              adminTab === item.id
+                ? { background: "#0E5B60", color: "#F9F6EC", borderColor: "#0E5B60" }
+                : { background: "#FFFFFF", color: "#13261E", borderColor: "#D8D2C2" }
+            }
+            className="min-h-10 cursor-pointer rounded-md border px-3.5 py-2 text-sm font-semibold transition-colors"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {adminTab === "referrals" && (
+        <div className="space-y-3">
+          <h2>Hồ sơ giới thiệu chờ duyệt ({pendingPeople.length})</h2>
+          {pendingPeople.length === 0 && (
+            <p className="text-sm text-ink-muted">Không có hồ sơ giới thiệu nào đang chờ duyệt.</p>
+          )}
+      {pendingPeople
         .map((p) => (
           <section key={p.id}>
             <h3>
@@ -53,6 +101,11 @@ export function Admin({ s, run, now }: { s: Market; run: Command; now: number })
             </Form>
           </section>
         ))}
+        </div>
+      )}
+
+      {adminTab === "fund" && (
+        <div className="space-y-4">
       <h2>Quỹ Suất treo · {money(s.fund)}</h2>
       <label>
         Tháng báo cáo
@@ -79,6 +132,11 @@ export function Admin({ s, run, now }: { s: Market; run: Command; now: number })
           ))}
         </details>
       )}
+        </div>
+      )}
+
+      {adminTab === "orders" && (
+        <div className="space-y-4">
       <h2>Đơn và đối soát</h2>
       {s.orders.map((o) => (
         <details key={o.id}>
@@ -153,7 +211,15 @@ export function Admin({ s, run, now }: { s: Market; run: Command; now: number })
             )}
           </section>
         ))}
-      <h2>Yêu cầu rút tiền</h2>
+        </div>
+      )}
+
+      {adminTab === "payouts" && (
+        <div className="space-y-3">
+      <h2>Yêu cầu rút tiền ({s.payouts.length})</h2>
+      {s.payouts.length === 0 && (
+        <p className="text-sm text-ink-muted">Chưa có yêu cầu rút tiền nào.</p>
+      )}
       {s.payouts.map((w) => (
         <section key={w.id}>
           {money(w.amount)} · {payoutStatus(w.status)} · Hạn {time(w.deadline)}
@@ -199,6 +265,11 @@ export function Admin({ s, run, now }: { s: Market; run: Command; now: number })
           )}
         </section>
       ))}
+        </div>
+      )}
+
+      {adminTab === "config" && (
+        <div className="space-y-4">
       <Form
         title="Cấu hình hệ thống"
         submit="Lưu cấu hình"
@@ -223,14 +294,16 @@ export function Admin({ s, run, now }: { s: Market; run: Command; now: number })
           />
         ))}
       </Form>
-      <details>
-        <summary>Nhật ký thao tác</summary>
+      <details open>
+        <summary>Nhật ký thao tác chợ ({s.audit.length})</summary>
         {s.audit.map((a) => (
           <p key={a.id}>
             {time(a.at)} · {a.actor ?? "Hệ thống"} · {a.action} · {a.target}
           </p>
         ))}
       </details>
-    </>
+        </div>
+      )}
+    </div>
   );
 }

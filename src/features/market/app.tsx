@@ -13,7 +13,14 @@ import styles from "@/components/brand/saved-meal-pages.module.css";
 import { Admin } from "./admin";
 import { Charity, Store } from "./partners";
 import { Form, Field, values } from "./forms";
-import { MARKET_ADMIN_PATH, MARKET_LOGIN, MARKET_PROFILE_PATH, MARKET_PROFILE_LOGIN } from "./links";
+import {
+  MARKET_ADMIN_PATH,
+  MARKET_LOGIN,
+  MARKET_PROFILE_LOGIN,
+  MARKET_PROFILE_PATH,
+  MARKET_SUPPORT_PATH,
+} from "./links";
+import type { HeaderViewer } from "@/core/access/resolve-home";
 import {
   dashboard,
   inbox,
@@ -170,13 +177,15 @@ function Checkout({
 export function MarketApp({
   initial,
   serverNow,
+  viewer,
   initialView,
   initialMealId,
   autoBuyerMode,
 }: {
   initial: Market;
   serverNow: number;
-  initialView?: "Hồ sơ" | "Khám phá" | "Admin";
+  viewer?: HeaderViewer | null;
+  initialView?: "Hồ sơ" | "Khám phá" | "Suất treo 0đ" | "Admin";
   initialMealId?: string;
   autoBuyerMode?: boolean;
 }): ReactElement {
@@ -257,7 +266,12 @@ export function MarketApp({
       if (!document.hidden) void refresh().catch(() => notify("Kết nối gián đoạn, đang thử lại."));
     }, 5000);
     const clock = setInterval(() => tick(Date.now()), 1000);
+    const onFundUpdated = () => {
+      void refresh().catch(() => {});
+    };
+    window.addEventListener("foodsave:fund-updated", onFundUpdated);
     return () => {
+      window.removeEventListener("foodsave:fund-updated", onFundUpdated);
       clearInterval(poll);
       clearInterval(clock);
     };
@@ -358,11 +372,15 @@ export function MarketApp({
     setPrevInitialView(initialView);
     if (initialView) go(initialView);
   }
+  const supportMealsOpen = s.meals.filter(
+    (m) => !m.closed && Date.parse(m.ends) > now && m.aid > 0 && vietnamDay(m.starts) <= today,
+  );
   function handleHeaderSection(target: "market" | "support" | "fund"): void {
     if (target === "support") {
-      tab("Hồ sơ");
+      tab("Suất treo 0đ");
       if (typeof window !== "undefined") {
-        window.history.replaceState(null, "", MARKET_PROFILE_PATH);
+        window.history.replaceState(null, "", MARKET_SUPPORT_PATH);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       return;
     }
@@ -381,7 +399,8 @@ export function MarketApp({
   }
   return (
     <SavedMealFrame
-      section={view === "Hồ sơ" ? "support" : "market"}
+      section={view === "Suất treo 0đ" ? "support" : "market"}
+      viewer={viewer}
       onSelectSection={handleHeaderSection}
       onSignOut={
         s.uid
@@ -396,11 +415,10 @@ export function MarketApp({
         <nav className={styles.marketTabs} aria-label="Điều hướng chợ suất ăn">
           {[
             "Khám phá",
+            "Suất treo 0đ",
             "Đơn của tôi",
             "Hồ sơ",
             ...(s.uid ? ["Thông báo"] : []),
-            ...(org ? ["Đối tác"] : []),
-            ...(s.admin ? ["Admin"] : []),
           ].map((v) => (
             <button key={v} aria-current={view === v ? "page" : undefined} onClick={() => tab(v)}>
               {v}
@@ -411,7 +429,24 @@ export function MarketApp({
               )}
             </button>
           ))}
-          {s.admin_mfa_required && <Link href={MARKET_ADMIN_PATH}>Xác thực để quản trị</Link>}
+          {viewer?.workspaceShortcut ? (
+            <Link
+              href={viewer.workspaceShortcut.href}
+              style={{
+                marginLeft: "auto",
+                background: "#0E5B60",
+                color: "#F9F6EC",
+                borderColor: "#0E5B60",
+                fontWeight: 700,
+              }}
+            >
+              {viewer.workspaceShortcut.label} →
+            </Link>
+          ) : s.admin_mfa_required ? (
+            <Link href={MARKET_ADMIN_PATH} style={{ marginLeft: "auto" }}>
+              Xác thực để quản trị →
+            </Link>
+          ) : null}
         </nav>
         {msg && (
           <p role="status" className="feedback">
@@ -507,163 +542,6 @@ export function MarketApp({
               ))}
             </div>
             {!list.length && <p className={styles.empty}>Chưa có suất phù hợp đang mở.</p>}
-            {meal && (
-              <dialog
-                ref={detailDialog}
-                className="sheet"
-                aria-label="Chi tiết suất ăn"
-                onClick={(e) => {
-                  if (e.target === detailDialog.current) select("");
-                }}
-                onClose={() => select("")}
-              >
-                <div className={styles.sheetHero}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={mealPhotoUrl(meal.photo)} alt={meal.name} />
-                  <span className={styles.sheetBadge}>
-                    {support
-                      ? "Suất treo 0đ"
-                      : meal.original > 0
-                        ? `-${Math.round((1 - meal.price / meal.original) * 100)}%`
-                        : "Suất cuối ngày"}
-                  </span>
-                  <button
-                    type="button"
-                    className={styles.sheetCloseBtn}
-                    aria-label="Đóng chi tiết suất ăn"
-                    onClick={() => select("")}
-                  >
-                    <X size={20} aria-hidden />
-                  </button>
-                </div>
-
-                <div className={styles.sheetBody}>
-                  <div>
-                    <p className={styles.sheetShop}>
-                      {meal.shop}
-                      {Number.isFinite(dist(meal)) && ` · ${dist(meal).toFixed(1)} km`}
-                    </p>
-                    <h2>{meal.name}</h2>
-                  </div>
-
-                  <div className={styles.sheetPriceRow}>
-                    <span className={styles.sheetPrice}>{money(support ? 0 : meal.price)}</span>
-                    {!support && <del className={styles.sheetOriginal}>{money(meal.original)}</del>}
-                    <span className={styles.sheetStockPill}>
-                      Còn {support ? meal.aid : meal.stock - meal.aid} suất
-                    </span>
-                  </div>
-
-                  {meal.description && (
-                    <p style={{ margin: 0, color: "#2D3A35", lineHeight: 1.6 }}>{meal.description}</p>
-                  )}
-
-                  <div className={styles.sheetMetaRow}>
-                    <Clock size={17} aria-hidden />
-                    <span>
-                      <strong>Khung giờ nhận:</strong> {formatPickupWindow(meal.starts, meal.ends, now)}
-                    </span>
-                  </div>
-
-                  <div className={styles.sheetMetaRow}>
-                    <MapPin size={17} aria-hidden />
-                    <span>
-                      <strong>Địa chỉ quán:</strong> {meal.address}
-                    </span>
-                  </div>
-
-                  {meal.allergy && (
-                    <div className={styles.sheetAllergy}>
-                      <AlertTriangle size={17} aria-hidden />
-                      <span>
-                        <strong>Lưu ý dị ứng:</strong> {meal.allergy}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className={styles.sheetActions}>
-                    <a
-                      className={styles.sheetSecondaryCta}
-                      href={
-                        "https://www.google.com/maps/dir/?api=1&destination=" +
-                        encodeURIComponent(
-                          meal.lat !== null && meal.lng !== null ? meal.lat + "," + meal.lng : meal.address,
-                        )
-                      }
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Navigation size={15} aria-hidden />
-                      Chỉ đường
-                    </a>
-
-                    {!s.uid && (
-                      <Link
-                        className={styles.sheetPrimaryCta}
-                        href={`/login?next=${encodeURIComponent(`/suat-cuoi-ngay?mon=${meal.id}`)}`}
-                      >
-                        Đăng nhập để đặt suất
-                      </Link>
-                    )}
-
-                    {s.uid && (!s.profile?.mode || (s.profile.mode === "support" && !support)) && (
-                      <button type="button" className={styles.sheetPrimaryCta} onClick={() => tab("Hồ sơ")}>
-                        Chọn chế độ trong Hồ sơ
-                      </button>
-                    )}
-
-                    {s.uid && support && hasSupportToday && (
-                      <button
-                        type="button"
-                        className={styles.sheetPrimaryCta}
-                        onClick={() => {
-                          tab("Đơn của tôi");
-                          setHist(false);
-                        }}
-                      >
-                        Xem suất treo của tôi
-                      </button>
-                    )}
-                  </div>
-
-                  {s.uid &&
-                    s.profile?.mode &&
-                    !(s.profile.mode === "support" && !support) &&
-                    !(support && hasSupportToday) &&
-                    (!support && (!bank || !account) ? (
-                      <p style={{ margin: 0, color: "#5A6A64", fontSize: "0.9rem" }}>
-                        Thanh toán chuyển khoản tạm thời chưa khả dụng.
-                      </p>
-                    ) : (
-                      <Checkout
-                        key={meal.id}
-                        meal={meal}
-                        support={support}
-                        onOrder={async (qty, gift) => {
-                          if (
-                            await run("order", {
-                              id: meal.id,
-                              qty,
-                              gift,
-                              price: meal.price,
-                              support: Boolean(support),
-                            })
-                          ) {
-                            tab("Đơn của tôi");
-                            setHist(false);
-                          }
-                        }}
-                      />
-                    ))}
-
-                  {msg && (
-                    <p role="status" className="feedback" style={{ margin: 0 }}>
-                      {msg}
-                    </p>
-                  )}
-                </div>
-              </dialog>
-            )}
             <section id="quy-suat-treo" className={styles.marketFund}>
               <h2>Quỹ Suất treo 0đ</h2>
               <p>
@@ -703,17 +581,94 @@ export function MarketApp({
                 nhân người nhận.
               </details>
               <details>
-                <summary>Quán hoặc tổ chức từ thiện đăng ký làm đối tác thế nào?</summary>Gửi hồ sơ tại trang{" "}
-                <Link href="/doi-tac">Đối tác</Link>. Admin sẽ xét duyệt và gửi liên kết cấp tài khoản qua
-                email.
+                <summary>Quán hoặc tổ chức từ thiện đăng ký làm đối tác thế nào?</summary>Gửi hồ sơ tại mục{" "}
+                <Link href="/register?tab=partner">Đăng ký đối tác</Link>. Admin sẽ xét duyệt và gửi liên kết
+                cấp tài khoản qua email.
               </details>
             </section>
             <nav aria-label="Liên kết chợ suất ăn" className={styles.marketLinks}>
-              <Link href="/doi-tac">Đăng ký đối tác</Link>
+              <Link href="/register?tab=partner">Đăng ký đối tác</Link>
               <Link href="/terms">Điều khoản sử dụng</Link>
               <Link href="/privacy">Chính sách bảo mật</Link>
-              {process.env.NEXT_PUBLIC_APP_ENV === "local" && <Link href="/demo">Demo chuyển vai</Link>}
             </nav>
+          </>
+        )}
+        {view === "Suất treo 0đ" && (
+          <>
+            <div className={styles.marketIntro} data-support="true">
+              <div>
+                <h1>Suất treo 0đ hôm nay</h1>
+                <p>
+                  {support
+                    ? hasSupportToday
+                      ? "Hôm nay bạn đã nhận 1 suất treo. Hẹn gặp bạn vào ngày mai."
+                      : "Mã hỗ trợ của bạn đang hiệu lực — chọn quán bên dưới để nhận 1 suất 0đ hôm nay."
+                    : "Người được tổ chức từ thiện giới thiệu và cấp mã cá nhân (hiệu lực 3 tháng, tối đa 1 suất/ngày) có thể nhận suất ăn 0đ ẩn danh tại quán."}
+                </p>
+              </div>
+              <div className={styles.marketPhoto}>
+                <Image src="/foodsave-mot-suat/nhan-suat.webp" alt="" fill sizes="(max-width: 550px) 1px, 360px" />
+              </div>
+            </div>
+
+            {!support && (
+              <section>
+                <h2>Kích hoạt mã suất treo cá nhân</h2>
+                {s.uid ? (
+                  <Form
+                    submit="Kích hoạt chế độ nhận suất 0đ"
+                    run={async (f) => {
+                      const ok = await run("activate", values(f));
+                      if (ok) notify("Đã kích hoạt chế độ nhận suất treo 0đ!");
+                      return ok;
+                    }}
+                  >
+                    <Field name="code" label="Nhập mã do Tổ chức từ thiện cấp" />
+                  </Form>
+                ) : (
+                  <p>
+                    Bạn đã được tổ chức từ thiện cấp mã?{" "}
+                    <Link href={MARKET_PROFILE_LOGIN} style={{ fontWeight: 700, color: "#0E5B60" }}>
+                      Đăng nhập
+                    </Link>{" "}
+                    hoặc{" "}
+                    <Link href="/register" style={{ fontWeight: 700, color: "#0E5B60" }}>
+                      tạo tài khoản cá nhân
+                    </Link>{" "}
+                    để nhập mã và nhận suất 0đ.
+                  </p>
+                )}
+              </section>
+            )}
+
+            <section>
+              <h2>Quán đang có suất treo 0đ ({availableSupport} suất)</h2>
+              <div className="meal-grid">
+                {supportMealsOpen.map((m) => (
+                  <article key={m.id}>
+                    <Image unoptimized src={mealPhotoUrl(m.photo)} alt={m.name} width={640} height={360} />
+                    <div>
+                      <small>{m.shop}</small>
+                      <h2>{m.name}</h2>
+                      <strong>0 đ</strong>
+                      <p>
+                        Còn {m.aid} suất treo · {formatPickupWindow(m.starts, m.ends, now)}
+                      </p>
+                      {support ? (
+                        <button onClick={() => select(m.id)}>Xem & nhận 0đ</button>
+                      ) : (
+                        <button type="button" onClick={() => tab("Hồ sơ")}>
+                          Nhập mã để nhận
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+              {supportMealsOpen.length === 0 && (
+                <p className={styles.empty}>Hiện chưa có quán mở suất treo mới trong khung giờ này.</p>
+              )}
+            </section>
           </>
         )}
         {view === "Thông báo" && (
@@ -960,6 +915,163 @@ export function MarketApp({
           </>
         )}
         {view === "Admin" && s.admin && <Admin s={s} run={run} now={now} />}
+        {meal && (
+          <dialog
+            ref={detailDialog}
+            className="sheet"
+            aria-label="Chi tiết suất ăn"
+            onClick={(e) => {
+              if (e.target === detailDialog.current) select("");
+            }}
+            onClose={() => select("")}
+          >
+            <div className={styles.sheetHero}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={mealPhotoUrl(meal.photo)} alt={meal.name} />
+              <span className={styles.sheetBadge}>
+                {support
+                  ? "Suất treo 0đ"
+                  : meal.original > 0
+                    ? `-${Math.round((1 - meal.price / meal.original) * 100)}%`
+                    : "Suất cuối ngày"}
+              </span>
+              <button
+                type="button"
+                className={styles.sheetCloseBtn}
+                aria-label="Đóng chi tiết suất ăn"
+                onClick={() => select("")}
+              >
+                <X size={20} aria-hidden />
+              </button>
+            </div>
+
+            <div className={styles.sheetBody}>
+              <div>
+                <p className={styles.sheetShop}>
+                  {meal.shop}
+                  {Number.isFinite(dist(meal)) && ` · ${dist(meal).toFixed(1)} km`}
+                </p>
+                <h2>{meal.name}</h2>
+              </div>
+
+              <div className={styles.sheetPriceRow}>
+                <span className={styles.sheetPrice}>{money(support ? 0 : meal.price)}</span>
+                {!support && <del className={styles.sheetOriginal}>{money(meal.original)}</del>}
+                <span className={styles.sheetStockPill}>
+                  Còn {support ? meal.aid : meal.stock - meal.aid} suất
+                </span>
+              </div>
+
+              {meal.description && (
+                <p style={{ margin: 0, color: "#2D3A35", lineHeight: 1.6 }}>{meal.description}</p>
+              )}
+
+              <div className={styles.sheetMetaRow}>
+                <Clock size={17} aria-hidden />
+                <span>
+                  <strong>Khung giờ nhận:</strong> {formatPickupWindow(meal.starts, meal.ends, now)}
+                </span>
+              </div>
+
+              <div className={styles.sheetMetaRow}>
+                <MapPin size={17} aria-hidden />
+                <span>
+                  <strong>Địa chỉ quán:</strong> {meal.address}
+                </span>
+              </div>
+
+              {meal.allergy && (
+                <div className={styles.sheetAllergy}>
+                  <AlertTriangle size={17} aria-hidden />
+                  <span>
+                    <strong>Lưu ý dị ứng:</strong> {meal.allergy}
+                  </span>
+                </div>
+              )}
+
+              <div className={styles.sheetActions}>
+                <a
+                  className={styles.sheetSecondaryCta}
+                  href={
+                    "https://www.google.com/maps/dir/?api=1&destination=" +
+                    encodeURIComponent(
+                      meal.lat !== null && meal.lng !== null ? meal.lat + "," + meal.lng : meal.address,
+                    )
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Navigation size={15} aria-hidden />
+                  Chỉ đường
+                </a>
+
+                {!s.uid && (
+                  <Link
+                    className={styles.sheetPrimaryCta}
+                    href={`/login?next=${encodeURIComponent(`/suat-cuoi-ngay?mon=${meal.id}`)}`}
+                  >
+                    Đăng nhập để đặt suất
+                  </Link>
+                )}
+
+                {s.uid && (!s.profile?.mode || (s.profile.mode === "support" && !support)) && (
+                  <button type="button" className={styles.sheetPrimaryCta} onClick={() => tab("Hồ sơ")}>
+                    Chọn chế độ trong Hồ sơ
+                  </button>
+                )}
+
+                {s.uid && support && hasSupportToday && (
+                  <button
+                    type="button"
+                    className={styles.sheetPrimaryCta}
+                    onClick={() => {
+                      tab("Đơn của tôi");
+                      setHist(false);
+                    }}
+                  >
+                    Xem suất treo của tôi
+                  </button>
+                )}
+              </div>
+
+              {s.uid &&
+                s.profile?.mode &&
+                !(s.profile.mode === "support" && !support) &&
+                !(support && hasSupportToday) &&
+                (!support && (!bank || !account) ? (
+                  <p style={{ margin: 0, color: "#5A6A64", fontSize: "0.9rem" }}>
+                    Thanh toán chuyển khoản tạm thời chưa khả dụng.
+                  </p>
+                ) : (
+                  <Checkout
+                    key={meal.id}
+                    meal={meal}
+                    support={support}
+                    onOrder={async (qty, gift) => {
+                      if (
+                        await run("order", {
+                          id: meal.id,
+                          qty,
+                          gift,
+                          price: meal.price,
+                          support: Boolean(support),
+                        })
+                      ) {
+                        tab("Đơn của tôi");
+                        setHist(false);
+                      }
+                    }}
+                  />
+                ))}
+
+              {msg && (
+                <p role="status" className="feedback" style={{ margin: 0 }}>
+                  {msg}
+                </p>
+              )}
+            </div>
+          </dialog>
+        )}
       </main>
     </SavedMealFrame>
   );

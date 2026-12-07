@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { findNavItem, isNavActive, PORTAL_NAV } from "./nav-config";
+import { findNavItem, isNavActive, PORTAL_NAV, visibleNavItems } from "./nav-config";
 
 describe("nav-config", () => {
   it("mỗi cổng có mục đúng tiền tố route và không trùng href", () => {
@@ -11,25 +11,35 @@ describe("nav-config", () => {
     }
   });
 
-  it("bottom tab tối đa 4 mục và đều có trong danh sách nav", () => {
-    for (const nav of Object.values(PORTAL_NAV)) {
+  it("bottom tab tối đa 4 mục, đều có trong danh sách hiển thị (không chứa mục P4)", () => {
+    for (const [role, nav] of Object.entries(PORTAL_NAV)) {
+      const visible = visibleNavItems(role as keyof typeof PORTAL_NAV);
       expect(nav.mobileTabs.length).toBeLessThanOrEqual(4);
-      for (const href of nav.mobileTabs) expect(nav.items.some((i) => i.href === href)).toBe(true);
+      for (const href of nav.mobileTabs) expect(visible.some((i) => i.href === href), href).toBe(true);
     }
   });
 
-  it("đủ các mục theo yêu cầu shell", () => {
-    expect(PORTAL_NAV.store.items.map((i) => i.label)).toEqual([
+  it("đủ các mục theo yêu cầu shell và hợp nhất Suất cuối ngày / Suất treo / Quỹ", () => {
+    expect(visibleNavItems("store").map((i) => i.label)).toEqual([
       "Tổng quan",
+      "Suất cuối ngày",
       "Lô tặng",
       "Nhu cầu gần bạn",
       "Bàn giao",
-      "Minh chứng",
-      "ESG",
       "Cài đặt",
     ]);
-    expect(PORTAL_NAV.charity.items).toHaveLength(8);
-    expect(PORTAL_NAV.admin.items.map((i) => i.href)).toContain("/admin/reviews");
+    expect(visibleNavItems("charity").map((i) => i.label)).toEqual([
+      "Tổng quan",
+      "Kho tặng",
+      "Suất treo 0đ",
+      "Nhu cầu",
+      "Chuyến lấy hàng",
+      "Tình nguyện viên",
+      "Cài đặt",
+    ]);
+    expect(visibleNavItems("admin").map((i) => i.href)).toContain("/admin/reviews");
+    expect(visibleNavItems("admin").map((i) => i.href)).toContain("/admin/market");
+    expect(visibleNavItems("admin").every((i) => !i.phase)).toBe(true);
     expect(PORTAL_NAV.volunteer.items.map((i) => i.label)).toEqual(["Hôm nay", "Chuyến", "Tài khoản"]);
   });
 

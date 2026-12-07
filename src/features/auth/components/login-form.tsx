@@ -17,6 +17,8 @@ function normalizeVnPhone(raw: string): string {
   return digits;
 }
 
+const PHONE_OTP_ENABLED = process.env.NEXT_PUBLIC_ENABLE_PHONE_OTP === "true";
+
 export function LoginForm({ next, notice }: { next?: string; notice?: string }) {
   const router = useRouter();
   const [state, action] = useActionState(signIn, initialFormState);
@@ -87,40 +89,42 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
 
   return (
     <div className="flex flex-col gap-5">
-      <div
-        role="tablist"
-        aria-label="Phương thức đăng nhập"
-        className="grid grid-cols-2 border border-[#E2DCC9] bg-[#F9F6EC] p-1"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={method === "email"}
-          onClick={() => setMethod("email")}
-          className={`min-h-10 cursor-pointer px-3 text-[13px] font-extrabold tracking-[0.03em] uppercase transition-colors ${
-            method === "email"
-              ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
-              : "text-[#054447] hover:bg-[#EAE4D4]/70"
-          }`}
+      {PHONE_OTP_ENABLED ? (
+        <div
+          role="tablist"
+          aria-label="Phương thức đăng nhập"
+          className="grid grid-cols-2 border border-[#E2DCC9] bg-[#F9F6EC] p-1"
         >
-          Email & mật khẩu
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={method === "phone"}
-          onClick={() => setMethod("phone")}
-          className={`min-h-10 cursor-pointer px-3 text-[13px] font-extrabold tracking-[0.03em] uppercase transition-colors ${
-            method === "phone"
-              ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
-              : "text-[#054447] hover:bg-[#EAE4D4]/70"
-          }`}
-        >
-          Số điện thoại (OTP)
-        </button>
-      </div>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={method === "email"}
+            onClick={() => setMethod("email")}
+            className={`min-h-10 cursor-pointer px-3 text-[13px] font-extrabold tracking-[0.03em] uppercase transition-colors ${
+              method === "email"
+                ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
+                : "text-[#054447] hover:bg-[#EAE4D4]/70"
+            }`}
+          >
+            Email & mật khẩu
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={method === "phone"}
+            onClick={() => setMethod("phone")}
+            className={`min-h-10 cursor-pointer px-3 text-[13px] font-extrabold tracking-[0.03em] uppercase transition-colors ${
+              method === "phone"
+                ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
+                : "text-[#054447] hover:bg-[#EAE4D4]/70"
+            }`}
+          >
+            Số điện thoại (OTP)
+          </button>
+        </div>
+      ) : null}
 
-      {method === "email" ? (
+      {!PHONE_OTP_ENABLED || method === "email" ? (
         <form action={action} className="flex flex-col gap-4" noValidate>
           {notice && state.status === "idle" ? (
             <FormMessage state={{ status: "error", message: notice }} />
