@@ -48,22 +48,27 @@ describe("resolveDefaultHome", () => {
 
   it("đưa tình nguyện viên về /volunteer", () => {
     const vol = makeMembership("c1", "charity", "volunteer", "approved");
-    expect(
-      resolveDefaultHome({ platformRole: "user", activeOrgId: null, memberships: [vol] }),
-    ).toEqual({ href: "/volunteer", label: "Cổng Tình nguyện viên", kind: "volunteer" });
+    expect(resolveDefaultHome({ platformRole: "user", activeOrgId: null, memberships: [vol] })).toEqual({
+      href: "/volunteer",
+      label: "Cổng Tình nguyện viên",
+      kind: "volunteer",
+    });
   });
 
   it("đưa hồ sơ chờ duyệt về /onboarding/status", () => {
     const pending = makeMembership("s2", "store", "owner", "submitted");
-    expect(
-      resolveDefaultHome({ platformRole: "user", activeOrgId: null, memberships: [pending] }),
-    ).toEqual({ href: "/onboarding/status?org=s2", label: "Theo dõi hồ sơ", kind: "pending" });
+    expect(resolveDefaultHome({ platformRole: "user", activeOrgId: null, memberships: [pending] })).toEqual({
+      href: "/onboarding/status?org=s2",
+      label: "Theo dõi hồ sơ",
+      kind: "pending",
+    });
   });
 
   it("resolveWorkspaceShortcut trả lối tắt đúng cổng quản lý từ chợ suất ăn", () => {
-    expect(
-      resolveWorkspaceShortcut({ platformRole: "admin", activeOrgId: null, memberships: [] }),
-    ).toEqual({ href: "/admin/market", label: "Mở cổng Quản trị" });
+    expect(resolveWorkspaceShortcut({ platformRole: "admin", activeOrgId: null, memberships: [] })).toEqual({
+      href: "/admin/market",
+      label: "Mở cổng Quản trị",
+    });
 
     expect(
       resolveWorkspaceShortcut({
@@ -81,8 +86,6 @@ describe("resolveDefaultHome", () => {
       }),
     ).toEqual({ href: "/charity/beneficiaries", label: "Mở cổng Tổ chức", orgKind: "charity" });
 
-    expect(
-      resolveWorkspaceShortcut({ platformRole: "user", activeOrgId: null, memberships: [] }),
-    ).toBeNull();
+    expect(resolveWorkspaceShortcut({ platformRole: "user", activeOrgId: null, memberships: [] })).toBeNull();
   });
 });

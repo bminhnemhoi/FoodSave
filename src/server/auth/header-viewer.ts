@@ -3,11 +3,7 @@ import "server-only";
 import { cache } from "react";
 
 import type { Membership } from "@/core/access/portal";
-import {
-  resolveDefaultHome,
-  resolveWorkspaceShortcut,
-  type HeaderViewer,
-} from "@/core/access/resolve-home";
+import { resolveDefaultHome, resolveWorkspaceShortcut, type HeaderViewer } from "@/core/access/resolve-home";
 import { createClient } from "@/server/db/supabase";
 
 import { getUser } from "./session";

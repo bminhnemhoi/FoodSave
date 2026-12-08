@@ -10,7 +10,9 @@ if (!cfg.apiKey) {
   process.exit(1);
 }
 if (!cfg.voiceId) {
-  console.error(`Thiếu ELEVENLABS_VOICE_ID trong ${cfg.envPath}. Chạy 'pnpm --dir video-demo voices' để chọn ID.`);
+  console.error(
+    `Thiếu ELEVENLABS_VOICE_ID trong ${cfg.envPath}. Chạy 'pnpm --dir video-demo voices' để chọn ID.`,
+  );
   process.exit(1);
 }
 
@@ -26,7 +28,15 @@ const forceRegen = process.argv.includes("--force");
 function probeDurationSec(filePath) {
   const out = execFileSync(
     "ffprobe",
-    ["-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", filePath],
+    [
+      "-v",
+      "error",
+      "-show_entries",
+      "format=duration",
+      "-of",
+      "default=noprint_wrappers=1:nokey=1",
+      filePath,
+    ],
     { encoding: "utf8" },
   ).trim();
   return Number.parseFloat(out);
@@ -123,7 +133,9 @@ for (const scene of spec.scenes) {
         captions,
       });
       cursorFrame += durationInFrames;
-      console.log(`  ↺ [CACHE] ${audioRel} (${audioSec.toFixed(2)}s audio → ${sceneSec}s cảnh, ${captions.length} từ)`);
+      console.log(
+        `  ↺ [CACHE] ${audioRel} (${audioSec.toFixed(2)}s audio → ${sceneSec}s cảnh, ${captions.length} từ)`,
+      );
       continue;
     }
   }
@@ -201,5 +213,7 @@ const timeline = {
 
 const outPath = path.join(genDir, "timeline.json");
 fs.writeFileSync(outPath, JSON.stringify(timeline, null, 2));
-console.log(`\nHoàn tất! Tổng thời lượng: ${timeline.totalSeconds}s (${timeline.totalFrames} frames @ ${fps}fps)`);
+console.log(
+  `\nHoàn tất! Tổng thời lượng: ${timeline.totalSeconds}s (${timeline.totalFrames} frames @ ${fps}fps)`,
+);
 console.log(`Đã lưu timeline + phụ đề tại: ${outPath}`);

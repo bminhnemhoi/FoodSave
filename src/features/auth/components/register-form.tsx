@@ -174,9 +174,7 @@ export function RegisterForm({
                 aria-selected={method === "email"}
                 onClick={() => setMethod("email")}
                 className={`min-h-8 cursor-pointer px-2 text-[11.5px] font-bold tracking-[0.03em] uppercase transition-colors ${
-                  method === "email"
-                    ? "bg-[#054447] text-[#F9F6EC]"
-                    : "text-[#054447] hover:bg-[#EAE4D4]/70"
+                  method === "email" ? "bg-[#054447] text-[#F9F6EC]" : "text-[#054447] hover:bg-[#EAE4D4]/70"
                 }`}
               >
                 Email & mật khẩu
@@ -187,9 +185,7 @@ export function RegisterForm({
                 aria-selected={method === "phone"}
                 onClick={() => setMethod("phone")}
                 className={`min-h-8 cursor-pointer px-2 text-[11.5px] font-bold tracking-[0.03em] uppercase transition-colors ${
-                  method === "phone"
-                    ? "bg-[#054447] text-[#F9F6EC]"
-                    : "text-[#054447] hover:bg-[#EAE4D4]/70"
+                  method === "phone" ? "bg-[#054447] text-[#F9F6EC]" : "text-[#054447] hover:bg-[#EAE4D4]/70"
                 }`}
               >
                 Số điện thoại (OTP)
@@ -248,11 +244,17 @@ export function RegisterForm({
                   />
                   <span>
                     Tôi đồng ý với{" "}
-                    <Link href="/terms" className="font-medium text-primary underline-offset-4 hover:underline">
+                    <Link
+                      href="/terms"
+                      className="font-medium text-primary underline-offset-4 hover:underline"
+                    >
                       Điều khoản sử dụng
                     </Link>{" "}
                     và{" "}
-                    <Link href="/privacy" className="font-medium text-primary underline-offset-4 hover:underline">
+                    <Link
+                      href="/privacy"
+                      className="font-medium text-primary underline-offset-4 hover:underline"
+                    >
                       Chính sách bảo mật
                     </Link>
                     .

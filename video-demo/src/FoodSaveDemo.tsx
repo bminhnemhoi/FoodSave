@@ -45,19 +45,15 @@ const RoleBadge: React.FC<{ label: string }> = ({ label }) => {
 
   if (frame > fadeOutEnd) return null;
 
-  const opacity = interpolate(
-    frame,
-    [0, fadeInEnd, holdEnd, fadeOutEnd],
-    [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const opacity = interpolate(frame, [0, fadeInEnd, holdEnd, fadeOutEnd], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const translateY = interpolate(
-    frame,
-    [0, fadeInEnd, holdEnd, fadeOutEnd],
-    [-10, 0, 0, -6],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const translateY = interpolate(frame, [0, fadeInEnd, holdEnd, fadeOutEnd], [-10, 0, 0, -6], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <div
@@ -101,12 +97,10 @@ const SceneSlide: React.FC<{ scene: TimelineScene }> = ({ scene }) => {
   const { durationInFrames, height } = useVideoConfig();
   const uiHeight = height - CAPTION_BAR_HEIGHT;
 
-  const fadeOut = interpolate(
-    frame,
-    [Math.max(0, durationInFrames - 6), durationInFrames],
-    [1, 0.9],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const fadeOut = interpolate(frame, [Math.max(0, durationInFrames - 6), durationInFrames], [1, 0.9], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#052427" }}>
@@ -152,11 +146,7 @@ const SceneSlide: React.FC<{ scene: TimelineScene }> = ({ scene }) => {
       {scene.audioSrc ? <Audio src={staticFile(scene.audioSrc)} /> : null}
 
       {/* Dải phụ đề cố định 112px phía dưới — KHÔNG bao giờ đè lên giao diện */}
-      <CaptionOverlay
-        captions={scene.captions}
-        fallbackText={scene.narration}
-        fontFamily={fontFamily}
-      />
+      <CaptionOverlay captions={scene.captions} fallbackText={scene.narration} fontFamily={fontFamily} />
     </AbsoluteFill>
   );
 };

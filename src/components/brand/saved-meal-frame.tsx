@@ -258,7 +258,11 @@ function SavedMealFrameInner({
                 aria-label={mobileNavOpen ? "Đóng menu" : "Mở menu điều hướng"}
                 className="inline-flex min-h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center border border-white/25 text-[#F9F6EC] transition-colors hover:bg-white/10 xl:hidden"
               >
-                {mobileNavOpen ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+                {mobileNavOpen ? (
+                  <X className="size-5" aria-hidden />
+                ) : (
+                  <Menu className="size-5" aria-hidden />
+                )}
               </button>
             </div>
           </div>

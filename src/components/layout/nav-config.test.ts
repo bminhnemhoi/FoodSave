@@ -15,7 +15,11 @@ describe("nav-config", () => {
     for (const [role, nav] of Object.entries(PORTAL_NAV)) {
       const visible = visibleNavItems(role as keyof typeof PORTAL_NAV);
       expect(nav.mobileTabs.length).toBeLessThanOrEqual(4);
-      for (const href of nav.mobileTabs) expect(visible.some((i) => i.href === href), href).toBe(true);
+      for (const href of nav.mobileTabs)
+        expect(
+          visible.some((i) => i.href === href),
+          href,
+        ).toBe(true);
     }
   });
 

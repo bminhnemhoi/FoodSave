@@ -70,7 +70,7 @@ export function PortalMarketWorkspace({
   );
 
   const targetOrg = orgId
-    ? s.orgs.find((o) => o.id === orgId && o.kind === mode) ?? s.orgs.find((o) => o.kind === mode)
+    ? (s.orgs.find((o) => o.id === orgId && o.kind === mode) ?? s.orgs.find((o) => o.kind === mode))
     : s.orgs.find((o) => o.kind === mode);
 
   return (

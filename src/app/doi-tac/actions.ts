@@ -16,11 +16,7 @@ const partnerApplySchema = z.object({
   kind: z.enum(["store", "charity"]),
   name: z.string().trim().min(2, { error: "Nhập tên đơn vị từ 2 ký tự trở lên." }).max(160),
   email: z.email({ error: "Email không hợp lệ." }).trim().toLowerCase().max(254),
-  phone: z
-    .string()
-    .trim()
-    .min(9, { error: "Nhập số điện thoại liên hệ hợp lệ (từ 9 chữ số)." })
-    .max(30),
+  phone: z.string().trim().min(9, { error: "Nhập số điện thoại liên hệ hợp lệ (từ 9 chữ số)." }).max(30),
   address: z.string().trim().min(5, { error: "Nhập địa chỉ hoặc khu vực hoạt động." }).max(300),
   note: z.string().trim().max(500).optional().default(""),
 });
@@ -105,7 +101,9 @@ export async function reviewPartner(form: FormData) {
   });
   return redirectWithMessage(
     returnTo,
-    error ? "Kiểm tra quyết định, lý do (bắt buộc khi từ chối) và trạng thái hồ sơ." : "Đã lưu kết quả duyệt đối tác.",
+    error
+      ? "Kiểm tra quyết định, lý do (bắt buộc khi từ chối) và trạng thái hồ sơ."
+      : "Đã lưu kết quả duyệt đối tác.",
   );
 }
 

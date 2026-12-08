@@ -51,9 +51,7 @@ export function resolveDefaultHome(input: DefaultHomeInput): ResolvedHome {
     return portalHrefForMembership(preferred);
   }
 
-  const pending = input.memberships.find(
-    (m) => m.org.status !== "closed" && m.org.status !== "rejected",
-  );
+  const pending = input.memberships.find((m) => m.org.status !== "closed" && m.org.status !== "rejected");
   if (pending) {
     return {
       href: `/onboarding/status?org=${encodeURIComponent(pending.orgId)}`,

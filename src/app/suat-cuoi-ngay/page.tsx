@@ -47,13 +47,7 @@ export default async function MarketPage({
     );
   }
   const initialView =
-    muc === "suat-treo"
-      ? "Suất treo 0đ"
-      : muc === "ho-so"
-        ? "Hồ sơ"
-        : muc === "quy"
-          ? "Khám phá"
-          : undefined;
+    muc === "suat-treo" ? "Suất treo 0đ" : muc === "ho-so" ? "Hồ sơ" : muc === "quy" ? "Khám phá" : undefined;
   const initialMealId = typeof mon === "string" && mon.length > 0 ? mon : undefined;
   const autoBuyerMode = chon === "buyer";
 

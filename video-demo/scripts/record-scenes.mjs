@@ -156,9 +156,12 @@ async function preSignIn(context, acct) {
     await authPage.waitForLoadState("networkidle");
     await sleep(600);
     if (acct.totpSecret) {
-      await authPage.goto(`${cfg.baseUrl}/admin/mfa?next=${encodeURIComponent("/admin/reviews?view=partner_apps")}`, {
-        waitUntil: "networkidle",
-      });
+      await authPage.goto(
+        `${cfg.baseUrl}/admin/mfa?next=${encodeURIComponent("/admin/reviews?view=partner_apps")}`,
+        {
+          waitUntil: "networkidle",
+        },
+      );
       const codeInput = authPage.locator('input#mfa-code, input[name="code"]').first();
       if (await codeInput.isVisible().catch(() => false)) {
         const totp = new OTPAuth.TOTP({
@@ -184,7 +187,9 @@ const JUDGE_PW = "FoodSaveJudge2026!";
 
 async function recordScene(browser, scene) {
   const targetSec = scene.durationSec || scene.targetSeconds || 20;
-  console.log(`[REC] Quay cảnh ${scene.id} (${scene.role}) — ${targetSec}s @ ${fps}fps (khớp mốc lời thoại)...`);
+  console.log(
+    `[REC] Quay cảnh ${scene.id} (${scene.role}) — ${targetSec}s @ ${fps}fps (khớp mốc lời thoại)...`,
+  );
 
   let storageState;
   const roleAcct =
@@ -630,9 +635,7 @@ async function recordScene(browser, scene) {
 }
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
-const targetScenes = onlyArg
-  ? timeline.scenes.filter((s) => s.id === onlyArg)
-  : timeline.scenes;
+const targetScenes = onlyArg ? timeline.scenes.filter((s) => s.id === onlyArg) : timeline.scenes;
 
 const chromePath = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const browser = await chromium.launch({

@@ -16,8 +16,8 @@ export function PartnerApplyForm({ defaultKind = "store" }: { defaultKind?: "sto
       <div className="flex flex-col gap-3">
         <FormMessage state={state} />
         <p className="text-xs leading-relaxed text-[#4C5C57]">
-          Quán ăn và tổ chức thiện nguyện không tự kích hoạt ngay — quản trị viên FoodSave sẽ xác minh thông tin
-          và gửi liên kết kích hoạt tài khoản tới email bạn vừa đăng ký.
+          Quán ăn và tổ chức thiện nguyện không tự kích hoạt ngay — quản trị viên FoodSave sẽ xác minh thông
+          tin và gửi liên kết kích hoạt tài khoản tới email bạn vừa đăng ký.
         </p>
       </div>
     );

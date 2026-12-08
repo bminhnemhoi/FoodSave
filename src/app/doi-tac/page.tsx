@@ -28,11 +28,7 @@ const STATUS_LABEL: Record<z.infer<typeof applicationSchema>["status"], string> 
 };
 
 export default async function PartnerPage(props: PageProps<"/doi-tac">): Promise<ReactElement> {
-  const [db, viewer, params] = await Promise.all([
-    createClient(),
-    getHeaderViewer(),
-    props.searchParams,
-  ]);
+  const [db, viewer, params] = await Promise.all([createClient(), getHeaderViewer(), props.searchParams]);
   const {
     data: { user },
   } = await db.auth.getUser();

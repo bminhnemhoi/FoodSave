@@ -413,13 +413,7 @@ export function MarketApp({
     >
       <main id="noi-dung" tabIndex={-1} className={`meal-demo ${styles.market} ${styles.container}`}>
         <nav className={styles.marketTabs} aria-label="Điều hướng chợ suất ăn">
-          {[
-            "Khám phá",
-            "Suất treo 0đ",
-            "Đơn của tôi",
-            "Hồ sơ",
-            ...(s.uid ? ["Thông báo"] : []),
-          ].map((v) => (
+          {["Khám phá", "Suất treo 0đ", "Đơn của tôi", "Hồ sơ", ...(s.uid ? ["Thông báo"] : [])].map((v) => (
             <button key={v} aria-current={view === v ? "page" : undefined} onClick={() => tab(v)}>
               {v}
               {v === "Thông báo" && unreadNotices > 0 && (
@@ -607,7 +601,12 @@ export function MarketApp({
                 </p>
               </div>
               <div className={styles.marketPhoto}>
-                <Image src="/foodsave-mot-suat/nhan-suat.webp" alt="" fill sizes="(max-width: 550px) 1px, 360px" />
+                <Image
+                  src="/foodsave-mot-suat/nhan-suat.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 550px) 1px, 360px"
+                />
               </div>
             </div>
 
@@ -948,84 +947,84 @@ export function MarketApp({
               </div>
 
               <div className={styles.sheetBody}>
-              <div>
-                <p className={styles.sheetShop}>
-                  {meal.shop}
-                  {Number.isFinite(dist(meal)) && ` · ${dist(meal).toFixed(1)} km`}
-                </p>
-                <h2>{meal.name}</h2>
-              </div>
+                <div>
+                  <p className={styles.sheetShop}>
+                    {meal.shop}
+                    {Number.isFinite(dist(meal)) && ` · ${dist(meal).toFixed(1)} km`}
+                  </p>
+                  <h2>{meal.name}</h2>
+                </div>
 
-              <div className={styles.sheetPriceRow}>
-                <span className={styles.sheetPrice}>{money(support ? 0 : meal.price)}</span>
-                {!support && <del className={styles.sheetOriginal}>{money(meal.original)}</del>}
-                <span className={styles.sheetStockPill}>
-                  Còn {support ? meal.aid : meal.stock - meal.aid} suất
-                </span>
-              </div>
-
-              {meal.description && (
-                <p style={{ margin: 0, color: "#2D3A35", lineHeight: 1.6 }}>{meal.description}</p>
-              )}
-
-              <div className={styles.sheetMetaRow}>
-                <Clock size={17} aria-hidden />
-                <span>
-                  <strong>Khung giờ nhận:</strong> {formatPickupWindow(meal.starts, meal.ends, now)}
-                </span>
-              </div>
-
-              <div className={styles.sheetMetaRow}>
-                <MapPin size={17} aria-hidden />
-                <span>
-                  <strong>Địa chỉ quán:</strong> {meal.address}
-                </span>
-              </div>
-
-              {meal.allergy && (
-                <div className={styles.sheetAllergy}>
-                  <AlertTriangle size={17} aria-hidden />
-                  <span>
-                    <strong>Lưu ý dị ứng:</strong> {meal.allergy}
+                <div className={styles.sheetPriceRow}>
+                  <span className={styles.sheetPrice}>{money(support ? 0 : meal.price)}</span>
+                  {!support && <del className={styles.sheetOriginal}>{money(meal.original)}</del>}
+                  <span className={styles.sheetStockPill}>
+                    Còn {support ? meal.aid : meal.stock - meal.aid} suất
                   </span>
                 </div>
-              )}
 
-              {s.uid &&
-                s.profile?.mode &&
-                !(s.profile.mode === "support" && !support) &&
-                !(support && hasSupportToday) &&
-                (!support && (!bank || !account) ? (
-                  <p style={{ margin: 0, color: "#5A6A64", fontSize: "0.9rem" }}>
-                    Thanh toán chuyển khoản tạm thời chưa khả dụng.
+                {meal.description && (
+                  <p style={{ margin: 0, color: "#2D3A35", lineHeight: 1.6 }}>{meal.description}</p>
+                )}
+
+                <div className={styles.sheetMetaRow}>
+                  <Clock size={17} aria-hidden />
+                  <span>
+                    <strong>Khung giờ nhận:</strong> {formatPickupWindow(meal.starts, meal.ends, now)}
+                  </span>
+                </div>
+
+                <div className={styles.sheetMetaRow}>
+                  <MapPin size={17} aria-hidden />
+                  <span>
+                    <strong>Địa chỉ quán:</strong> {meal.address}
+                  </span>
+                </div>
+
+                {meal.allergy && (
+                  <div className={styles.sheetAllergy}>
+                    <AlertTriangle size={17} aria-hidden />
+                    <span>
+                      <strong>Lưu ý dị ứng:</strong> {meal.allergy}
+                    </span>
+                  </div>
+                )}
+
+                {s.uid &&
+                  s.profile?.mode &&
+                  !(s.profile.mode === "support" && !support) &&
+                  !(support && hasSupportToday) &&
+                  (!support && (!bank || !account) ? (
+                    <p style={{ margin: 0, color: "#5A6A64", fontSize: "0.9rem" }}>
+                      Thanh toán chuyển khoản tạm thời chưa khả dụng.
+                    </p>
+                  ) : (
+                    <Checkout
+                      key={meal.id}
+                      meal={meal}
+                      support={support}
+                      onOrder={async (qty, gift) => {
+                        if (
+                          await run("order", {
+                            id: meal.id,
+                            qty,
+                            gift,
+                            price: meal.price,
+                            support: Boolean(support),
+                          })
+                        ) {
+                          tab("Đơn của tôi");
+                          setHist(false);
+                        }
+                      }}
+                    />
+                  ))}
+
+                {msg && (
+                  <p role="status" className="feedback" style={{ margin: 0 }}>
+                    {msg}
                   </p>
-                ) : (
-                  <Checkout
-                    key={meal.id}
-                    meal={meal}
-                    support={support}
-                    onOrder={async (qty, gift) => {
-                      if (
-                        await run("order", {
-                          id: meal.id,
-                          qty,
-                          gift,
-                          price: meal.price,
-                          support: Boolean(support),
-                        })
-                      ) {
-                        tab("Đơn của tôi");
-                        setHist(false);
-                      }
-                    }}
-                  />
-                ))}
-
-              {msg && (
-                <p role="status" className="feedback" style={{ margin: 0 }}>
-                  {msg}
-                </p>
-              )}
+                )}
               </div>
             </div>
 

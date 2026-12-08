@@ -201,13 +201,15 @@ const ADMIN: PortalNav = {
       href: "/admin/reviews",
       label: "Hàng đợi duyệt",
       icon: ClipboardCheck,
-      description: "Duyệt hồ sơ cửa hàng và tổ chức (gồm đăng ký đối tác mới), xem giấy tờ bằng liên kết có thời hạn.",
+      description:
+        "Duyệt hồ sơ cửa hàng và tổ chức (gồm đăng ký đối tác mới), xem giấy tờ bằng liên kết có thời hạn.",
     },
     {
       href: "/admin/market",
       label: "Quỹ & Suất ăn",
       icon: Wallet,
-      description: "Duyệt mã suất treo 0đ, quản lý Quỹ Suất treo, đối soát SePay, duyệt rút tiền và cấu hình chợ.",
+      description:
+        "Duyệt mã suất treo 0đ, quản lý Quỹ Suất treo, đối soát SePay, duyệt rút tiền và cấu hình chợ.",
     },
     {
       href: "/admin/organizations",

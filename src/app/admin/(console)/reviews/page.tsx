@@ -93,7 +93,10 @@ export default async function AdminReviewsPage(props: PageProps<"/admin/reviews"
 
   const db = await createClient();
   const [counts, partnerAppsRes] = await Promise.all([countPending(), db.rpc("meal_applications")]);
-  const allPartnerApps = z.array(partnerApplicationSchema).catch([]).parse(partnerAppsRes.data ?? []);
+  const allPartnerApps = z
+    .array(partnerApplicationSchema)
+    .catch([])
+    .parse(partnerAppsRes.data ?? []);
   const pendingPartnerApps = allPartnerApps.filter((a) => a.status === "pending").length;
 
   let list: { total: number; outOfRange: boolean; node: React.ReactNode | null };
@@ -154,7 +157,8 @@ export default async function AdminReviewsPage(props: PageProps<"/admin/reviews"
   ];
 
   const filtered = filters.kind !== null || filters.q !== "";
-  const isQueue = filters.view === "submitted" || filters.view === "changes" || filters.view === "partner_apps";
+  const isQueue =
+    filters.view === "submitted" || filters.view === "changes" || filters.view === "partner_apps";
   const empty = EMPTY_COPY[filters.view];
 
   return (
@@ -174,7 +178,10 @@ export default async function AdminReviewsPage(props: PageProps<"/admin/reviews"
       </PageHeader>
 
       {flashMessage ? (
-        <p role="status" className="mb-4 rounded-lg border border-primary/25 bg-primary/5 px-4 py-3 text-sm font-medium text-ink">
+        <p
+          role="status"
+          className="mb-4 rounded-lg border border-primary/25 bg-primary/5 px-4 py-3 text-sm font-medium text-ink"
+        >
           {flashMessage}
         </p>
       ) : null}

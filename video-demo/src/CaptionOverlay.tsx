@@ -25,9 +25,7 @@ export const CaptionOverlay: React.FC<{
   }, [captions]);
 
   const activePage = pages.find(
-    (p, idx) =>
-      currentMs >= p.startMs &&
-      (idx === pages.length - 1 || currentMs < pages[idx + 1].startMs),
+    (p, idx) => currentMs >= p.startMs && (idx === pages.length - 1 || currentMs < pages[idx + 1].startMs),
   );
 
   return (
