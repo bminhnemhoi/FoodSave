@@ -42,13 +42,13 @@ export function InventoryTabs({
                 scroll={false}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "-mb-px inline-flex min-h-11 items-center gap-2 rounded-t-md border-b-2 px-3 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "-mb-px inline-flex min-h-11 items-center gap-1.5 rounded-t-md border-b-2 px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:gap-2 sm:px-3 sm:text-sm",
                   current
                     ? "border-role-accent text-ink"
                     : "border-transparent text-ink-muted hover:border-border-strong/40 hover:text-ink",
                 )}
               >
-                <Icon aria-hidden className="size-4" />
+                <Icon aria-hidden className="size-4 max-[399px]:hidden" />
                 {label}
                 <span
                   className={cn(

@@ -211,12 +211,14 @@ export function AuthShell({ title, description, children, footer, scene = "login
               <div className="mt-4 border-t border-[#EAE4D4] pt-3.5 text-[13px] text-[#4A5A54]">{footer}</div>
             ) : null}
 
-            <div className="mt-4 border-t border-[#EAE4D4] pt-3.5 text-xs text-[#55645E] lg:hidden">
-              Quán ăn hoặc tổ chức thiện nguyện mới?{" "}
-              <Link href="/register?tab=partner" className="font-bold text-[#0E5B60] underline underline-offset-4">
-                Đăng ký làm đối tác
-              </Link>
-            </div>
+            {scene !== "register" ? (
+              <div className="mt-4 border-t border-[#EAE4D4] pt-3.5 text-xs text-[#55645E] lg:hidden">
+                Quán ăn hoặc tổ chức thiện nguyện mới?{" "}
+                <Link href="/register?tab=partner" className="font-bold text-[#0E5B60] underline underline-offset-4">
+                  Đăng ký làm đối tác
+                </Link>
+              </div>
+            ) : null}
           </div>
         </div>
 

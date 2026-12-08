@@ -283,23 +283,48 @@ export function SiteHeader({ viewer = null }: { viewer?: HeaderViewer | null }) 
                   </Link>
                 ),
               )}
-              <Link
-                prefetch={false}
-                href={MARKET_SUPPORT_PATH}
-                onClick={() => setMobileNavOpen(false)}
-                className="flex min-h-11 items-center justify-between border-b border-white/10 py-2 text-[14px] font-bold text-[#FFBC38]"
-              >
-                <span>{isVi ? "Nhận suất treo 0đ (Khách / Tổ chức)" : "Claim Zero-Cost Meal"}</span>
-              </Link>
-              <Link
-                prefetch={false}
-                href="/login"
-                onClick={() => setMobileNavOpen(false)}
-                className="flex min-h-11 items-center gap-2 py-2 text-[14px] font-semibold text-[#F9F6EC]/90 sm:hidden"
-              >
-                <LogIn className="size-4 text-[#FFBC38]" aria-hidden />
-                <span>{isVi ? "Đăng nhập cổng quản lý" : "Sign in"}</span>
-              </Link>
+              {viewer ? (
+                <div className="mt-2 flex items-center gap-2 pt-2 sm:hidden">
+                  <Link
+                    prefetch={false}
+                    href={viewer.portalHref}
+                    onClick={() => setMobileNavOpen(false)}
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-white/25 bg-white/10 px-3 text-[13.5px] font-bold text-[#F9F6EC] hover:bg-white/20"
+                  >
+                    <LayoutDashboard className="size-4 text-[#FFBC38]" aria-hidden />
+                    <span>{viewer.portalLabel}</span>
+                  </Link>
+                  <form action={signOut}>
+                    <button
+                      type="submit"
+                      className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 border border-white/25 px-3.5 text-[13.5px] font-semibold text-[#F9F6EC]/90 hover:bg-white/10"
+                    >
+                      <LogOut className="size-4" aria-hidden />
+                      <span>{isVi ? "Đăng xuất" : "Sign out"}</span>
+                    </button>
+                  </form>
+                </div>
+              ) : (
+                <div className="mt-2 grid grid-cols-2 gap-2.5 pt-2 sm:hidden">
+                  <Link
+                    prefetch={false}
+                    href="/login"
+                    onClick={() => setMobileNavOpen(false)}
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 border border-white/30 bg-white/10 px-3 text-[13.5px] font-bold text-[#F9F6EC] hover:bg-white/20"
+                  >
+                    <LogIn className="size-4 text-[#FFBC38]" aria-hidden />
+                    <span>{isVi ? "Đăng nhập" : "Sign in"}</span>
+                  </Link>
+                  <Link
+                    prefetch={false}
+                    href="/register"
+                    onClick={() => setMobileNavOpen(false)}
+                    className="inline-flex min-h-11 items-center justify-center bg-[#FFBC38] px-3 text-[13.5px] font-extrabold text-[#13261E] hover:bg-[#ffd066]"
+                  >
+                    {isVi ? "Đăng ký" : "Sign up"}
+                  </Link>
+                </div>
+              )}
             </div>
           </nav>
         )}

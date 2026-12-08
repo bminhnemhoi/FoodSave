@@ -84,7 +84,7 @@ export function AppShell({ role, user, orgName, isDemo = false, children }: AppS
             </span>
           </Link>
           <div className="flex min-w-0 items-center gap-2">
-            <RoleBadge role={role} />
+            <RoleBadge role={role} className="shrink-0" />
             {orgName ? (
               <span
                 className={cn(
@@ -96,13 +96,14 @@ export function AppShell({ role, user, orgName, isDemo = false, children }: AppS
               </span>
             ) : null}
           </div>
-          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
             {!isVolunteer && (
               <Link
-                className="inline-flex min-h-9 items-center rounded-md border border-border bg-bg px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-muted"
+                className="inline-flex min-h-9 items-center rounded-md border border-border bg-bg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-primary transition-colors hover:bg-muted sm:px-3 sm:text-sm"
                 href={MARKET_PATH}
               >
-                Chợ suất cuối ngày
+                <span className="sm:hidden">Chợ 0đ</span>
+                <span className="hidden sm:inline">Chợ suất cuối ngày</span>
               </Link>
             )}
             <NotificationBell />

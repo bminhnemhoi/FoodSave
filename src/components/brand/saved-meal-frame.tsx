@@ -1,8 +1,8 @@
 "use client";
 
-import { LayoutDashboard, LogIn, LogOut, Mail, Menu } from "lucide-react";
+import { LayoutDashboard, LogIn, LogOut, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
-import type { ReactElement, ReactNode } from "react";
+import { useState, type ReactElement, type ReactNode } from "react";
 
 import { gfnFont } from "@/components/brand/fonts";
 import { DonateModal } from "@/components/brand/landing/donate-modal";
@@ -35,6 +35,7 @@ function SavedMealFrameInner({
   onSelectSection,
 }: SavedMealFrameProps): ReactElement {
   const { openDonateModal } = useLanding();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const utilityNav = [
     { href: "/", label: "TRANG CHỦ" },
@@ -213,19 +214,19 @@ function SavedMealFrameInner({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 px-2 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:min-h-10 sm:px-3.5 sm:text-[14px]"
+                  className="hidden min-h-10 shrink-0 cursor-pointer items-center gap-1.5 px-3.5 text-[14px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:inline-flex"
                 >
                   <LogOut className="size-4" aria-hidden />
-                  <span className="hidden sm:inline">Đăng xuất</span>
+                  <span>Đăng xuất</span>
                 </button>
               ) : viewer ? (
-                <form action={signOut}>
+                <form action={signOut} className="hidden sm:block">
                   <button
                     type="submit"
-                    className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 px-2 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:min-h-10 sm:px-3.5 sm:text-[14px]"
+                    className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 px-3.5 text-[14px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10"
                   >
                     <LogOut className="size-4" aria-hidden />
-                    <span className="hidden sm:inline">Đăng xuất</span>
+                    <span>Đăng xuất</span>
                   </button>
                 </form>
               ) : (
@@ -233,10 +234,10 @@ function SavedMealFrameInner({
                   prefetch={false}
                   href={MARKET_LOGIN}
                   aria-label="Đăng nhập"
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 px-2 text-[13px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:min-h-10 sm:px-3.5 sm:text-[14px]"
+                  className="hidden min-h-10 shrink-0 items-center gap-1.5 px-3.5 text-[14px] font-bold whitespace-nowrap text-[#F9F6EC] transition-colors hover:bg-white/10 sm:inline-flex"
                 >
                   <LogIn className="size-4" aria-hidden />
-                  <span className="hidden sm:inline">Đăng nhập</span>
+                  <span>Đăng nhập</span>
                 </Link>
               )}
 
@@ -249,55 +250,137 @@ function SavedMealFrameInner({
                 Góp quỹ
               </button>
 
-              <details className="relative xl:hidden">
-                <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 border border-white/25 px-2.5 text-xs font-bold text-[#F9F6EC] [&::-webkit-details-marker]:hidden">
-                  <Menu className="size-4" aria-hidden />
-                  <span className="hidden sm:inline">Menu</span>
-                </summary>
-                <nav
-                  aria-label="Điều hướng di động"
-                  className="absolute right-0 mt-2 flex w-56 flex-col divide-y divide-white/10 border border-white/15 bg-[#054447] p-2 text-sm text-[#F9F6EC] shadow-xl"
-                >
-                  {mainNav.map((item) =>
-                    item.action === "donate" ? (
-                      <button
-                        key={item.label}
-                        type="button"
-                        onClick={() => openDonateModal(200_000)}
-                        className="px-3 py-2.5 text-left font-bold text-[#FFBC38] hover:bg-white/10"
-                      >
-                        {item.lead} {item.label}
-                      </button>
-                    ) : onSelectSection && item.sectionTarget ? (
-                      <button
-                        key={item.label}
-                        type="button"
-                        aria-current={item.current ? "page" : undefined}
-                        onClick={() => onSelectSection(item.sectionTarget!)}
-                        className={`px-3 py-2.5 text-left font-bold hover:bg-white/10 ${
-                          item.current ? "text-[#FFBC38]" : ""
-                        }`}
-                      >
-                        {item.lead} {item.label}
-                      </button>
-                    ) : (
-                      <Link
-                        key={item.label}
-                        prefetch={false}
-                        href={item.href || "/"}
-                        aria-current={item.current ? "page" : undefined}
-                        className={`px-3 py-2.5 font-bold hover:bg-white/10 ${
-                          item.current ? "text-[#FFBC38]" : ""
-                        }`}
-                      >
-                        {item.lead} {item.label}
-                      </Link>
-                    ),
-                  )}
-                </nav>
-              </details>
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen((prev) => !prev)}
+                aria-expanded={mobileNavOpen}
+                aria-controls="subpage-mobile-menu"
+                aria-label={mobileNavOpen ? "Đóng menu" : "Mở menu điều hướng"}
+                className="inline-flex min-h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center border border-white/25 text-[#F9F6EC] transition-colors hover:bg-white/10 xl:hidden"
+              >
+                {mobileNavOpen ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+              </button>
             </div>
           </div>
+
+          {mobileNavOpen && (
+            <nav
+              id="subpage-mobile-menu"
+              aria-label="Menu di động"
+              className="border-t border-white/15 bg-[#054447] px-4 py-3 xl:hidden"
+            >
+              <div className="mx-auto flex max-w-[1680px] flex-col">
+                {mainNav.map((item) =>
+                  item.action === "donate" ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        setMobileNavOpen(false);
+                        openDonateModal(200_000);
+                      }}
+                      className="flex min-h-11 w-full cursor-pointer items-center justify-between border-b border-white/10 py-2 text-left text-[14px] font-bold text-[#F9F6EC] hover:text-[#FFBC38]"
+                    >
+                      <span>
+                        <span className="mr-1.5 font-normal text-[#F9F6EC]/75">{item.lead}</span>
+                        <span className="uppercase">{item.label}</span>
+                      </span>
+                    </button>
+                  ) : onSelectSection && item.sectionTarget ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      aria-current={item.current ? "page" : undefined}
+                      onClick={() => {
+                        setMobileNavOpen(false);
+                        onSelectSection(item.sectionTarget!);
+                      }}
+                      className={`flex min-h-11 w-full cursor-pointer items-center justify-between border-b border-white/10 py-2 text-left text-[14px] font-bold hover:text-[#FFBC38] ${
+                        item.current ? "text-[#FFBC38]" : "text-[#F9F6EC]"
+                      }`}
+                    >
+                      <span>
+                        <span className="mr-1.5 font-normal text-[#F9F6EC]/75">{item.lead}</span>
+                        <span className="uppercase">{item.label}</span>
+                      </span>
+                    </button>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      prefetch={false}
+                      href={item.href || "/"}
+                      aria-current={item.current ? "page" : undefined}
+                      onClick={() => setMobileNavOpen(false)}
+                      className={`flex min-h-11 items-center justify-between border-b border-white/10 py-2 text-[14px] font-bold hover:text-[#FFBC38] ${
+                        item.current ? "text-[#FFBC38]" : "text-[#F9F6EC]"
+                      }`}
+                    >
+                      <span>
+                        <span className="mr-1.5 font-normal text-[#F9F6EC]/75">{item.lead}</span>
+                        <span className="uppercase">{item.label}</span>
+                      </span>
+                    </Link>
+                  ),
+                )}
+
+                {viewer?.workspaceShortcut ? (
+                  <Link
+                    prefetch={false}
+                    href={viewer.workspaceShortcut.href}
+                    onClick={() => setMobileNavOpen(false)}
+                    className="mt-2.5 inline-flex min-h-11 items-center justify-center gap-2 border border-white/25 bg-white/10 px-3 text-[13.5px] font-bold text-[#F9F6EC] hover:bg-white/20 md:hidden"
+                  >
+                    <LayoutDashboard className="size-4 text-[#FFBC38]" aria-hidden />
+                    <span>{viewer.portalLabel}</span>
+                  </Link>
+                ) : null}
+
+                {onSignOut ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileNavOpen(false);
+                      void onSignOut();
+                    }}
+                    className="mt-2 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 border border-white/25 px-3 text-[13.5px] font-semibold text-[#F9F6EC]/90 hover:bg-white/10 sm:hidden"
+                  >
+                    <LogOut className="size-4" aria-hidden />
+                    <span>Đăng xuất</span>
+                  </button>
+                ) : viewer ? (
+                  <form action={signOut} className="mt-2 sm:hidden">
+                    <button
+                      type="submit"
+                      className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 border border-white/25 px-3 text-[13.5px] font-semibold text-[#F9F6EC]/90 hover:bg-white/10"
+                    >
+                      <LogOut className="size-4" aria-hidden />
+                      <span>Đăng xuất</span>
+                    </button>
+                  </form>
+                ) : (
+                  <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:hidden">
+                    <Link
+                      prefetch={false}
+                      href={MARKET_LOGIN}
+                      onClick={() => setMobileNavOpen(false)}
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 border border-white/30 bg-white/10 px-3 text-[13.5px] font-bold text-[#F9F6EC] hover:bg-white/20"
+                    >
+                      <LogIn className="size-4 text-[#FFBC38]" aria-hidden />
+                      <span>Đăng nhập</span>
+                    </Link>
+                    <Link
+                      prefetch={false}
+                      href="/register"
+                      onClick={() => setMobileNavOpen(false)}
+                      className="inline-flex min-h-11 items-center justify-center bg-[#FFBC38] px-3 text-[13.5px] font-extrabold text-[#13261E] hover:bg-[#ffd066]"
+                    >
+                      Đăng ký
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </nav>
+          )}
         </div>
         <ScrollProgressBar />
       </header>

@@ -163,6 +163,7 @@ const CHARITY: PortalNav = {
     {
       href: "/charity/volunteers",
       label: "Tình nguyện viên",
+      shortLabel: "Đội TNV",
       icon: Users,
       description: "Mời tình nguyện viên, quản lý phương tiện, sức chở và trạng thái hoạt động.",
     },

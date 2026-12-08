@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { MARKET_PATH, MARKET_PROFILE_PATH } from "@/features/market/links";
+import { MARKET_PATH, MARKET_SUPPORT_PATH } from "@/features/market/links";
 import { dashboard } from "@/features/market/types";
 import { formatDateTime } from "@/lib/format";
 import { createClient } from "@/lib/supabase/client";
@@ -163,12 +163,12 @@ export function PublicMarketSection() {
                     ? "Song song đó, mỗi khoản góp 1.000đ ở bước thanh toán và đóng góp trực tiếp được tách riêng trong Quỹ Suất treo — chi trả đúng giá vốn khi người được giới thiệu đến nhận suất 0đ."
                     : "Alongside this, every ₫1,000 roundup and direct donation is ring-fenced inside the Suspended Meal Fund — reimbursing exact ingredient cost whenever a referred neighbor claims a zero-cost meal."}
                 </p>
-                <div className="mt-8 flex flex-wrap gap-4">
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                   <Pressable>
                     <button
                       type="button"
                       onClick={() => openDonateModal(200_000)}
-                      className="inline-flex min-h-12 cursor-pointer items-center justify-center bg-[#FFBC38] px-7 text-[14px] font-extrabold tracking-[0.07em] text-[#13261E] uppercase transition-colors hover:bg-[#ffd066]"
+                      className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-[#FFBC38] px-7 text-[14px] font-extrabold tracking-[0.07em] text-[#13261E] uppercase transition-colors hover:bg-[#ffd066] sm:w-auto"
                     >
                       {isVi ? "Góp Quỹ ngay" : "Donate Now"}
                     </button>
@@ -177,7 +177,7 @@ export function PublicMarketSection() {
                     <Link
                       prefetch={false}
                       href={MARKET_PATH}
-                      className="inline-flex min-h-12 items-center justify-center border-2 border-[#F9F6EC]/85 px-7 text-[14px] font-extrabold tracking-[0.07em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#F9F6EC] hover:text-[#054447]"
+                      className="inline-flex min-h-12 w-full items-center justify-center border-2 border-[#F9F6EC]/85 px-7 text-[14px] font-extrabold tracking-[0.07em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#F9F6EC] hover:text-[#054447] sm:w-auto"
                     >
                       {isVi ? "Tìm hiểu thêm" : "Learn More"}
                     </Link>
@@ -450,10 +450,10 @@ export function PublicMarketSection() {
           </div>
 
           {/* Hàng 2: Số liệu thực tế trực tiếp từ FoodSave tăng dần từ 0 */}
-          <div className="mt-8 grid gap-8 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:gap-8 md:grid-cols-3">
             <Reveal direction="up" delay={0.08} distance={26}>
-              <div className="h-full bg-[#F9F6EC] p-9 shadow-sm">
-                <p className="text-[46px] leading-none font-extrabold text-[#054447] sm:text-[54px]">
+              <div className="h-full bg-[#F9F6EC] p-6 shadow-sm sm:p-9">
+                <p className="text-[32px] leading-none font-extrabold whitespace-nowrap text-[#054447] sm:text-[44px] lg:text-[52px]">
                   <CountUpNumber value={s.fund} suffix={isVi ? " đ" : " ₫"} duration={2100} locale={locale} />
                 </p>
                 <p className="mt-3 text-[14px] font-extrabold tracking-[0.05em] text-[#0E5B60] uppercase">
@@ -468,8 +468,8 @@ export function PublicMarketSection() {
             </Reveal>
 
             <Reveal direction="up" delay={0.14} distance={26}>
-              <div className="h-full bg-[#F9F6EC] p-9 shadow-sm">
-                <p className="text-[46px] leading-none font-extrabold text-[#054447] sm:text-[54px]">
+              <div className="h-full bg-[#F9F6EC] p-6 shadow-sm sm:p-9">
+                <p className="text-[32px] leading-none font-extrabold whitespace-nowrap text-[#054447] sm:text-[44px] lg:text-[52px]">
                   <CountUpNumber
                     value={s.availableSupport}
                     suffix={isVi ? " suất" : " meals"}
@@ -489,9 +489,9 @@ export function PublicMarketSection() {
             </Reveal>
 
             <Reveal direction="up" delay={0.2} distance={26}>
-              <div className="flex h-full flex-col justify-between bg-[#F9F6EC] p-9 shadow-sm">
+              <div className="flex h-full flex-col justify-between bg-[#F9F6EC] p-6 shadow-sm sm:p-9">
                 <div>
-                  <p className="text-[46px] leading-none font-extrabold text-[#054447] sm:text-[54px]">
+                  <p className="text-[32px] leading-none font-extrabold whitespace-nowrap text-[#054447] sm:text-[44px] lg:text-[52px]">
                     <CountUpNumber value={50} suffix="%" duration={1900} locale={locale} />
                   </p>
                   <p className="mt-3 text-[14px] font-extrabold tracking-[0.05em] text-[#0E5B60] uppercase">
@@ -548,7 +548,7 @@ export function PublicMarketSection() {
             <Pressable>
               <Link
                 prefetch={false}
-                href={MARKET_PROFILE_PATH}
+                href={MARKET_SUPPORT_PATH}
                 className="inline-flex min-h-[54px] items-center justify-center bg-[#054447] px-8 text-[14px] font-extrabold tracking-[0.07em] text-[#F9F6EC] uppercase shadow-sm transition-colors hover:bg-[#0E5B60]"
               >
                 {isVi ? "Nhập mã nhận suất 0đ" : "Redeem Zero-Cost Code"}

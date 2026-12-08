@@ -53,7 +53,7 @@
   padding-bottom: 6rem;
 }
 .meal-demo button,
-.meal-demo input {
+.meal-demo :where(input:not([class*="pl-"]):not(.sr-only)) {
   border: 1px solid #a9b5a6;
   border-radius: 8px;
   padding: 0.55rem 0.8rem;
@@ -111,12 +111,15 @@
 }
 .meal-demo form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   max-width: 600px;
 }
 .meal-demo label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
+  min-width: 0;
 }
 .meal-demo input {
   background: white;

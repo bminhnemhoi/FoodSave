@@ -39,7 +39,8 @@ export function Store({
     [token, setToken] = useState(""),
     [preview, setPreview] = useState<z.infer<typeof deliveryPreview> & { code: string }>(),
     [pricing, setPricing] = useState<{ original: number; cost: number }>({ original: 0, cost: 0 }),
-    [pickedLoc, setPickedLoc] = useState<LocationValue | null>(null);
+    [pickedLoc, setPickedLoc] = useState<LocationValue | null>(null),
+    [imageName, setImageName] = useState("");
   const estimate =
     pricing.original > 0 ? Math.max(pricing.cost, Math.round((pricing.original * s.config.ratio) / 100)) : 0;
   const costExceedsOriginal = pricing.original > 0 && pricing.cost > pricing.original;
@@ -86,7 +87,11 @@ export function Store({
         </Link>
       </div>
 
-      <div role="tablist" aria-label="Phân mục suất cuối ngày" className="flex flex-wrap gap-2 border-b pb-3">
+      <div
+        role="tablist"
+        aria-label="Phân mục suất cuối ngày"
+        className="grid grid-cols-2 gap-2 border-b pb-3 sm:flex sm:flex-wrap"
+      >
         {[
           { id: "publish" as const, label: "Đăng suất mới" },
           { id: "manage" as const, label: `Quản lý suất (${meals.length})` },
@@ -106,7 +111,7 @@ export function Store({
                 ? { background: "#0E5B60", color: "#F9F6EC", borderColor: "#0E5B60" }
                 : { background: "#FFFFFF", color: "#13261E", borderColor: "#D8D2C2" }
             }
-            className="min-h-10 cursor-pointer rounded-md border px-3.5 py-2 text-sm font-semibold transition-colors"
+            className="min-h-10 cursor-pointer rounded-md border px-2.5 py-2 text-center text-[13px] font-semibold transition-colors sm:px-3.5 sm:text-left sm:text-sm"
           >
             {item.label}
           </button>
@@ -201,9 +206,23 @@ export function Store({
         <Field name="category" label="Loại món" value={copy?.category} />
         <Field name="description" label="Mô tả" value={copy?.description} />
         <Field name="allergy" label="Lưu ý dị ứng" value={copy?.allergy} />
-        <label>
-          Ảnh món
-          <input type="file" name="image" accept="image/jpeg,image/png,image/webp" />
+        <label className="flex flex-col gap-1.5">
+          <span>Ảnh món</span>
+          <span className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#a9b5a6] bg-white px-3 py-2 text-sm text-[#20392b] hover:border-[#0E5B60]">
+            <span className="min-w-0 truncate text-[#4a5a54]">
+              {imageName || "Chưa chọn tệp (PNG, JPG, WebP ≤ 5 MB)"}
+            </span>
+            <span className="shrink-0 rounded bg-[#0E5B60] px-2.5 py-1 text-xs font-bold text-[#F9F6EC]">
+              Chọn ảnh
+            </span>
+          </span>
+          <input
+            type="file"
+            name="image"
+            accept="image/jpeg,image/png,image/webp"
+            className="sr-only"
+            onChange={(e) => setImageName(e.currentTarget.files?.[0]?.name ?? "")}
+          />
         </label>
         <div style={{ display: "grid", gap: 10 }}>
           <LocationPicker

@@ -925,27 +925,29 @@ export function MarketApp({
             }}
             onClose={() => select("")}
           >
-            <div className={styles.sheetHero}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={mealPhotoUrl(meal.photo)} alt={meal.name} />
-              <span className={styles.sheetBadge}>
-                {support
-                  ? "Suất treo 0đ"
-                  : meal.original > 0
-                    ? `-${Math.round((1 - meal.price / meal.original) * 100)}%`
-                    : "Suất cuối ngày"}
-              </span>
-              <button
-                type="button"
-                className={styles.sheetCloseBtn}
-                aria-label="Đóng chi tiết suất ăn"
-                onClick={() => select("")}
-              >
-                <X size={20} aria-hidden />
-              </button>
-            </div>
+            <button
+              type="button"
+              className={styles.sheetCloseBtn}
+              aria-label="Đóng chi tiết suất ăn"
+              onClick={() => select("")}
+            >
+              <X size={20} aria-hidden />
+            </button>
 
-            <div className={styles.sheetBody}>
+            <div className={styles.sheetScroll}>
+              <div className={styles.sheetHero}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={mealPhotoUrl(meal.photo)} alt={meal.name} />
+                <span className={styles.sheetBadge}>
+                  {support
+                    ? "Suất treo 0đ"
+                    : meal.original > 0
+                      ? `-${Math.round((1 - meal.price / meal.original) * 100)}%`
+                      : "Suất cuối ngày"}
+                </span>
+              </div>
+
+              <div className={styles.sheetBody}>
               <div>
                 <p className={styles.sheetShop}>
                   {meal.shop}
@@ -989,51 +991,6 @@ export function MarketApp({
                 </div>
               )}
 
-              <div className={styles.sheetActions}>
-                <a
-                  className={styles.sheetSecondaryCta}
-                  href={
-                    "https://www.google.com/maps/dir/?api=1&destination=" +
-                    encodeURIComponent(
-                      meal.lat !== null && meal.lng !== null ? meal.lat + "," + meal.lng : meal.address,
-                    )
-                  }
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Navigation size={15} aria-hidden />
-                  Chỉ đường
-                </a>
-
-                {!s.uid && (
-                  <Link
-                    className={styles.sheetPrimaryCta}
-                    href={`/login?next=${encodeURIComponent(`/suat-cuoi-ngay?mon=${meal.id}`)}`}
-                  >
-                    Đăng nhập để đặt suất
-                  </Link>
-                )}
-
-                {s.uid && (!s.profile?.mode || (s.profile.mode === "support" && !support)) && (
-                  <button type="button" className={styles.sheetPrimaryCta} onClick={() => tab("Hồ sơ")}>
-                    Chọn chế độ trong Hồ sơ
-                  </button>
-                )}
-
-                {s.uid && support && hasSupportToday && (
-                  <button
-                    type="button"
-                    className={styles.sheetPrimaryCta}
-                    onClick={() => {
-                      tab("Đơn của tôi");
-                      setHist(false);
-                    }}
-                  >
-                    Xem suất treo của tôi
-                  </button>
-                )}
-              </div>
-
               {s.uid &&
                 s.profile?.mode &&
                 !(s.profile.mode === "support" && !support) &&
@@ -1068,6 +1025,52 @@ export function MarketApp({
                 <p role="status" className="feedback" style={{ margin: 0 }}>
                   {msg}
                 </p>
+              )}
+              </div>
+            </div>
+
+            <div className={styles.sheetActions}>
+              <a
+                className={styles.sheetSecondaryCta}
+                href={
+                  "https://www.google.com/maps/dir/?api=1&destination=" +
+                  encodeURIComponent(
+                    meal.lat !== null && meal.lng !== null ? meal.lat + "," + meal.lng : meal.address,
+                  )
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Navigation size={15} aria-hidden />
+                Chỉ đường
+              </a>
+
+              {!s.uid && (
+                <Link
+                  className={styles.sheetPrimaryCta}
+                  href={`/login?next=${encodeURIComponent(`/suat-cuoi-ngay?mon=${meal.id}`)}`}
+                >
+                  Đăng nhập để đặt suất
+                </Link>
+              )}
+
+              {s.uid && (!s.profile?.mode || (s.profile.mode === "support" && !support)) && (
+                <button type="button" className={styles.sheetPrimaryCta} onClick={() => tab("Hồ sơ")}>
+                  Chọn chế độ trong Hồ sơ
+                </button>
+              )}
+
+              {s.uid && support && hasSupportToday && (
+                <button
+                  type="button"
+                  className={styles.sheetPrimaryCta}
+                  onClick={() => {
+                    tab("Đơn của tôi");
+                    setHist(false);
+                  }}
+                >
+                  Xem suất treo của tôi
+                </button>
               )}
             </div>
           </dialog>

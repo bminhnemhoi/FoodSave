@@ -302,11 +302,24 @@
   inset: 0;
   margin: auto;
   width: min(94vw, 560px);
-  max-height: 90dvh;
+  max-height: 92dvh;
   padding: 0;
   border: 1px solid #e2dcc9;
   border-top: 4px solid #ffbc38;
   box-shadow: 0 28px 80px rgba(5, 36, 39, 0.45);
+  overflow: hidden;
+}
+
+.market:global(.meal-demo) :global(.sheet)[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheetScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .market:global(.meal-demo) :global(.sheet)::backdrop {
@@ -346,6 +359,7 @@
   position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 10;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -392,8 +406,8 @@
 .sheetPriceRow {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 14px;
+  align-items: center;
+  gap: 8px 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid #ece6d5;
 }
@@ -453,10 +467,13 @@
 }
 
 .sheetActions {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  padding-top: 6px;
+  padding: 14px 24px;
+  border-top: 1px solid #ece6d5;
+  background: #ffffff;
 }
 
 .market:global(.meal-demo) .sheetPrimaryCta {
@@ -824,19 +841,59 @@
   }
 
   .market:global(.meal-demo) .marketTabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 4px;
-    scrollbar-width: none;
-  }
-
-  .market:global(.meal-demo) .marketTabs::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding-bottom: 10px;
   }
 
   .market:global(.meal-demo) .marketTabs button {
+    width: 100%;
     white-space: nowrap;
-    flex-shrink: 0;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+    border-bottom: 1px solid #e2dcc9;
+  }
+
+  .market:global(.meal-demo) .marketTabs button[aria-current="page"] {
+    border-bottom: 3px solid #ffbc38;
+  }
+
+  .sheetHero {
+    aspect-ratio: 16 / 8;
+    max-height: 175px;
+  }
+
+  .sheetBody {
+    gap: 11px;
+    padding: 16px 18px 18px;
+  }
+
+  .market:global(.meal-demo) .sheetBody h2 {
+    font-size: 1.25rem;
+  }
+
+  .sheetPrice {
+    font-size: 1.35rem;
+  }
+
+  .sheetOriginal {
+    font-size: 0.9rem;
+  }
+
+  .sheetStockPill {
+    padding: 2px 8px;
+    font-size: 0.74rem;
+  }
+
+  .sheetActions {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .market:global(.meal-demo) .sheetPrimaryCta,
+  .market:global(.meal-demo) .sheetSecondaryCta {
+    min-height: 42px;
     padding: 8px 14px;
     font-size: 0.78rem;
   }

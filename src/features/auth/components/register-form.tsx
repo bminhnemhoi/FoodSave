@@ -133,13 +133,13 @@ export function RegisterForm({
             role="tab"
             aria-selected={branch === "partner"}
             onClick={() => setBranch("partner")}
-            className={`min-h-10 cursor-pointer px-3 text-[12.5px] font-extrabold tracking-[0.03em] uppercase transition-colors ${
+            className={`min-h-10 cursor-pointer px-2.5 text-[12.5px] font-extrabold tracking-[0.03em] whitespace-nowrap uppercase transition-colors sm:px-3 ${
               branch === "partner"
                 ? "border-b-2 border-[#FFBC38] bg-[#0E5B60] text-[#F9F6EC]"
                 : "text-[#054447] hover:bg-[#EAE4D4]/70"
             }`}
           >
-            Đối tác (Quán / Tổ chức)
+            Đối tác<span className="hidden sm:inline"> (Quán / Tổ chức)</span>
           </button>
         </div>
       ) : null}
