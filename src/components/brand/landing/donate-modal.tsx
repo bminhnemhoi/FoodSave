@@ -14,7 +14,7 @@ import {
   Smartphone,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Logo } from "@/components/brand/logo";
 
@@ -101,6 +101,12 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
   const [cardCvv, setCardCvv] = useState("");
   const [momoPhone, setMomoPhone] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // Tự cuộn lên đầu modal mỗi khi đổi bước (đặc biệt trên màn hình điện thoại)
+  useEffect(() => {
+    scrollContainerRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [step]);
 
   // Body scroll lock & Escape handler
   useEffect(() => {
@@ -260,31 +266,35 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
       onClick={closeDonateModal}
-      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[#071F21]/80 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 overflow-hidden bg-[#071F21]/80 backdrop-blur-[3px]"
     >
-      {/* Nút đóng góc trên phải đồng bộ cạnh sắc FoodSave */}
+      {/* Nút đóng ghim cố định ngoài vùng cuộn để không bao giờ trôi mất khi cuộn trên điện thoại */}
       <button
         type="button"
         onClick={closeDonateModal}
         aria-label={isVi ? "Đóng cửa sổ quyên góp" : "Close donation modal"}
-        className="fixed top-3 right-3 z-[60] inline-flex size-10 cursor-pointer items-center justify-center rounded-none border border-[#E2DCC9] bg-[#F9F6EC] text-[#054447] shadow-lg transition-colors hover:bg-[#FFBC38] sm:top-5 sm:right-5"
+        className="absolute top-2.5 right-2.5 z-[60] inline-flex size-10 cursor-pointer items-center justify-center rounded-none border border-[#E2DCC9] bg-[#F9F6EC] text-[#054447] shadow-lg transition-colors hover:bg-[#FFBC38] sm:top-5 sm:right-5"
       >
         <X className="size-5" />
       </button>
 
-      <div className="flex min-h-full flex-col items-center px-3 pt-14 pb-8 sm:px-6 sm:py-10">
-        <div className="my-auto flex w-full max-w-[940px] flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: EASE_OUT }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full shrink-0 overflow-hidden rounded-none border border-t-4 border-[#E2DCC9] border-t-[#FFBC38] bg-white text-[#13261E] shadow-[0_32px_90px_rgba(5,36,39,0.5)]"
-          >
-            <div className="grid md:grid-cols-12">
-              {/* Cột trái trên desktop / bên dưới trên mobile: Ảnh sứ mệnh + Logo + Thông điệp tác động */}
-              <div className="order-2 flex flex-col justify-between bg-white p-5 md:order-1 md:col-span-6 md:p-7">
+      <div
+        ref={scrollContainerRef}
+        className="h-full w-full overflow-x-hidden overflow-y-auto overscroll-contain"
+      >
+        <div className="flex min-h-full flex-col items-center px-2.5 pt-14 pb-8 sm:px-6 sm:py-10">
+          <div className="my-auto flex w-full max-w-[940px] flex-col items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.28, ease: EASE_OUT }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full shrink-0 overflow-hidden rounded-none border border-t-4 border-[#E2DCC9] border-t-[#FFBC38] bg-white text-[#13261E] shadow-[0_32px_90px_rgba(5,36,39,0.5)]"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                {/* Cột trái trên desktop / bên dưới trên mobile: Ảnh sứ mệnh + Logo + Thông điệp tác động */}
+                <div className="order-2 flex min-w-0 flex-col justify-between bg-white p-4 sm:p-6 md:order-1 md:col-span-6 md:p-7">
                 <div>
                   <div className="overflow-hidden border-t-4 border-[#FFBC38] bg-[#016D74]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -344,16 +354,16 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                 </div>
               </div>
 
-              {/* Cột phải trên desktop / lên đầu trên mobile: Khung thanh toán đồng bộ FoodSave */}
-              <div className="order-1 border-b border-[#E4DEC9] bg-[#F9F6EC] p-5 md:order-2 md:col-span-6 md:border-b-0 md:border-l md:p-7">
-                <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#E4DEC9] pb-3 md:hidden">
-                  <Logo tone="color" className="h-7 w-auto" />
-                  <span className="border border-[#C8DED9] bg-[#E6F2EF] px-2.5 py-1 text-xs font-extrabold text-[#054447]">
-                    {formatMoney(amount, lang)} ≈ {mealsSponsored} {isVi ? "suất 0đ" : "meals"}
-                  </span>
-                </div>
-                {step === "amount" && (
-                  <div className="flex h-full flex-col justify-between">
+                {/* Cột phải trên desktop / lên đầu trên mobile: Khung thanh toán đồng bộ FoodSave */}
+                <div className="order-1 flex min-w-0 flex-col border-b border-[#E4DEC9] bg-[#F9F6EC] p-4 sm:p-6 md:order-2 md:col-span-6 md:border-b-0 md:border-l md:p-7">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E4DEC9] pb-3 md:hidden">
+                    <Logo tone="color" className="h-6 w-auto shrink-0 sm:h-7" />
+                    <span className="border border-[#C8DED9] bg-[#E6F2EF] px-2 py-1 text-[11px] font-extrabold text-[#054447] sm:px-2.5 sm:text-xs">
+                      {formatMoney(amount, lang)} ≈ {mealsSponsored} {isVi ? "suất 0đ" : "meals"}
+                    </span>
+                  </div>
+                  {step === "amount" && (
+                    <div className="flex flex-1 flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2 text-[15px] font-extrabold tracking-[0.04em] text-[#054447] uppercase">
                         <span className="inline-flex size-7 items-center justify-center bg-[#0E5B60] text-[#FFBC38]">
@@ -471,37 +481,37 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       {formError && <p className="mt-3 text-xs font-semibold text-[#D24740]">{formError}</p>}
                     </div>
 
-                    {/* Nút thanh toán đồng bộ FoodSave */}
-                    <div className="mt-6 space-y-2.5">
-                      <button
-                        type="button"
-                        onClick={() => proceedToStep("vietqr")}
-                        className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447]"
-                      >
-                        <QrCode className="size-5 text-[#FFBC38]" aria-hidden />
-                        <span>
-                          {isVi ? "Chuyển khoản nhanh VietQR 24/7" : "Instant VietQR Bank Transfer"}
-                        </span>
-                      </button>
+                      {/* Nút thanh toán đồng bộ FoodSave */}
+                      <div className="mt-6 space-y-2.5">
+                        <button
+                          type="button"
+                          onClick={() => proceedToStep("vietqr")}
+                          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-3 py-2.5 text-center text-[12.5px] leading-tight font-extrabold tracking-[0.04em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447] sm:px-4 sm:text-[13.5px] sm:tracking-[0.06em]"
+                        >
+                          <QrCode className="size-4 shrink-0 text-[#FFBC38] sm:size-5" aria-hidden />
+                          <span>
+                            {isVi ? "Chuyển khoản nhanh VietQR 24/7" : "Instant VietQR Bank Transfer"}
+                          </span>
+                        </button>
 
-                      <button
-                        type="button"
-                        onClick={() => proceedToStep("card")}
-                        className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#FFBC38] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#13261E] uppercase transition-colors hover:bg-[#ffd066]"
-                      >
-                        <CreditCard className="size-5" aria-hidden />
-                        <span>
-                          {frequency === "monthly"
-                            ? isVi
-                              ? "Đóng góp hàng tháng qua Thẻ / Ví"
-                              : "Donate monthly by Card / Wallet"
-                            : isVi
-                              ? "Đóng góp qua Thẻ / Ví MoMo"
-                              : "Donate by Card / MoMo"}
-                        </span>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => proceedToStep("card")}
+                          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#FFBC38] px-3 py-2.5 text-center text-[12.5px] leading-tight font-extrabold tracking-[0.04em] text-[#13261E] uppercase transition-colors hover:bg-[#ffd066] sm:px-4 sm:text-[13.5px] sm:tracking-[0.06em]"
+                        >
+                          <CreditCard className="size-4 shrink-0 sm:size-5" aria-hidden />
+                          <span>
+                            {frequency === "monthly"
+                              ? isVi
+                                ? "Đóng góp hàng tháng qua Thẻ / Ví"
+                                : "Donate monthly by Card / Wallet"
+                              : isVi
+                                ? "Đóng góp qua Thẻ / Ví MoMo"
+                                : "Donate by Card / MoMo"}
+                          </span>
+                        </button>
 
-                      <div className="flex items-center justify-center gap-2 pt-2 text-[11px] font-extrabold tracking-[0.04em] text-[#6B7872]">
+                        <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2 text-[11px] font-extrabold tracking-[0.04em] text-[#6B7872] sm:gap-2">
                         <span className="border border-[#D9D2BE] bg-white px-2 py-0.5 text-[#0E5B60]">
                           VietQR
                         </span>
@@ -523,7 +533,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                 )}
 
                 {step === "vietqr" && (
-                  <div className="flex h-full flex-col justify-between">
+                  <div className="flex flex-1 flex-col justify-between">
                     <div>
                       <button
                         type="button"
@@ -534,56 +544,62 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                         {isVi ? "Đổi mức đóng góp" : "Change amount"}
                       </button>
 
-                      <div className="mt-3 flex items-baseline justify-between">
-                        <h3 className="text-[18px] font-extrabold text-[#054447]">
+                      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="text-[17px] font-extrabold text-[#054447] sm:text-[18px]">
                           {isVi ? "Quét mã VietQR" : "Scan VietQR Code"}
                         </h3>
-                        <span className="text-[18px] font-extrabold text-[#0E5B60]">
+                        <span className="text-[17px] font-extrabold text-[#0E5B60] sm:text-[18px]">
                           {formatMoney(amount, lang)}
                         </span>
                       </div>
 
                       <div className="mt-4 flex justify-center border border-[#D9D2BE] bg-white p-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={vietQrUrl} alt="VietQR FoodSave" className="h-52 w-52 object-contain" />
+                        <img
+                          src={vietQrUrl}
+                          alt="VietQR FoodSave"
+                          className="h-44 w-44 max-w-full object-contain sm:h-52 sm:w-52"
+                        />
                       </div>
 
-                      <div className="mt-4 space-y-2 border border-[#D9D2BE] bg-white p-3.5 text-sm">
+                      <div className="mt-4 space-y-2.5 border border-[#D9D2BE] bg-white p-3.5 text-[13px] sm:text-sm">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[#5A6A64]">{isVi ? "Ngân hàng" : "Bank"}</span>
-                          <span className="font-bold text-[#13261E]">{bankName}</span>
+                          <span className="shrink-0 text-[#5A6A64]">{isVi ? "Ngân hàng" : "Bank"}</span>
+                          <span className="text-right font-bold text-[#13261E]">{bankName}</span>
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[#5A6A64]">{isVi ? "Số tài khoản" : "Account No."}</span>
+                          <span className="shrink-0 text-[#5A6A64]">{isVi ? "Số tài khoản" : "Account No."}</span>
                           <button
                             type="button"
                             onClick={() => handleCopy("acct", bankAccount)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 font-mono font-bold text-[#13261E] hover:text-[#0E5B60]"
+                            className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 font-mono font-bold text-[#13261E] hover:text-[#0E5B60]"
                           >
-                            <span>{bankAccount}</span>
+                            <span className="break-all">{bankAccount}</span>
                             {copiedKey === "acct" ? (
-                              <Check className="size-3.5 text-[#0E5B60]" />
+                              <Check className="size-3.5 shrink-0 text-[#0E5B60]" />
                             ) : (
-                              <Copy className="size-3.5 text-[#6B7872]" />
+                              <Copy className="size-3.5 shrink-0 text-[#6B7872]" />
                             )}
                           </button>
                         </div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[#5A6A64]">{isVi ? "Chủ tài khoản" : "Account Name"}</span>
-                          <span className="font-bold text-[#13261E]">QUY SUAT TREO FOODSAVE</span>
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                          <span className="shrink-0 text-[#5A6A64]">{isVi ? "Chủ tài khoản" : "Account Name"}</span>
+                          <span className="text-right font-bold text-[#13261E]">QUY SUAT TREO FOODSAVE</span>
                         </div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[#5A6A64]">{isVi ? "Nội dung CK" : "Reference"}</span>
+                        <div className="flex flex-col gap-1 border-t border-[#ECE8DC] pt-2">
+                          <span className="text-xs font-semibold text-[#5A6A64]">
+                            {isVi ? "Nội dung chuyển khoản (bấm để sao chép)" : "Transfer reference (tap to copy)"}
+                          </span>
                           <button
                             type="button"
                             onClick={() => handleCopy("ref", referenceCode)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 font-mono font-bold text-[#0E5B60] hover:underline"
+                            className="flex w-full cursor-pointer items-center justify-between gap-2 border border-[#DCEAE6] bg-[#F4FAF8] px-2.5 py-2 text-left font-mono text-[12px] font-bold text-[#0E5B60] transition-colors hover:bg-[#E6F2EF] sm:text-[13px]"
                           >
-                            <span>{referenceCode}</span>
+                            <span className="min-w-0 break-all">{referenceCode}</span>
                             {copiedKey === "ref" ? (
-                              <Check className="size-3.5 text-[#0E5B60]" />
+                              <Check className="size-4 shrink-0 text-[#0E5B60]" />
                             ) : (
-                              <Copy className="size-3.5 text-[#6B7872]" />
+                              <Copy className="size-4 shrink-0 text-[#0E5B60]" />
                             )}
                           </button>
                         </div>
@@ -594,7 +610,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                       type="button"
                       disabled={submitting}
                       onClick={() => handleCompletePayment()}
-                      className="mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447] disabled:opacity-70"
+                      className="mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-3 py-2.5 text-center text-[12.5px] leading-tight font-extrabold tracking-[0.04em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447] disabled:opacity-70 sm:px-4 sm:text-[13.5px] sm:tracking-[0.06em]"
                     >
                       {submitting ? (
                         <>
@@ -609,7 +625,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                 )}
 
                 {step === "card" && (
-                  <form onSubmit={handleCompletePayment} className="flex h-full flex-col justify-between">
+                  <form onSubmit={handleCompletePayment} className="flex flex-1 flex-col justify-between">
                     <div>
                       <button
                         type="button"
@@ -745,7 +761,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="mt-6 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447] disabled:opacity-70"
+                      className="mt-6 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[#0E5B60] px-3 py-2.5 text-center text-[12.5px] leading-tight font-extrabold tracking-[0.04em] text-[#F9F6EC] uppercase transition-colors hover:bg-[#054447] disabled:opacity-70 sm:px-4 sm:text-[13.5px] sm:tracking-[0.06em]"
                     >
                       {submitting ? (
                         <>
@@ -764,7 +780,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                 )}
 
                 {step === "success" && (
-                  <div className="flex h-full flex-col items-center justify-center py-6 text-center">
+                  <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
                     <div className="inline-flex size-16 items-center justify-center bg-[#0E5B60] text-[#FFBC38]">
                       <CheckCircle2 className="size-10" />
                     </div>
@@ -791,9 +807,11 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
                     </p>
 
                     <div className="mt-5 w-full border border-[#D9D2BE] bg-white p-4 text-left text-xs text-[#4A5A54]">
-                      <div className="flex justify-between py-1">
-                        <span>{isVi ? "Mã biên nhận" : "Receipt ID"}</span>
-                        <span className="font-mono font-bold text-[#13261E]">{referenceCode}</span>
+                      <div className="flex flex-col gap-1 py-1 sm:flex-row sm:items-center sm:justify-between">
+                        <span className="shrink-0">{isVi ? "Mã biên nhận" : "Receipt ID"}</span>
+                        <span className="font-mono font-bold break-all text-[#13261E] sm:text-right">
+                          {referenceCode}
+                        </span>
                       </div>
                       {donorName.trim() && (
                         <div className="flex justify-between py-1">
@@ -824,7 +842,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
           {/* Dải liên kết tin cậy dưới modal giống Fundraise Up trên GFN */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#F9F6EC]/75"
+            className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-2 text-center text-xs text-[#F9F6EC]/75 sm:gap-x-5"
           >
             <span>{isVi ? "Bảo mật mã hóa SSL 256-bit" : "256-bit SSL encrypted"}</span>
             <span aria-hidden>·</span>
@@ -839,6 +857,7 @@ function DonateModalDialog({ initialAmount }: { initialAmount: number }) {
               {isVi ? "Hỗ trợ: foodsavevietnam@gmail.com" : "Support: foodsavevietnam@gmail.com"}
             </a>
           </div>
+        </div>
         </div>
       </div>
     </motion.div>
